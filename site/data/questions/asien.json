@@ -132,6 +132,399 @@
       "grade": 7,
       "from": "MN",
       "to": "TH"
+    },
+    {
+      "id": "asien-china",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "In welchem Land steht die Chinesische Mauer?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["CN"],
+      "explanation": "Mit allen Abschnitten ist sie über 20.000 Kilometer lang. Sie sollte vor Angriffen aus dem Norden schützen."
+    },
+    {
+      "id": "asien-mongolei",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "In welchem Land leben viele Familien in runden Zelten, den Jurten?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["MN"],
+      "explanation": "In der Mongolei ziehen Nomaden mit Pferden, Schafen und Ziegen durch die Steppe. Kaum ein Land ist so dünn besiedelt."
+    },
+    {
+      "id": "asien-nepal",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Land liegt im Himalaya zwischen Indien und China?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "asien",
+        "view": "alles",
+        "disabled": ["BT"]
+      },
+      "answers": ["NP"],
+      "explanation": "In Nepal liegen acht der vierzehn Berge der Erde, die höher als 8.000 Meter sind, ganz oder an der Grenze. Auch das kleine Bhutan liegt dort, aber weiter östlich."
+    },
+    {
+      "id": "asien-saudi-arabien",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "In welchem Land liegt Mekka, die heiligste Stadt des Islam?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["SA"],
+      "explanation": "Jedes Jahr pilgern Millionen Musliminnen und Muslime nach Mekka in Saudi-Arabien."
+    },
+    {
+      "id": "asien-kasachstan",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches ist das größte Land der Erde ohne Zugang zu einem Ozean?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["KZ"],
+      "explanation": "Kasachstan ist etwa siebenmal so groß wie Deutschland. Es liegt nur am Kaspischen Meer, und das ist ein See."
+    },
+    {
+      "id": "asien-philippinen",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Wo liegen die Philippinen?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["PH"],
+      "explanation": "Die Philippinen bestehen aus mehr als 7.000 Inseln. Jedes Jahr treffen dort mehrere Taifune auf Land."
+    },
+    {
+      "id": "asien-suedkorea",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Aus welchem Land kommen K-Pop und Kimchi?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["KR"],
+      "explanation": "Südkorea liegt auf der Koreanischen Halbinsel. Kimchi ist scharf gewürzter, vergorener Kohl."
+    },
+    {
+      "id": "asien-vietnam",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Land zieht sich in S-Form an der Küste Südostasiens entlang?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["VN"],
+      "explanation": "Vietnam ist über 1.600 Kilometer lang, aber an der schmalsten Stelle nur etwa 50 Kilometer breit."
+    },
+    {
+      "id": "asien-koreanische-halbinsel",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche zwei Länder liegen auf der Koreanischen Halbinsel?",
+      "hint": "Tippe beide an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["KR", "KP"],
+      "explanation": "Seit dem Koreakrieg trennt eine streng bewachte Grenze den Norden vom Süden."
+    },
+    {
+      "id": "asien-baikalsee",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der tiefste See der Erde? Er liegt in Sibirien.",
+      "answers": ["Baikalsee", "Baikal"],
+      "explanation": "Er ist über 1.600 Meter tief und rund 25 Millionen Jahre alt. Dort lebt sogar eine Robbenart, die nur im Süßwasser vorkommt."
+    },
+    {
+      "id": "asien-ganges",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der Fluss, der den Hindus in Indien heilig ist?",
+      "answers": ["Ganges", "Ganga"],
+      "explanation": "Viele Gläubige baden im Ganges. Er entspringt im Himalaya und mündet in den Golf von Bengalen."
+    },
+    {
+      "id": "asien-jangtse",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der längste Fluss Asiens?",
+      "answers": [
+        "Jangtse",
+        "Jangtsekiang",
+        "Yangtze",
+        "Jangtsekiang (Jangtse)",
+        "Yangtse",
+        "Chang Jiang"
+      ],
+      "explanation": "Er fließt mehr als 6.300 Kilometer durch China. Dort steht mit dem Drei-Schluchten-Damm das größte Wasserkraftwerk der Erde."
+    },
+    {
+      "id": "asien-fuji",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der höchste Berg Japans?",
+      "answers": [
+        "Fuji",
+        "Fudschi",
+        "Fujisan",
+        "Fudschijama",
+        "Mount Fuji"
+      ],
+      "explanation": "Der Fuji ist ein 3.776 Meter hoher Vulkan. Zuletzt brach er 1707 aus."
+    },
+    {
+      "id": "asien-persischer-golf",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt das Meer am Fragezeichen?",
+      "map": {
+        "id": "asien",
+        "view": "alles",
+        "marker": [51.3, 27.2]
+      },
+      "answers": [
+        "Persischer Golf",
+        "Persische Golf",
+        "Arabischer Golf"
+      ],
+      "exact": true,
+      "explanation": "Unter dem Golf und an seinen Küsten liegt sehr viel Erdöl und Erdgas."
+    },
+    {
+      "id": "asien-reis",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Welches Getreide wird in Asien oft auf überfluteten Feldern angebaut?",
+      "answers": ["Reis"],
+      "explanation": "Für mehr als die Hälfte der Menschheit ist Reis ein Hauptnahrungsmittel. Das Wasser auf dem Feld hält Unkraut fern."
+    },
+    {
+      "id": "asien-tokio",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Tokio?",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Tokio",
+        "position": [139.69, 35.69]
+      },
+      "toleranceKm": 500,
+      "explanation": "Tokio ist die Hauptstadt Japans. Im Großraum leben über 35 Millionen Menschen."
+    },
+    {
+      "id": "asien-mumbai",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Mumbai, das früher Bombay hieß?",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Mumbai",
+        "position": [72.88, 19.08]
+      },
+      "toleranceKm": 500,
+      "explanation": "Mumbai liegt an der Westküste Indiens. Dort entstehen die Bollywood-Filme."
+    },
+    {
+      "id": "asien-dubai",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Dubai?",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Dubai",
+        "position": [55.3, 25.2]
+      },
+      "toleranceKm": 500,
+      "explanation": "Dubai gehört zu den Vereinigten Arabischen Emiraten. Dort steht der 828 Meter hohe Burj Khalifa."
+    },
+    {
+      "id": "asien-jakarta",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Jakarta?",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Jakarta",
+        "position": [106.85, -6.2]
+      },
+      "toleranceKm": 500,
+      "explanation": "Jakarta liegt auf der Insel Java in Indonesien. Teile der Stadt sinken jedes Jahr einige Zentimeter ab."
+    },
+    {
+      "id": "asien-hongkong",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Hongkong?",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Hongkong",
+        "position": [114.17, 22.32]
+      },
+      "toleranceKm": 500,
+      "explanation": "Hongkong liegt an der Südküste Chinas. Bis 1997 gehörte es zu Großbritannien."
+    },
+    {
+      "id": "asien-bangkok",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Bangkok?",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Bangkok",
+        "position": [100.5, 13.76]
+      },
+      "toleranceKm": 500,
+      "explanation": "Bangkok ist die Hauptstadt Thailands und für ihre schwimmenden Märkte bekannt."
+    },
+    {
+      "id": "asien-seidenstrasse",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was war die Seidenstraße?",
+      "answer": "Handelswege zwischen China und dem Mittelmeer",
+      "distractors": [
+        "Eine Prachtstraße im alten Peking",
+        "Ein Schifffahrtskanal quer durch Indien",
+        "Eine Mauer zum Schutz der Weber"
+      ],
+      "explanation": "Karawanen brachten Seide und Gewürze nach Westen. Auch Ideen wie die Papierherstellung kamen auf diesem Weg."
+    },
+    {
+      "id": "asien-reisterrassen",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Warum legen Bauern in Asien Reisterrassen an?",
+      "answer": "Damit sie auch an steilen Hängen Reis anbauen können",
+      "distractors": [
+        "Damit der Reis näher an der Sonne wächst",
+        "Damit keine Vögel an die Pflanzen kommen",
+        "Damit der Reis im Winter nicht erfriert"
+      ],
+      "explanation": "Die Stufen halten das Wasser auf dem Feld und verhindern, dass der Boden weggespült wird."
+    },
+    {
+      "id": "asien-taifun",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie nennt man tropische Wirbelstürme im Westpazifik, zum Beispiel vor Japan?",
+      "answer": "Taifun",
+      "distractors": [
+        "Hurrikan",
+        "Tornado",
+        "Monsun"
+      ],
+      "explanation": "In der Karibik heißt derselbe Sturm Hurrikan, im Indischen Ozean Zyklon."
+    },
+    {
+      "id": "asien-japan-erdbeben",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Warum gibt es in Japan so viele Erdbeben?",
+      "answer": "Dort stoßen mehrere Erdplatten zusammen",
+      "distractors": [
+        "Dort liegen sehr viele Bergwerke",
+        "Dort ist der Boden ständig gefroren",
+        "Dort sind die Gezeiten besonders stark"
+      ],
+      "explanation": "Japan liegt am Pazifischen Feuerring. Viele Hochhäuser sind so gebaut, dass sie beim Beben mitschwingen."
+    },
+    {
+      "id": "asien-staedte-west-ost",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Städte von Westen nach Osten.",
+      "hint": "Tippe sie der Reihe nach an, die westlichste zuerst.",
+      "items": [
+        "Istanbul",
+        "Delhi",
+        "Bangkok",
+        "Tokio"
+      ],
+      "explanation": "Wenn in Istanbul Mittag ist, ist es in Tokio schon 18 Uhr."
+    },
+    {
+      "id": "asien-laender-einwohner",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Länder nach ihrer Einwohnerzahl.",
+      "hint": "Tippe sie der Reihe nach an, das mit den meisten Menschen zuerst.",
+      "items": [
+        "Indien",
+        "Indonesien",
+        "Japan",
+        "Mongolei"
+      ],
+      "explanation": "Rund 1.450, 280, 124 und 3,5 Millionen. Die Mongolei hat etwa so viele Einwohner wie Berlin."
+    },
+    {
+      "id": "asien-gerichte",
+      "type": "match",
+      "grade": 6,
+      "prompt": "Aus welchem Land kommt welches Gericht?",
+      "hint": "Wähle ein Gericht und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Sushi", "Japan"],
+        ["Kimchi", "Südkorea"],
+        ["Tandoori-Huhn", "Indien"],
+        ["Pho-Suppe", "Vietnam"]
+      ],
+      "explanation": "Tandoori heißt nach dem Tandur, einem runden Ofen aus Ton."
+    },
+    {
+      "id": "asien-fluesse",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Durch welches Land fließt welcher Fluss?",
+      "hint": "Wähle einen Fluss und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Ganges", "Indien"],
+        ["Euphrat", "Irak"],
+        ["Gelber Fluss", "China"],
+        ["Mekong", "Laos"]
+      ],
+      "explanation": "Zwischen Euphrat und Tigris entstanden vor mehr als 5.000 Jahren einige der ersten Städte."
     }
   ]
 }

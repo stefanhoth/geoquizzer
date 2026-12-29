@@ -14,6 +14,224 @@
         "Dort leben gar keine Tiere"
       ],
       "explanation": "Am Nordpol schwimmt das Eis auf dem Meer. Eisbären leben nur in der Arktis, Pinguine gibt es in der Antarktis."
+    },
+    {
+      "id": "polargebiete-eisbaer-pinguin",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Warum fressen Eisbären keine Pinguine?",
+      "answer": "Sie leben an entgegengesetzten Enden der Erde",
+      "distractors": [
+        "Pinguine schmecken ihnen nicht",
+        "Pinguine sind ihnen viel zu schnell",
+        "Eisbären fressen nur Pflanzen"
+      ],
+      "explanation": "Eisbären leben in der Arktis im Norden, Pinguine auf der Südhalbkugel, viele davon in der Antarktis."
+    },
+    {
+      "id": "polargebiete-eisberg",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie viel von einem Eisberg ist unter Wasser?",
+      "answer": "Etwa neun Zehntel",
+      "distractors": [
+        "Etwa ein Zehntel",
+        "Etwa ein Viertel",
+        "Genau die Hälfte"
+      ],
+      "explanation": "Eis ist nur etwas leichter als Wasser. Deshalb schaut nur die sprichwörtliche „Spitze des Eisbergs“ heraus."
+    },
+    {
+      "id": "polargebiete-polarnacht",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Was ist die Polarnacht?",
+      "answer": "Eine Zeit, in der die Sonne gar nicht aufgeht",
+      "distractors": [
+        "Eine Nacht, in der es besonders kalt wird",
+        "Ein Fest zum Beginn des neuen Jahres",
+        "Eine Nacht mit sehr hellem Mondschein"
+      ],
+      "explanation": "Am Pol dauert sie etwa ein halbes Jahr. Im Sommer scheint die Sonne dort dafür ununterbrochen."
+    },
+    {
+      "id": "polargebiete-suedpol-erster",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wer erreichte 1911 als Erster den Südpol?",
+      "answer": "Roald Amundsen",
+      "distractors": [
+        "Robert Falcon Scott",
+        "James Cook",
+        "Reinhold Messner"
+      ],
+      "explanation": "Der Norweger war mit Hundeschlitten unterwegs. Scott kam fünf Wochen später an und starb auf dem Rückweg."
+    },
+    {
+      "id": "polargebiete-meeresspiegel",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welches schmelzende Eis lässt den Meeresspiegel steigen?",
+      "answer": "Das Eis auf dem Land in Grönland und der Antarktis",
+      "distractors": [
+        "Das schwimmende Meereis rund um den Nordpol",
+        "Das Eis auf zugefrorenen Seen in Kanada",
+        "Die Eisschollen, die im Atlantik treiben"
+      ],
+      "explanation": "Schwimmendes Eis verdrängt schon so viel Wasser, wie es beim Schmelzen abgibt. Probier es mit Eiswürfeln in einem vollen Glas aus."
+    },
+    {
+      "id": "polargebiete-antarktisvertrag",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was regelt der Antarktisvertrag?",
+      "answer": "Die Antarktis dient dem Frieden und der Forschung",
+      "distractors": [
+        "Jedes Land darf dort Gold abbauen",
+        "Die Antarktis gehört allein den USA",
+        "Niemand darf den Kontinent betreten"
+      ],
+      "explanation": "Der Vertrag wurde 1959 unterschrieben. Auch Deutschland macht mit."
+    },
+    {
+      "id": "polargebiete-eispanzer-dicke",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie dick ist der Eispanzer der Antarktis im Durchschnitt?",
+      "answer": "Etwa 2 Kilometer",
+      "distractors": [
+        "Etwa 20 Meter",
+        "Etwa 200 Meter",
+        "Etwa 20 Kilometer"
+      ],
+      "explanation": "An der dicksten Stelle sind es fast 5 Kilometer. In dem Eis stecken rund 70 Prozent des Süßwassers der Erde."
+    },
+    {
+      "id": "polargebiete-antarktis-wueste",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Warum gilt die Antarktis als Wüste?",
+      "answer": "Es fällt dort sehr wenig Niederschlag",
+      "distractors": [
+        "Unter dem Schnee liegt überall Sand",
+        "Im Sommer wird es dort sehr heiß",
+        "Dort wachsen vor allem Kakteen"
+      ],
+      "explanation": "Sehr kalte Luft enthält kaum Wasserdampf. Der wenige Schnee taut aber nicht und wird über Jahrtausende zu Eis."
+    },
+    {
+      "id": "polargebiete-inuit",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie heißen die Ureinwohner der Arktis in Grönland und Nordkanada?",
+      "answer": "Inuit",
+      "distractors": [
+        "Maori",
+        "Inka",
+        "Massai"
+      ],
+      "explanation": "Inuit bedeutet „Menschen“. Heute leben die meisten in festen Häusern und fahren Schneemobil."
+    },
+    {
+      "id": "polargebiete-kaiserpinguine",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Warum hocken Kaiserpinguine im Winter dicht gedrängt zusammen?",
+      "answer": "Sie wärmen sich gegenseitig",
+      "distractors": [
+        "Sie verstecken sich vor Eisbären",
+        "Sie halten so das Eis zusammen",
+        "Sie warten gemeinsam auf Futter"
+      ],
+      "explanation": "Sie wechseln sich ab: Wer außen friert, rückt nach innen. Die Männchen brüten dabei das Ei auf ihren Füßen aus."
+    },
+    {
+      "id": "polargebiete-arktis",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt das Gebiet rund um den Nordpol?",
+      "answers": ["Arktis"],
+      "explanation": "In der Mitte der Arktis liegt kein Land, sondern ein Ozean mit einer Eisdecke. Auf ihr jagen Eisbären."
+    },
+    {
+      "id": "polargebiete-permafrost",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie nennt man Boden, der das ganze Jahr über gefroren bleibt?",
+      "hint": "Das gesuchte Wort beginnt mit P.",
+      "answers": [
+        "Permafrost",
+        "Permafrostboden",
+        "Dauerfrostboden",
+        "Dauerfrost"
+      ],
+      "explanation": "Im Sommer taut nur die oberste Schicht. Durch den Klimawandel wird der Boden weich, und Häuser sinken ein."
+    },
+    {
+      "id": "polargebiete-polarlicht",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie nennt man die grünen Lichter, die man in der Arktis nachts am Himmel sieht?",
+      "answers": [
+        "Polarlicht",
+        "Polarlichter",
+        "Nordlicht",
+        "Nordlichter",
+        "Aurora"
+      ],
+      "explanation": "Sie entstehen, wenn Teilchen von der Sonne auf die Lufthülle treffen. Auf der Südhalbkugel heißen sie Südlichter."
+    },
+    {
+      "id": "polargebiete-iglu",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt das runde Haus aus Schneeblöcken?",
+      "answers": ["Iglu", "Igloo"],
+      "explanation": "Jäger der Inuit bauten Iglus als Unterkunft auf Reisen. Schnee enthält viel Luft und hält deshalb warm."
+    },
+    {
+      "id": "polargebiete-nahrungskette",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Wer frisst wen? Ordne die Nahrungskette im Südpolarmeer.",
+      "hint": "Beginne bei den kleinsten Lebewesen.",
+      "items": [
+        "Algen",
+        "Krill",
+        "Fisch",
+        "Robbe",
+        "Orca"
+      ],
+      "explanation": "Krill sind kleine Krebse. Auch riesige Blauwale ernähren sich fast nur davon."
+    },
+    {
+      "id": "polargebiete-pol-zu-pol",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Du reist vom Nordpol zum Südpol. Was kommt der Reihe nach?",
+      "hint": "Beginne am Nordpol.",
+      "items": [
+        "Nordkap in Norwegen",
+        "Deutschland",
+        "Äquator",
+        "Südspitze Afrikas",
+        "Antarktis"
+      ],
+      "explanation": "Von Pol zu Pol sind es rund 20.000 Kilometer."
+    },
+    {
+      "id": "polargebiete-eisformen",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Was gehört zusammen?",
+      "hint": "Wähle einen Begriff und tippe dann auf die passende Erklärung.",
+      "pairs": [
+        ["Packeis", "Zusammengeschobene Eisschollen"],
+        ["Gletscher", "Eisstrom an Land"],
+        ["Eisberg", "Abgebrochenes Eis im Meer"],
+        ["Schelfeis", "Schwimmender Rand des Eispanzers"]
+      ],
+      "explanation": "Wenn vom Schelfeis ein Stück abbricht, sagt man: Der Eisberg „kalbt“."
     }
   ]
 }

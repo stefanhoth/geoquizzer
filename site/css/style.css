@@ -42,14 +42,13 @@
   unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
 }
 
-/* Farbwelten. Neue Farbwelt: Block kopieren, Namen in schema/catalog.schema.json ergänzen. */
+/* Farbwelten. Neue Farbwelt: Block kopieren, Auswahl in js/app.js. */
 [data-theme] {
   --y: #ffcf33;
   --ok: light-dark(#1f7a3d, #23854a);
   --no: light-dark(#b3261e, #b9352c);
 }
-[data-theme='atlas'],
-[data-theme='abend'] {
+[data-theme='atlas'] {
   color-scheme: light dark;
   --sea: light-dark(#0b4a6f, #06283d);
   --on-sea: #fff;
@@ -83,13 +82,6 @@
   --river: #2583b5;
   --mark: #d4006a;
   --highlight: #e8873a;
-}
-[data-theme='abend'] {
-  --sky1: light-dark(#f79a6b, #0d2b4d);
-  --sky2: light-dark(#ffe6b8, #3f6c8c);
-  --title: light-dark(#3a1420, #fff);
-  --far: light-dark(#d9a08c, #2c5673);
-  --sun: light-dark(#fff3c4, #f4f1de);
 }
 [data-theme='neon'] {
   color-scheme: light;
@@ -154,11 +146,6 @@ header { position: relative; height: clamp(150px, 25vh, 260px); overflow: hidden
 #count { flex: none; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* Startseite */
-.rounds { list-style: none; margin: 16px 0 40px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.round { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 16px 18px; border-radius: 10px; text-decoration: none; background: linear-gradient(110deg, var(--sky1), var(--sky2)); color: var(--title); }
-.round strong { font: 700 22px/1.2 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; }
-.round small { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; }
-.round:focus-visible { outline-color: #ffcf33; }
 fieldset { border: 0; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 legend { padding: 0 0 8px; font-weight: 600; }
 .toggle { position: relative; cursor: pointer; }
@@ -263,7 +250,7 @@ legend { padding: 0 0 8px; font-weight: 600; }
   main { padding-top: 14px; }
   h1 { font-size: 22px; }
   #work, #foot { margin-top: 12px; }
-  .list, .rounds { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .list { grid-template-columns: minmax(0, 1fr); gap: 9px; }
   .item { min-height: 54px; }
   .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pictures .item { flex-direction: column; justify-content: center; gap: 8px; padding: 12px 8px; text-align: center; }

@@ -1,7 +1,7 @@
-// Spielt alle Runden im Browser durch: am Handy richtig, am Desktop falsch.
+// Spielt alle geschriebenen und einen Teil der erzeugten Fragen im Browser durch: am Handy richtig, am Desktop falsch.
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
-import { after, before, test } from 'node:test';
+import { after, before, describe, test } from 'node:test';
 import { chromium } from 'playwright';
 import { createProjection } from '../site/js/projection.js';
 import { serve } from '../tools/serve.js';
@@ -132,27 +132,45 @@ async function play(page, ids, right, name) {
   }
 }
 
-for (const quiz of catalog.quizzes) {
-  test(`${quiz.title}: alles richtig am Handy`, async () => {
-    const page = await open(PHONE, `#/quiz/${quiz.id}`);
-    await play(page, quiz.questions, true, `${quiz.id}-handy`);
-    assert.equal(await page.textContent('.big'), `${quiz.questions.length}/${quiz.questions.length}`);
-    assert.deepEqual(page.problems, []);
-  });
-  test(`${quiz.title}: alles falsch am Desktop`, async () => {
-    const page = await open(DESKTOP, `#/quiz/${quiz.id}`);
-    await play(page, quiz.questions, false, `${quiz.id}-desktop`);
-    assert.equal(await page.textContent('.big'), `0/${quiz.questions.length}`);
-    if (SHOTS) await page.screenshot({ path: `${SHOTS}/${quiz.id}-ergebnis.png` });
-    await page.click('#again');
-    await page.waitForSelector(`[data-question="${quiz.questions[0]}"]`);
-    assert.deepEqual(page.problems, []);
-  });
+// Startet eine Runde mit genau diesen Fragen
+async function openRun(options, ids) {
+  const page = await open(options);
+  await page.evaluate(async (ids) => {
+    const { createRun, saveRun } = await import('./js/quiz.js');
+    const { loadCatalog } = await import('./js/catalog.js');
+    saveRun(createRun(ids, (await loadCatalog()).questions));
+    location.hash = '#/mix';
+  }, ids);
+  return page;
 }
 
+const groups = catalog.categories.map((c) => [c.name, c.id, files.get(c.id).questions.map((q) => q.id)]);
+// Erzeugte Fragen sind alle gleich gebaut, jede 20. genügt
+const generated = [...questions.keys()].filter((id) => id.includes(':'));
+groups.push(['Länderfragen', 'laender', generated.filter((_, i) => i % 20 === 0)]);
+
+describe('Alle Fragen', { concurrency: 4 }, () => {
+  for (const [name, id, ids] of groups) {
+    test(`${name}: alles richtig am Handy`, async () => {
+      const page = await openRun(PHONE, ids);
+      await play(page, ids, true, `${id}-handy`);
+      assert.equal(await page.textContent('.big'), `${ids.length}/${ids.length}`);
+      assert.deepEqual(page.problems, []);
+    });
+    test(`${name}: alles falsch am Desktop`, async () => {
+      const page = await openRun(DESKTOP, ids);
+      await play(page, ids, false, `${id}-desktop`);
+      assert.equal(await page.textContent('.big'), `0/${ids.length}`);
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/${id}-ergebnis.png` });
+      await page.click('#again');
+      await page.waitForSelector(`[data-question="${ids[0]}"]`);
+      assert.deepEqual(page.problems, []);
+    });
+  }
+});
+
 test('Spielstand bleibt erhalten, „Weiß ich nicht“ zählt als falsch', async () => {
-  const quiz = catalog.quizzes[1];
-  const page = await open(PHONE, `#/quiz/${quiz.id}`);
+  const page = await openRun(PHONE, ['deutschland-thueringen', 'deutschland-schwerin']);
   await page.click('#skip');
   assert.match(await page.textContent('#foot strong'), /^Die Lösung: Thüringen/);
   await page.click('#next');
@@ -160,11 +178,12 @@ test('Spielstand bleibt erhalten, „Weiß ich nicht“ zählt als falsch', asyn
   await page.reload();
   assert.equal(await page.inputValue('#answer'), 'Schwe');
   await page.click('#back');
-  assert.match(await page.textContent(`a[href="#/quiz/${quiz.id}"]`), /Weiter bei 2 von 20/);
+  await page.waitForSelector('#start');
+  assert.match(await page.textContent('#main'), /Angefangene Runde fortsetzen \(Aufgabe 2 von 2\)/);
   assert.deepEqual(page.problems, []);
 });
 
-test('Eigene Mischung nach Thema und Aufgabenart', async () => {
+test('Runde nach Thema und Aufgabenart', async () => {
   const page = await open(PHONE);
   await noSideways(page, 'Startseite');
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/start-handy.png`, fullPage: true });
@@ -187,15 +206,15 @@ test('Eigene Mischung nach Thema und Aufgabenart', async () => {
 
 test('Startseite am Desktop', async () => {
   const page = await open(DESKTOP);
-  await page.waitForSelector('.round');
-  assert.equal(await page.locator('.round').count(), catalog.quizzes.length);
+  await page.waitForSelector('#start');
+  assert.equal(await page.locator('[name=category]').count(), catalog.categories.length);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/start-desktop.png`, fullPage: true });
   assert.deepEqual(page.problems, []);
 });
 
 test('Alle gesuchten Länder sind auch am Handy antippbar', async () => {
   const page = await open(PHONE);
-  await page.waitForSelector('.round');
+  await page.waitForSelector('#start');
   const list = [...questions.values()].filter((q) => ['neighbors', 'route'].includes(q.type));
   const small = [];
   // Sehr schmale Gebiete haben mit tapTolerancePx eine eigene Tipphilfe

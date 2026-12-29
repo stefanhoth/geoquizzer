@@ -89,13 +89,6 @@ export function validate(data) {
     if (q.distractors && new Set([q.answer, ...q.distractors]).size < 2 + (q.country ? 2 : 0)) fail('zu wenig verschiedene Antworten');
     if (q.map) checkMap(q, maps.get(q.map.id), fail);
   }
-
-  for (const id of duplicates(catalog.quizzes.map((q) => q.id))) errors.push(`catalog.json: Runde ${id} doppelt`);
-  for (const quiz of catalog.quizzes) {
-    for (const id of quiz.questions) {
-      if (!questions.has(id)) errors.push(`catalog.json ${quiz.id}: Frage ${id} gibt es nicht`);
-    }
-  }
   return errors;
 }
 
@@ -147,5 +140,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const written = [...data.files.values()].reduce((n, f) => n + f.questions.length, 0);
   const all = resolveQuestions(data).size;
-  console.log(`${written} geschriebene und ${all - written} erzeugte Fragen, ${data.catalog.quizzes.length} Runden und ${data.maps.size} Karten sind in Ordnung.`);
+  console.log(`${written} geschriebene und ${all - written} erzeugte Fragen und ${data.maps.size} Karten sind in Ordnung.`);
 }

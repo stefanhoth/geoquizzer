@@ -1,22 +1,11 @@
-// Startseite: fertige Runden und die eigene Mischung.
-import { loadRun } from './quiz.js';
+// Startseite: Themen, Aufgabenarten und Länge der Runde wählen.
+import { createRun, loadRun, saveRun } from './quiz.js';
 import { showScene } from './scene.js';
 import { load, save } from './store.js';
 import { TYPES } from './types/index.js';
 import { $, esc, shuffle } from './util.js';
 
 const SIZES = [10, 20, 40];
-
-function progress(key, questions) {
-  const run = loadRun(key, questions);
-  if (run && run.at < run.ids.length && (run.at > 0 || run.results.length)) {
-    return `Weiter bei ${run.at + 1} von ${run.ids.length}`;
-  }
-  const best = load(`${key}:best`);
-  return best ? `Bestes Ergebnis: ${best.right} von ${best.total}` : '';
-}
-
-export const quizKey = (id) => `quiz:${id}`;
 
 export function matchingQuestions(questions, { categories, types }) {
   return [...questions.values()].filter(
@@ -44,7 +33,7 @@ export function pickMix(list, size) {
   return shuffle(picked);
 }
 
-export function showHome({ categories, quizzes, questions }) {
+export function showHome({ categories, questions }) {
   showScene('europa');
   $('count').textContent = '';
   const used = categories.filter((c) => [...questions.values()].some((q) => q.category.id === c.id));
@@ -58,20 +47,14 @@ export function showHome({ categories, quizzes, questions }) {
     types: keep(saved.types, Object.keys(TYPES)),
     size: SIZES.includes(saved.size) ? saved.size : SIZES[0],
   };
-  const mixProgress = progress('mix', questions);
+  const run = loadRun(questions);
+  const unfinished = run && run.at < run.ids.length && (run.at > 0 || run.results.length > 0);
 
   const box = (name, value, label, on, type = 'checkbox') =>
     `<label class="toggle"><input type="${type}" name="${name}" value="${value}" ${on ? 'checked' : ''}><span>${esc(label)}</span></label>`;
 
-  $('main').innerHTML = `<h2 id="heading" tabindex="-1">Fertige Runden</h2>
-<ul class="rounds">${quizzes
-    .map(
-      (quiz) =>
-        `<li><a class="round" data-theme="${quiz.theme}" href="#/quiz/${quiz.id}"><strong>${esc(quiz.title)}</strong><span>${esc(quiz.description)}</span><small>${[`Klasse ${quiz.grade}`, `${quiz.questions.length} Fragen`, progress(quizKey(quiz.id), questions)].filter(Boolean).join(' · ')}</small></a></li>`,
-    )
-    .join('')}</ul>
-<h2>Eigene Mischung</h2>
-${mixProgress.startsWith('Weiter') ? `<p class="tip"><a href="#/mix">Angefangene Mischung fortsetzen</a> (${mixProgress})</p>` : ''}
+  $('main').innerHTML = `<h2 id="heading" tabindex="-1">Stell deine Runde zusammen</h2>
+${unfinished ? `<p class="tip"><a href="#/mix">Angefangene Runde fortsetzen</a> (Aufgabe ${run.at + 1} von ${run.ids.length})</p>` : ''}
 <form id="mix">
 <fieldset><legend>Themen</legend>${used.map((c) => box('category', c.id, c.name, chosen.categories.includes(c.id))).join('')}</fieldset>
 <fieldset><legend>Aufgabenarten</legend>${Object.entries(TYPES)
@@ -87,8 +70,9 @@ ${mixProgress.startsWith('Weiter') ? `<p class="tip"><a href="#/mix">Angefangene
     types: values('type'),
     size: Number(values('size')[0]),
   });
+  const pick = () => pickMix(matchingQuestions(questions, settings()), settings().size);
   const update = () => {
-    const count = pickMix(matchingQuestions(questions, settings()), settings().size).length;
+    const count = pick().length;
     $('start').disabled = !count;
     $('start').textContent = !count
       ? 'Keine passenden Aufgaben'
@@ -102,27 +86,10 @@ ${mixProgress.startsWith('Weiter') ? `<p class="tip"><a href="#/mix">Angefangene
   };
   form.onsubmit = (event) => {
     event.preventDefault();
-    const ids = pickMix(matchingQuestions(questions, settings()), settings().size);
+    const ids = pick();
     if (!ids.length) return;
-    save('mix-questions', ids);
-    save('mix', null);
-    save('mix:best', null);
+    saveRun(createRun(ids, questions));
     location.hash = '#/mix';
   };
   update();
-}
-
-// Die gespeicherte Mischung als Quiz, oder null
-export function mixQuiz(questions) {
-  const ids = load('mix-questions')?.filter?.((id) => questions.has(id));
-  if (!ids?.length) return null;
-  const nearby = ids.some((id) => ['deutschland', 'europa'].includes(questions.get(id).category.id));
-  return {
-    key: 'mix',
-    title: 'Eigene Mischung',
-    theme: nearby ? 'atlas' : 'neon',
-    landscape: nearby ? 'europa' : 'welt',
-    questions: ids,
-    shuffled: true,
-  };
 }

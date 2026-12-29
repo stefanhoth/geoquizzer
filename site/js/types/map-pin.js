@@ -6,6 +6,7 @@ const offset = (q, a) => distanceKm(a, q.target.position);
 
 export default {
   label: 'Nadel setzen',
+  ownsMap: true,
   solutionIn: 'map',
   hint: (q) => `Setze die Nadel. Bis ${q.toleranceKm} km daneben zählt als richtig.`,
   isReady: (q, a) => a != null,

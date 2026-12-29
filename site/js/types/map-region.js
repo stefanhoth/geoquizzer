@@ -21,6 +21,7 @@ function regionAt(event, q) {
 
 export default {
   label: 'Auf der Karte antippen',
+  ownsMap: true,
   solutionIn: 'headline',
   isReady: (q, a) => a?.length === q.answers.length,
   isCorrect: (q, a) => a.length === q.answers.length && a.every((x) => q.answers.includes(x)),
@@ -30,9 +31,9 @@ export default {
   mount({ q, map, work, done, answer, setDraft }) {
     const view = drawMap(work, map, q, { selectable: true, done });
     const paint = () =>
-      view.paint(({ regionLabel }) => {
+      view.paint(({ regionLabel, highlightLabels }) => {
         const chosen = answer() ?? [];
-        return view.regions
+        const labels = view.regions
           .map((el) => {
             const id = el.dataset.region;
             const on = chosen.includes(id);
@@ -44,6 +45,7 @@ export default {
             return done && good ? regionLabel(el) : '';
           })
           .join('');
+        return highlightLabels() + labels;
       });
     if (!done) {
       view.svg.onclick = (event) => {

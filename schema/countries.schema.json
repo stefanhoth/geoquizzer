@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Länderdaten",
+  "type": "object",
+  "required": [
+    "countries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "countries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "neighbors"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Kürzel nach ISO 3166, wie auf den Karten",
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "article": {
+            "description": "Nur wenn der Name einen Artikel braucht: die Schweiz, der Irak, die USA (plural)",
+            "enum": [
+              "die",
+              "der",
+              "plural"
+            ]
+          },
+          "category": {
+            "description": "Kategorie aus catalog.json",
+            "type": "string",
+            "minLength": 1
+          },
+          "capital": {
+            "description": "Ohne Hauptstadt entstehen keine Hauptstadtfragen",
+            "type": "string",
+            "minLength": 1
+          },
+          "capitalAliases": {
+            "description": "Weitere Schreibweisen beim Eintippen",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "grade": {
+            "description": "Klassenstufe. Ohne Angabe entstehen keine Fragen, das Land zählt nur für Grenzen und Landwege",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 13
+          },
+          "location": {
+            "description": "Ersetzt „in Europa“ usw. in der Erklärung",
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "description": "Zusatz zur Hauptstadt in der Erklärung",
+            "type": "string",
+            "minLength": 1
+          },
+          "overseas": {
+            "description": "Hat Gebiete auf anderen Kontinenten, gefragt wird nur nach Nachbarn in Europa",
+            "type": "boolean"
+          },
+          "micro": {
+            "description": "Kleinststaat, auf der Karte nicht antippbar",
+            "type": "boolean"
+          },
+          "skipNeighbors": {
+            "description": "Keine Frage nach den Nachbarn, z. B. weil sie auf dem Handy zu klein sind",
+            "type": "boolean"
+          },
+          "neighbors": {
+            "description": "Kürzel aller Länder mit gemeinsamer Landgrenze",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          "exclave": {
+            "description": "Abgetrennter Landesteil. only: Nachbarn, die nur an ihn grenzen, shared: Nachbarn, die an beide Teile grenzen. Ein Landweg darf nicht von einem Teil in den anderen springen.",
+            "type": "object",
+            "required": [
+              "name",
+              "only"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "only": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                }
+              },
+              "shared": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                }
+              }
+            }
+          },
+          "mapMargin": {
+            "description": "Rand um das Land in km bei der Frage nach Nachbarn, falls sonst nur die Lösungen zu sehen sind",
+            "type": "integer",
+            "minimum": 100
+          }
+        }
+      }
+    }
+  }
+}

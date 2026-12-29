@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createProjection, distanceKm } from '../site/js/projection.js';
 import { TYPES } from '../site/js/types/index.js';
-import { readData, validate } from '../tools/validate.js';
+import { canCross, shortestRoute } from '../site/js/countries.js';
+import { pickMix } from '../site/js/home.js';
+import { readData, resolveQuestions, validate } from '../tools/validate.js';
 
 const near = (actual, expected, tolerance) =>
   actual.forEach((v, i) => assert.ok(Math.abs(v - expected[i]) <= tolerance, `${actual} statt ${expected}`));
@@ -20,6 +22,8 @@ test('Prüfung findet typische Fehler', () => {
   assert.match(broken((d, f) => delete f('deutschland', 'text').answers), /answers/);
   assert.match(broken((d, f) => (f('afrika', 'map-region').answers = ['XX'])), /XX fehlt/);
   assert.match(broken((d, f) => (f('afrika', 'map-pin').target.position = [-100, 60])), /außerhalb/);
+  assert.match(broken((d) => d.countries.countries[0].neighbors.pop()), /nicht auf beiden Seiten/);
+  assert.match(broken((d, f) => (f('europa', 'route').to = 'IS')), /mindestens ein Land/);
   assert.match(broken((d) => d.catalog.quizzes[0].questions.push('gibt-es-nicht')), /gibt es nicht/);
   assert.match(broken((d) => d.files.get('asien').questions.push(d.files.get('asien').questions[0])), /ID gibt es schon/);
 });
@@ -61,4 +65,40 @@ test('Übrige Fragetypen', () => {
   const match = { pairs: [['a', '1'], ['b', '2']] };
   assert.ok(TYPES.match.isCorrect(match, [0, 1]) && !TYPES.match.isCorrect(match, [1, 0]));
   assert.ok(!TYPES.match.isReady(match, [0, null]));
+});
+
+test('Landweg', () => {
+  const data = readData();
+  const questions = resolveQuestions(data);
+  const { isCorrect, note } = TYPES.route;
+  const q = questions.get('europa-landweg-estland-deutschland');
+  assert.ok(isCorrect(q, ['LV', 'LT', 'PL']));
+  assert.ok(isCorrect(q, ['LV', 'BY', 'UA', 'SK', 'CZ']), 'Umwege zählen auch');
+  assert.ok(!isCorrect(q, ['LV', 'PL']) && !isCorrect(q, ['PL', 'LT', 'LV']));
+  assert.match(note(q, ['LV', 'PL']), /Lettland und Polen haben keine gemeinsame Grenze/);
+  // Kaliningrad hat keine Landverbindung zum übrigen Russland
+  assert.ok(!isCorrect(q, ['RU', 'PL']));
+  assert.match(note(q, ['RU', 'PL']), /Kaliningrad/);
+  const { countries } = q;
+  assert.ok(canCross(countries.get('RU'), 'PL', 'LT') && !canCross(countries.get('RU'), 'PL', 'LV'));
+  assert.deepEqual(shortestRoute('FR', 'DK', countries), ['FR', 'DE', 'DK']);
+  assert.deepEqual(shortestRoute('FR', 'IS', countries), []);
+});
+
+test('Erzeugte Länderfragen', () => {
+  const questions = resolveQuestions(readData());
+  assert.equal(questions.get('capital:CH').prompt, 'Wie heißt die Hauptstadt der Schweiz?');
+  assert.equal(questions.get('capital:IQ').prompt, 'Wie heißt die Hauptstadt des Irak?');
+  assert.equal(questions.get('flag:NL:reverse').prompt, 'Welche Flagge gehört zu den Niederlanden?');
+  assert.deepEqual([...questions.get('neighbors:CH').answers].sort(), ['AT', 'DE', 'FR', 'IT']);
+  assert.ok(TYPES.capital.isCorrect(questions.get('capital:UA:text'), 'Kiew'));
+});
+
+test('Mischung verteilt die Aufgabenarten und wiederholt kein Land', () => {
+  const questions = resolveQuestions(readData());
+  const mix = pickMix([...questions.values()], 40).map((id) => questions.get(id));
+  assert.equal(mix.length, 40);
+  for (const type of Object.keys(TYPES)) assert.equal(mix.filter((q) => q.type === type).length, 4, type);
+  const countries = mix.filter((q) => q.country).map((q) => `${q.type}:${q.country}`);
+  assert.equal(new Set(countries).size, countries.length);
 });

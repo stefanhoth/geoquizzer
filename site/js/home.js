@@ -24,6 +24,26 @@ export function matchingQuestions(questions, { categories, types }) {
   );
 }
 
+// Mischt gleichmäßig über die Aufgabenarten, sonst gäbe es fast nur Länderfragen.
+// Jedes Land kommt je Aufgabenart höchstens einmal vor.
+export function pickMix(list, size) {
+  const groups = new Map();
+  const seen = new Set();
+  for (const q of shuffle(list)) {
+    const key = q.country ? `${q.type}:${q.country}` : q.id;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (!groups.has(q.type)) groups.set(q.type, []);
+    groups.get(q.type).push(q.id);
+  }
+  const picked = [];
+  const queues = shuffle([...groups.values()]);
+  while (picked.length < size && queues.some((g) => g.length)) {
+    for (const group of queues) if (group.length && picked.length < size) picked.push(group.pop());
+  }
+  return shuffle(picked);
+}
+
 export function showHome({ categories, quizzes, questions }) {
   showScene('europa');
   $('count').textContent = '';
@@ -68,7 +88,7 @@ ${mixProgress.startsWith('Weiter') ? `<p class="tip"><a href="#/mix">Angefangene
     size: Number(values('size')[0]),
   });
   const update = () => {
-    const count = Math.min(settings().size, matchingQuestions(questions, settings()).length);
+    const count = pickMix(matchingQuestions(questions, settings()), settings().size).length;
     $('start').disabled = !count;
     $('start').textContent = !count
       ? 'Keine passenden Aufgaben'
@@ -82,9 +102,9 @@ ${mixProgress.startsWith('Weiter') ? `<p class="tip"><a href="#/mix">Angefangene
   };
   form.onsubmit = (event) => {
     event.preventDefault();
-    const ids = shuffle(matchingQuestions(questions, settings()).map((q) => q.id));
+    const ids = pickMix(matchingQuestions(questions, settings()), settings().size);
     if (!ids.length) return;
-    save('mix-questions', ids.slice(0, settings().size));
+    save('mix-questions', ids);
     save('mix', null);
     save('mix:best', null);
     location.hash = '#/mix';

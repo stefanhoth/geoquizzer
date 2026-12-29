@@ -97,6 +97,7 @@ export function playQuiz(quiz, questions, isCurrent) {
       if (!isCurrent() || run !== activeRun || run.at !== position) return;
     }
 
+    const instant = type.isInstant?.(q) ?? type.instant;
     const result = run.results[position];
     const done = Boolean(result);
     const answer = () => (done ? result.answer : run.draft);
@@ -104,13 +105,13 @@ export function playQuiz(quiz, questions, isCurrent) {
     main.innerHTML = `<div class="question ${q.map ? 'with-map' : ''}" data-question="${q.id}">
 <div><p class="topic">${esc(q.category.name)}</p><h2 id="heading" tabindex="-1">${esc(q.prompt)}</h2>${hint ? `<p class="tip">${esc(hint)}</p>` : ''}</div>
 <div id="work"></div>
-<div id="foot" aria-live="polite"><div id="control"></div>${done ? feedback(q, type, result, map) : buttons(type)}</div></div>`;
+<div id="foot" aria-live="polite"><div id="control"></div>${done ? feedback(q, type, result, map) : buttons(instant)}</div></div>`;
 
     const check = () => type.isReady(q, answer()) && finish(answer());
     const updateCheck = () => {
       if ($('check')) $('check').disabled = !type.isReady(q, answer());
     };
-    const ownsMap = q.type.startsWith('map-');
+    const { ownsMap } = type;
     let paintBackground = null;
     if (q.map && !ownsMap) {
       const view = drawMap($('work'), map, q, { done });
@@ -155,8 +156,8 @@ export function playQuiz(quiz, questions, isCurrent) {
     }
   }
 
-  const buttons = (type) =>
-    `${type.instant ? '' : '<button class="go" id="check" disabled>Antwort prüfen</button>'}<button class="link" id="skip">Weiß ich nicht</button>`;
+  const buttons = (instant) =>
+    `${instant ? '' : '<button class="go" id="check" disabled>Antwort prüfen</button>'}<button class="link" id="skip">Weiß ich nicht</button>`;
 
   function feedback(q, type, { ok, answer }, map) {
     const solution = esc(type.solution(q, { map }));
@@ -166,7 +167,7 @@ export function playQuiz(quiz, questions, isCurrent) {
     if (!ok && skipped) headline = `Die Lösung: ${solution}`;
     else if (!ok && type.solutionIn === 'headline') headline = `Nicht ganz. Richtig ist: ${solution}`;
     else if (!ok) headline = 'Nicht ganz.';
-    if (!ok && !skipped && type.solutionIn === 'text') extra = `${solution}.`;
+    if (!ok && !skipped && type.solutionIn === 'text' && !type.hideSolutionText) extra = `${solution}.`;
     const note = skipped ? '' : esc(type.note?.(q, answer, ok) ?? '');
     const last = run.at === run.ids.length - 1;
     return `<p><strong>${headline}</strong>${[extra, esc(q.explanation), note].filter(Boolean).join(' ')}</p><button class="go next" id="next">${last ? 'Zur Auswertung' : 'Weiter'}</button>`;

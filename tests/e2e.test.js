@@ -5,10 +5,11 @@ import { after, before, test } from 'node:test';
 import { chromium } from 'playwright';
 import { createProjection } from '../site/js/projection.js';
 import { serve } from '../tools/serve.js';
-import { readData } from '../tools/validate.js';
+import { readData, resolveQuestions } from '../tools/validate.js';
 
-const { catalog, files, maps } = readData();
-const questions = new Map([...files.values()].flatMap((f) => f.questions.map((q) => [q.id, q])));
+const data = readData();
+const { catalog, files, maps } = data;
+const questions = resolveQuestions(data);
 const PHONE = { viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true };
 const DESKTOP = { viewport: { width: 1280, height: 800 } };
 const SHOTS = process.env.SHOTS; // Ordner für Bildschirmfotos
@@ -29,6 +30,7 @@ after(async () => {
 
 async function open(options, hash = '') {
   const page = await (await browser.newContext(options)).newPage();
+  page.setDefaultTimeout(8000);
   page.problems = [];
   page.on('pageerror', (e) => page.problems.push(e.message));
   page.on('console', (m) => m.type() === 'error' && page.problems.push(m.text()));
@@ -59,7 +61,9 @@ const regionPoint = (page, id) =>
           const x = box.x + (box.width * i) / n;
           const y = box.y + (box.height * j) / n;
           if (x < map.x || x > map.right || y < map.y || y > map.bottom) continue;
-          if (document.elementFromPoint(x, y) === el) return [x, y];
+          // Rand meiden, ein Klick landet nur auf ganzen Pixeln
+          const near = [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]];
+          if (near.every(([a, b]) => document.elementFromPoint(x + a, y + b) === el)) return [x, y];
         }
       }
     }
@@ -68,23 +72,27 @@ const regionPoint = (page, id) =>
 
 async function answer(page, q, right) {
   const tap = (selector) => page.locator(selector).click();
-  if (q.type === 'choice') return tap(right ? '#i0' : '#i1');
-  if (q.type === 'text') await page.fill('#answer', right ? q.answers[0].toLowerCase() : 'Quatsch');
+  const typed = q.type === 'text' || q.input === 'text';
+  if (q.answer) return tap(right ? '#i0' : '#i1');
+  if (typed) await page.fill('#answer', right ? q.answers[0].toLowerCase() : 'Quatsch');
   if (q.type === 'order') {
     for (const i of right ? q.items.keys() : [...q.items.keys()].reverse()) await tap(`#i${i}`);
   }
   if (q.type === 'match') {
     for (const i of right ? q.pairs.keys() : [...q.pairs.keys()].reverse()) await tap(`#k${i}`);
   }
-  if (q.type.startsWith('map-')) await page.locator('#map').scrollIntoViewIfNeeded();
-  if (q.type === 'map-region') {
-    let ids = q.answers;
+  if (['map-region', 'map-pin', 'neighbors', 'route'].includes(q.type)) await page.locator('#map').scrollIntoViewIfNeeded();
+  if (['map-region', 'neighbors', 'route'].includes(q.type)) {
+    const wanted = q.answers ?? q.map.focus.slice(1, -1);
+    let ids = wanted;
     if (!right) {
       const all = await page.locator('[data-region]').evaluateAll((els) => els.map((e) => e.dataset.region));
       ids = [];
       for (const id of all) {
-        if (ids.length < q.answers.length && !q.answers.includes(id) && (await regionPoint(page, id))) ids.push(id);
+        if (!ids.length && !wanted.includes(id) && (await regionPoint(page, id))) ids.push(id);
       }
+      // Ein falsches Gebiet genügt, die übrigen stimmen
+      if (q.answers) ids.push(...wanted.slice(1));
     }
     for (const id of ids) {
       const point = await regionPoint(page, id);
@@ -98,6 +106,7 @@ async function answer(page, q, right) {
     const point = right ? [x, y] : [view[0] + view[2] * (x > view[0] + view[2] / 2 ? 0.1 : 0.9), y];
     await page.mouse.click(...(await mapPoint(page, ...point)));
   }
+  assert.ok(await page.isEnabled('#check'), `${q.id}: Antwort unvollständig`);
   await tap('#check');
 }
 
@@ -180,4 +189,41 @@ test('Startseite am Desktop', async () => {
   assert.equal(await page.locator('.round').count(), catalog.quizzes.length);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/start-desktop.png`, fullPage: true });
   assert.deepEqual(page.problems, []);
+});
+
+test('Alle Nachbarländer und Landwege sind auch am Handy antippbar', async () => {
+  const page = await open(PHONE);
+  await page.waitForSelector('.round');
+  const list = [...questions.values()].filter((q) => ['neighbors', 'route'].includes(q.type));
+  const small = [];
+  for (const q of list) {
+    const { areas, others } = await page.evaluate(async (id) => {
+      const { drawMap } = await import('./js/map.js');
+      const { loadCatalog, loadMap } = await import('./js/catalog.js');
+      window.catalog ??= await loadCatalog();
+      const q = window.catalog.questions.get(id);
+      const main = document.getElementById('main');
+      main.innerHTML = '<div id="work"></div>';
+      scrollTo(0, 0);
+      drawMap(document.getElementById('work'), await loadMap(q.map.id), q, { selectable: true });
+      const map = document.getElementById('map').getBoundingClientRect();
+      const count = {};
+      for (let x = map.x + 1; x < map.right; x += 2) {
+        for (let y = map.y + 1; y < map.bottom; y += 2) {
+          const region = document.elementFromPoint(x, y)?.dataset?.region;
+          if (region) count[region] = (count[region] ?? 0) + 4;
+        }
+      }
+      const wanted = q.answers ?? q.map.focus.slice(1, -1);
+      return {
+        areas: wanted.map((r) => [r, count[r] ?? 0]),
+        others: Object.entries(count).filter(([r, area]) => !wanted.includes(r) && area > 40).length,
+      };
+    }, q.id);
+    // Es muss auch falsche Länder zu sehen geben, sonst verrät die Karte die Lösung
+    if (!others) small.push(`${q.id}: nur Lösungen sichtbar`);
+    // 80 Quadratpixel sind etwa 9 mal 9 Pixel
+    for (const [region, area] of areas) if (area < 80) small.push(`${q.id}: ${region} ${area}`);
+  }
+  assert.deepEqual(small, []);
 });

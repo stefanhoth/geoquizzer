@@ -92,6 +92,20 @@
         "Urwaldriesen"
       ],
       "explanation": "Die Urwaldriesen können über 60 Meter hoch werden. Das Kronendach fängt so viel Licht ab, dass es am Boden ziemlich dunkel ist."
+    },
+    {
+      "id": "suedamerika-landweg-argentinien-kolumbien",
+      "type": "route",
+      "grade": 6,
+      "from": "AR",
+      "to": "CO"
+    },
+    {
+      "id": "suedamerika-landweg-ecuador-uruguay",
+      "type": "route",
+      "grade": 7,
+      "from": "EC",
+      "to": "UY"
     }
   ]
 }

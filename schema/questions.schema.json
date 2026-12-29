@@ -93,9 +93,7 @@
       "required": [
         "id",
         "type",
-        "grade",
-        "prompt",
-        "explanation"
+        "grade"
       ],
       "properties": {
         "id": {
@@ -109,7 +107,11 @@
             "map-region",
             "map-pin",
             "order",
-            "match"
+            "match",
+            "flag",
+            "capital",
+            "neighbors",
+            "route"
           ]
         },
         "grade": {
@@ -152,6 +154,8 @@
           "then": {
             "description": "Auswählen: eine richtige Antwort",
             "required": [
+              "prompt",
+              "explanation",
               "answer",
               "distractors"
             ],
@@ -189,6 +193,8 @@
           "then": {
             "description": "Eintippen",
             "required": [
+              "prompt",
+              "explanation",
               "answers"
             ],
             "properties": {
@@ -223,6 +229,8 @@
           "then": {
             "description": "Auf der Karte antippen",
             "required": [
+              "prompt",
+              "explanation",
               "answers",
               "map"
             ],
@@ -260,6 +268,8 @@
           "then": {
             "description": "Nadel setzen",
             "required": [
+              "prompt",
+              "explanation",
               "target",
               "toleranceKm",
               "map"
@@ -303,6 +313,8 @@
           "then": {
             "description": "Sortieren",
             "required": [
+              "prompt",
+              "explanation",
               "items"
             ],
             "properties": {
@@ -334,6 +346,8 @@
           "then": {
             "description": "Zuordnen",
             "required": [
+              "prompt",
+              "explanation",
               "pairs"
             ],
             "properties": {
@@ -354,9 +368,131 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "flag"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "description": "Flaggen. Text und Auswahl entstehen aus den Länderdaten.",
+            "required": [
+              "country"
+            ],
+            "properties": {
+              "country": {
+                "$ref": "#/$defs/country"
+              },
+              "ask": {
+                "description": "Was gesucht ist: das Land (Standard) oder die Flagge",
+                "enum": [
+                  "country",
+                  "flag"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "capital"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "description": "Hauptstädte. Text und Auswahl entstehen aus den Länderdaten.",
+            "required": [
+              "country"
+            ],
+            "properties": {
+              "country": {
+                "$ref": "#/$defs/country"
+              },
+              "ask": {
+                "description": "Was gesucht ist: die Hauptstadt (Standard) oder das Land",
+                "enum": [
+                  "capital",
+                  "country"
+                ]
+              },
+              "input": {
+                "description": "Auswählen (Standard) oder eintippen",
+                "enum": [
+                  "choice",
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "neighbors"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "description": "Nachbarländer auf der Karte antippen. Alles entsteht aus den Länderdaten.",
+            "required": [
+              "country"
+            ],
+            "properties": {
+              "country": {
+                "$ref": "#/$defs/country"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "route"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "description": "Landweg von Land zu Land. Die Karte richtet sich nach der Kategorie.",
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/country"
+              },
+              "to": {
+                "$ref": "#/$defs/country"
+              }
+            }
+          }
         }
       ],
       "unevaluatedProperties": false
+    },
+    "country": {
+      "description": "Länderkürzel aus data/countries.json",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
     }
   }
 }

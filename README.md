@@ -1,59 +1,61 @@
 # GeoQuizzer
 
-Geografie-Quiz als WebApp, für Handy und Desktop. 100 Fragen für Klasse 6 und 7, sechs Aufgabenarten, fünf fertige Runden und eine eigene Mischung nach Thema und Aufgabenart.
+A geography quiz as a web app, for phone and desktop. It has 100 questions for German school years 6 and 7, six question types, five ready-made rounds, and a custom mix by topic and question type. The app itself is in German.
 
-Die App besteht aus statischen Dateien in `site/`, ohne Build-Schritt. Jeder Push auf `main` wird geprüft und danach über GitHub Pages veröffentlicht. Dafür muss unter *Settings → Pages* als Quelle „GitHub Actions“ eingestellt sein.
+Play it at <https://stefanhoth.github.io/geoquizzer/>.
 
-## Lokal starten
+The app consists of static files in `site/`, with no build step. Every push to `main` is tested and then published to GitHub Pages. This needs *Settings → Pages → Source* set to "GitHub Actions".
 
-Benötigt Node.js 22 oder neuer.
+## Run it locally
+
+Requires Node.js 22 or later.
 
 ```sh
 npm install
 npm start           # http://localhost:8080
-npm test            # Fragenkatalog und Logik prüfen
-npx playwright install chromium   # einmalig, für den nächsten Befehl
-npm run test:e2e    # alle Runden im Browser durchspielen
+npm test            # check the question catalog and the logic
+npx playwright install chromium   # once, for the next command
+npm run test:e2e    # play all rounds in a browser
 ```
 
-## Aufbau
+## Layout
 
-| Pfad | Inhalt |
+| Path | Contents |
 | --- | --- |
-| `site/data/catalog.json` | Kategorien und fertige Runden |
-| `site/data/questions/<kategorie>.json` | Fragen, eine Datei je Kategorie |
-| `site/data/maps/<karte>.json` | Karten mit Gebieten, Flüssen und Ausschnitten |
-| `site/js/types/` | ein Modul je Fragetyp |
-| `schema/` | JSON-Schemas, Editoren zeigen damit Hilfe und Fehler an |
+| `site/data/catalog.json` | categories and ready-made rounds |
+| `site/data/questions/<category>.json` | questions, one file per category |
+| `site/data/maps/<map>.json` | maps with regions, rivers and views |
+| `site/js/types/` | one module per question type |
+| `schema/` | JSON schemas, which give editors completion and error hints |
 
-## Frage hinzufügen
+## Add a question
 
-Frage in die Datei ihrer Kategorie eintragen, dann `npm run validate`. In der eigenen Mischung erscheint sie sofort. Für eine fertige Runde die ID zusätzlich in `catalog.json` eintragen.
+Add the question to the file of its category, then run `npm run validate`. It shows up in the custom mix right away. To put it in a ready-made round, add its ID to `catalog.json` as well.
 
-Alle Fragen haben diese Felder:
+All questions share these fields:
 
-| Feld | Bedeutung |
+| Field | Meaning |
 | --- | --- |
-| `id` | eindeutig, beginnt mit der Kategorie, z. B. `afrika-nil`. Später nicht ändern, Spielstände hängen daran |
-| `type` | Fragetyp, siehe unten |
-| `grade` | Klassenstufe |
-| `prompt` | die Frage |
-| `explanation` | Erklärung nach der Antwort |
-| `hint` | optional, kurze Anleitung unter der Frage |
-| `map` | Karte zur Frage, bei Kartentypen Pflicht |
+| `id` | unique, starts with the category, for example `afrika-nil`. Don't change it later, saved games refer to it |
+| `type` | question type, see below |
+| `grade` | school year |
+| `prompt` | the question |
+| `explanation` | shown after the answer |
+| `hint` | optional, short instruction below the question |
+| `map` | map for the question, required for map types |
 
-Dazu kommen die Felder des Typs:
+Each type adds its own fields:
 
-| `type` | Aufgabe | Felder |
+| `type` | Task | Fields |
 | --- | --- | --- |
-| `choice` | Auswählen | `answer`, `distractors` (1 bis 7 falsche Antworten) |
-| `text` | Eintippen | `answers` (erlaubte Schreibweisen, die erste ist die Lösung), optional `exact` ohne Tippfehler-Toleranz |
-| `map-region` | Gebiet antippen | `answers` (IDs der Gebiete), optional `tapTolerancePx` für sehr schmale Gebiete |
-| `map-pin` | Nadel setzen | `target` (`name`, `position`), `toleranceKm` |
-| `order` | Sortieren | `items` in richtiger Reihenfolge |
-| `match` | Zuordnen | `pairs`, je zwei zusammengehörige Begriffe |
+| `choice` | pick an answer | `answer`, `distractors` (1 to 7 wrong answers) |
+| `text` | type the answer | `answers` (accepted spellings, the first one is shown as the solution), optional `exact` to reject typos |
+| `map-region` | tap a region | `answers` (region IDs), optional `tapTolerancePx` for very narrow regions |
+| `map-pin` | place a pin | `target` (`name`, `position`), `toleranceKm` |
+| `order` | sort | `items` in the correct order |
+| `match` | match pairs | `pairs`, two matching terms each |
 
-Antworten werden beim Spielen gemischt. Positionen sind immer `[Längengrad, Breitengrad]`, also Osten zuerst.
+Answers are shuffled during play. Positions are always `[longitude, latitude]`.
 
 ```json
 {
@@ -68,18 +70,18 @@ Antworten werden beim Spielen gemischt. Positionen sind immer `[Längengrad, Bre
 }
 ```
 
-Im Feld `map` gibt es außer `id` und `view` noch `highlightRiver` (Fluss markieren), `marker` (Fragezeichen an einer Position), `disabled` (nicht antippbare Gebiete) und `showEquator`. Länder haben die Kürzel nach ISO 3166 (`DE`, `FR`), Bundesländer ebenso (`DE-BY`).
+Besides `id` and `view`, `map` accepts `highlightRiver` (mark a river), `marker` (question mark at a position), `disabled` (regions that can't be tapped) and `showEquator`. Countries use ISO 3166 codes (`DE`, `FR`), and so do German states (`DE-BY`).
 
-## Erweitern
+## Extend it
 
-- **Kategorie:** in `catalog.json` eintragen und `site/data/questions/<id>.json` anlegen.
-- **Runde:** Eintrag unter `quizzes` in `catalog.json`. Farbwelten sind `atlas`, `abend` und `neon`, Landschaften `europa` und `welt`.
-- **Fragetyp:** Modul in `site/js/types/` anlegen, in `index.js` eintragen und das Schema `schema/questions.schema.json` ergänzen. Als Vorlage eignet sich `choice.js`. Ein Modul liefert `label`, `solutionIn`, `isReady`, `isCorrect`, `solution`, `describe` und `mount`.
+- **Category:** add it to `catalog.json` and create `site/data/questions/<id>.json`.
+- **Round:** add an entry under `quizzes` in `catalog.json`. Themes are `atlas`, `abend` and `neon`, landscapes are `europa` and `welt`.
+- **Question type:** add a module in `site/js/types/`, register it in `index.js`, and extend `schema/questions.schema.json`. `choice.js` is a good template. A module provides `label`, `solutionIn`, `isReady`, `isCorrect`, `solution`, `describe` and `mount`.
 
-## Daten und Schrift
+## Data and font
 
-- Karten: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei
-- Schrift: [Barlow](https://github.com/jpt/barlow), SIL Open Font License, liegt in `site/fonts`
-- Spielstände bleiben im Browser. Die App lädt nichts von fremden Servern.
+- Maps: [Natural Earth](https://www.naturalearthdata.com/), public domain
+- Font: [Barlow](https://github.com/jpt/barlow), SIL Open Font License, included in `site/fonts`
+- Saved games stay in the browser. The app loads nothing from other servers.
 
-Der Code steht unter der [MIT-Lizenz](LICENSE).
+The code is released under the [MIT License](LICENSE).

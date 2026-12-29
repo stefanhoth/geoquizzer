@@ -170,6 +170,7 @@ test('Eigene Mischung nach Thema und Aufgabenart', async () => {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/start-handy.png`, fullPage: true });
   for (const box of await page.locator('[name=category]:not([value=afrika])').all()) await box.uncheck();
   for (const box of await page.locator('[name=type]:not([value=map-region])').all()) await box.uncheck();
+  await page.check('[name=size][value="20"]');
   const count = files.get('afrika').questions.filter((q) => q.type === 'map-region').length;
   assert.equal(await page.textContent('#start'), `${count} Aufgaben starten`);
   await page.click('#start');
@@ -192,11 +193,13 @@ test('Startseite am Desktop', async () => {
   assert.deepEqual(page.problems, []);
 });
 
-test('Alle Nachbarländer und Landwege sind auch am Handy antippbar', async () => {
+test('Alle gesuchten Länder sind auch am Handy antippbar', async () => {
   const page = await open(PHONE);
   await page.waitForSelector('.round');
   const list = [...questions.values()].filter((q) => ['neighbors', 'route'].includes(q.type));
   const small = [];
+  // Sehr schmale Gebiete haben mit tapTolerancePx eine eigene Tipphilfe
+  list.push(...[...questions.values()].filter((q) => q.type === 'map-region' && !q.tapTolerancePx));
   for (const q of list) {
     const { areas, others } = await page.evaluate(async (id) => {
       const { drawMap } = await import('./js/map.js');
@@ -209,10 +212,10 @@ test('Alle Nachbarländer und Landwege sind auch am Handy antippbar', async () =
       drawMap(document.getElementById('work'), await loadMap(q.map.id), q, { selectable: true });
       const map = document.getElementById('map').getBoundingClientRect();
       const count = {};
-      for (let x = map.x + 1; x < map.right; x += 2) {
-        for (let y = map.y + 1; y < map.bottom; y += 2) {
+      for (let x = map.x + 1; x < map.right; x += 3) {
+        for (let y = map.y + 1; y < map.bottom; y += 3) {
           const region = document.elementFromPoint(x, y)?.dataset?.region;
-          if (region) count[region] = (count[region] ?? 0) + 4;
+          if (region) count[region] = (count[region] ?? 0) + 9;
         }
       }
       const wanted = q.answers ?? q.map.focus.slice(1, -1);

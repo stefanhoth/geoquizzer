@@ -3,7 +3,7 @@
   "title": "Europa",
   "source": "Natural Earth (gemeinfrei)",
   "projection": {"type":"lambert","center":[10.5,51]},
-  "views": {"mitteleuropa":"-820 -770 1760 1420","suedosteuropa":"150 -180 1500 1330","suedwesteuropa":"-1720 180 1900 1420","ostmitteleuropa":"-150 -330 1350 1130","mittelmeer":"-420 400 1750 1180"},
+  "views":{"mitteleuropa":"-820 -770 1760 1420","suedosteuropa":"150 -180 1500 1330","suedwesteuropa":"-1950 180 2150 1420","ostmitteleuropa":"-150 -330 1350 1130","mittelmeer":"-420 400 1750 1180","nordeuropa":"-1950 -2350 3300 2200","westeuropa":"-1500 -1150 2000 1800","oestliches-mittelmeer":"550 450 1750 1600"},
   "land": [
     "M2106 1458L2117 1457L2106 1451L2098 1450L2099 1461Z",
     "M2049 1515L2031 1513L2026 1520L2039 1516Z"

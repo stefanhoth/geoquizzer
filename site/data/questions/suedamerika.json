@@ -106,6 +106,291 @@
       "grade": 7,
       "from": "EC",
       "to": "UY"
+    },
+    {
+      "id": "suedamerika-brasilien",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches ist das größte Land Südamerikas?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "answers": ["BR"],
+      "explanation": "Brasilien bedeckt fast die Hälfte des Kontinents und grenzt an zehn Nachbarn."
+    },
+    {
+      "id": "suedamerika-peru",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "In welchem Land liegt die Inka-Stadt Machu Picchu?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "answers": ["PE"],
+      "explanation": "Machu Picchu liegt in Peru auf etwa 2.400 Metern Höhe in den Anden."
+    },
+    {
+      "id": "suedamerika-kolumbien",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Land Südamerikas hat Küsten am Pazifik und am Karibischen Meer?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "answers": ["CO"],
+      "explanation": "Kolumbien ist auch für Kaffee bekannt, der an den Hängen der Anden wächst."
+    },
+    {
+      "id": "suedamerika-ecuador",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Land ist nach dem Äquator benannt?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "answers": ["EC"],
+      "explanation": "„Ecuador“ ist das spanische Wort für Äquator. Zu dem Land gehören auch die Galápagos-Inseln."
+    },
+    {
+      "id": "suedamerika-pazifikkueste",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche vier Länder Südamerikas liegen am Pazifik?",
+      "hint": "Tippe alle vier an.",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "answers": [
+        "CO",
+        "EC",
+        "PE",
+        "CL"
+      ],
+      "explanation": "Durch alle vier ziehen sich auch die Anden."
+    },
+    {
+      "id": "suedamerika-parana",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles",
+        "highlightRiver": "Paraná"
+      },
+      "answers": ["Paraná", "Parana"],
+      "exact": true,
+      "explanation": "Der Paraná ist nach dem Amazonas der zweitlängste Fluss Südamerikas. Am Staudamm Itaipú erzeugt er sehr viel Strom."
+    },
+    {
+      "id": "suedamerika-orinoco",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles",
+        "highlightRiver": "Orinoco"
+      },
+      "answers": ["Orinoco", "Orinoko"],
+      "exact": true,
+      "explanation": "Der Orinoco fließt vor allem durch Venezuela und mündet mit einem großen Delta in den Atlantik."
+    },
+    {
+      "id": "suedamerika-titicacasee",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der große See in den Anden zwischen Peru und Bolivien?",
+      "answers": [
+        "Titicacasee",
+        "Titikakasee",
+        "Titicaca"
+      ],
+      "explanation": "Er liegt über 3.800 Meter hoch. Dort leben Menschen auf schwimmenden Inseln aus Schilf."
+    },
+    {
+      "id": "suedamerika-inka",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie hieß das Volk, das vor der Ankunft der Spanier ein großes Reich in den Anden beherrschte?",
+      "answers": [
+        "Inka",
+        "Inkas",
+        "Inca"
+      ],
+      "explanation": "Die Inka bauten rund 30.000 Kilometer Straßen. Nachrichten trugen Läufer von Station zu Station."
+    },
+    {
+      "id": "suedamerika-feuerland",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die Inselgruppe an der Südspitze Südamerikas?",
+      "answers": ["Feuerland", "Tierra del Fuego"],
+      "explanation": "Der Seefahrer Magellan sah dort viele Feuer der Einheimischen. Argentinien und Chile teilen sich die Inseln."
+    },
+    {
+      "id": "suedamerika-buenos-aires",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Buenos Aires?",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Buenos Aires",
+        "position": [-58.38, -34.6]
+      },
+      "toleranceKm": 500,
+      "explanation": "Die Hauptstadt Argentiniens liegt am Río de la Plata. Dort entstand der Tango."
+    },
+    {
+      "id": "suedamerika-lima",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Lima?",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Lima",
+        "position": [-77.04, -12.05]
+      },
+      "toleranceKm": 500,
+      "explanation": "Lima ist die Hauptstadt Perus. Sie liegt am Pazifik in einer Wüste, in der es fast nie regnet."
+    },
+    {
+      "id": "suedamerika-manaus",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Manaus, die Großstadt mitten im Regenwald?",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Manaus",
+        "position": [-60.02, -3.12]
+      },
+      "toleranceKm": 500,
+      "explanation": "In Manaus fließt der Rio Negro in den Amazonas. Etwa zwei Millionen Menschen leben dort."
+    },
+    {
+      "id": "suedamerika-lama",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wozu halten Menschen in den Anden Lamas?",
+      "answer": "Als Lasttiere und wegen der Wolle",
+      "distractors": [
+        "Zum Ziehen schwerer Pflüge",
+        "Als Wachhunde für die Häuser",
+        "Zum Reiten bei Pferderennen"
+      ],
+      "explanation": "Lamas gehören zu den Kamelen. In der dünnen Höhenluft kommen sie sehr gut zurecht."
+    },
+    {
+      "id": "suedamerika-brasilien-sprache",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welche Sprache spricht man in Brasilien?",
+      "answer": "Portugiesisch",
+      "distractors": [
+        "Spanisch",
+        "Brasilianisch",
+        "Französisch"
+      ],
+      "explanation": "Brasilien war über 300 Jahre lang eine Kolonie Portugals. In den meisten Nachbarländern spricht man Spanisch."
+    },
+    {
+      "id": "suedamerika-abholzung",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wofür wird im Amazonasgebiet der meiste Regenwald gerodet?",
+      "answer": "Für Rinderweiden",
+      "distractors": [
+        "Für neue Großstädte",
+        "Für Skigebiete",
+        "Für Flughäfen"
+      ],
+      "explanation": "Auch für Sojafelder, Holz und Bergbau verschwindet Wald. Ein großer Teil des Sojas wird als Tierfutter verkauft."
+    },
+    {
+      "id": "suedamerika-salto-angel",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was ist der Salto Ángel in Venezuela?",
+      "answer": "Der höchste Wasserfall der Erde",
+      "distractors": [
+        "Der größte Vulkan Südamerikas",
+        "Die längste Brücke des Kontinents",
+        "Der tiefste See der Anden"
+      ],
+      "explanation": "Das Wasser fällt 979 Meter von einem Tafelberg. Unten kommt vieles davon nur noch als Nebel an."
+    },
+    {
+      "id": "suedamerika-galapagos",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welcher Forscher bekam auf den Galápagos-Inseln wichtige Ideen für seine Lehre von der Entwicklung der Arten?",
+      "answer": "Charles Darwin",
+      "distractors": [
+        "Alexander von Humboldt",
+        "James Cook",
+        "Christoph Kolumbus"
+      ],
+      "explanation": "Darwin verglich 1835 die Tiere der einzelnen Inseln. Berühmt sind auch die Riesenschildkröten."
+    },
+    {
+      "id": "suedamerika-nord-sued",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Länder von Norden nach Süden.",
+      "hint": "Tippe sie der Reihe nach an, das nördlichste zuerst.",
+      "items": [
+        "Venezuela",
+        "Bolivien",
+        "Paraguay",
+        "Uruguay"
+      ],
+      "explanation": "Südamerika ist von Norden nach Süden über 7.000 Kilometer lang."
+    },
+    {
+      "id": "suedamerika-anden-hoehenstufen",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Du steigst in den tropischen Anden auf. Was wächst der Reihe nach?",
+      "hint": "Beginne unten im Tal.",
+      "items": [
+        "Bananen und Kakao",
+        "Kaffee",
+        "Kartoffeln",
+        "Nur noch Eis und Schnee"
+      ],
+      "explanation": "Mit jedem Kilometer nach oben wird es etwa sechs Grad kälter."
+    },
+    {
+      "id": "suedamerika-bekannt-fuer",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Was passt zu welchem Land?",
+      "hint": "Wähle einen Begriff und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Zuckerhut", "Brasilien"],
+        ["Tango", "Argentinien"],
+        ["Osterinsel", "Chile"],
+        ["Galápagos-Inseln", "Ecuador"]
+      ],
+      "explanation": "Die Osterinsel mit ihren riesigen Steinfiguren liegt über 3.500 Kilometer vor der Küste Chiles."
     }
   ]
 }

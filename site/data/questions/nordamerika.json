@@ -112,6 +112,297 @@
       "grade": 7,
       "from": "MX",
       "to": "PA"
+    },
+    {
+      "id": "nordamerika-usa",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Zu welchem Land gehören Alaska und Hawaii?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "answers": ["US"],
+      "explanation": "Alaska und Hawaii wurden 1959 die letzten beiden der 50 Bundesstaaten der USA."
+    },
+    {
+      "id": "nordamerika-missouri",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles",
+        "highlightRiver": "Missouri"
+      },
+      "answers": ["Missouri"],
+      "exact": true,
+      "explanation": "Der Missouri ist der längste Fluss Nordamerikas. Bei St. Louis mündet er in den Mississippi."
+    },
+    {
+      "id": "nordamerika-sankt-lorenz-strom",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Welcher Strom verbindet die Großen Seen mit dem Atlantik?",
+      "answers": [
+        "Sankt-Lorenz-Strom",
+        "Lorenzstrom",
+        "St.-Lorenz-Strom",
+        "Sankt Lorenz",
+        "St. Lawrence River"
+      ],
+      "explanation": "An ihm liegen die kanadischen Städte Montreal und Québec. Im Winter halten Eisbrecher die Fahrrinne frei."
+    },
+    {
+      "id": "nordamerika-rocky-mountains",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt das große Gebirge im Westen der USA und Kanadas?",
+      "answers": [
+        "Rocky Mountains",
+        "Rockies",
+        "Rocky Mountain"
+      ],
+      "explanation": "Die Rocky Mountains sind rund 4.500 Kilometer lang. Dort leben Grizzlybären und Pumas."
+    },
+    {
+      "id": "nordamerika-niagarafaelle",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißen die berühmten Wasserfälle an der Grenze zwischen den USA und Kanada?",
+      "answers": [
+        "Niagarafälle",
+        "Niagara",
+        "Niagara Falls"
+      ],
+      "explanation": "Das Wasser stürzt über 50 Meter tief. Die Fälle liegen zwischen dem Eriesee und dem Ontariosee."
+    },
+    {
+      "id": "nordamerika-hudson-bay",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die riesige Meeresbucht am Fragezeichen?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles",
+        "marker": [-85.5, 59.5]
+      },
+      "answers": [
+        "Hudson Bay",
+        "Hudsonbai",
+        "Hudson Bucht",
+        "Hudson"
+      ],
+      "explanation": "Die Bucht ist im Winter lange zugefroren. Bei Churchill warten im Herbst Eisbären darauf, dass das Eis kommt."
+    },
+    {
+      "id": "nordamerika-alaska",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der größte Bundesstaat der USA?",
+      "answers": ["Alaska"],
+      "explanation": "Die USA kauften Alaska 1867 von Russland. Es ist fast fünfmal so groß wie Deutschland."
+    },
+    {
+      "id": "nordamerika-chicago",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Chicago?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Chicago",
+        "position": [-87.63, 41.88]
+      },
+      "toleranceKm": 400,
+      "explanation": "Chicago liegt am Michigansee, einem der fünf Großen Seen. Hier entstand 1885 eines der ersten Hochhäuser der Welt."
+    },
+    {
+      "id": "nordamerika-san-francisco",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt San Francisco?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "San Francisco",
+        "position": [-122.42, 37.77]
+      },
+      "toleranceKm": 400,
+      "explanation": "San Francisco liegt am Pazifik in Kalifornien. Die Golden Gate Bridge führt über die Einfahrt zur Bucht."
+    },
+    {
+      "id": "nordamerika-miami",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Miami?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Miami",
+        "position": [-80.19, 25.76]
+      },
+      "toleranceKm": 400,
+      "explanation": "Miami liegt im Süden der Halbinsel Florida. Ganz in der Nähe leben Alligatoren in den Everglades."
+    },
+    {
+      "id": "nordamerika-mexiko-stadt",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Mexiko-Stadt?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Mexiko-Stadt",
+        "position": [-99.13, 19.43]
+      },
+      "toleranceKm": 400,
+      "explanation": "Mexiko-Stadt liegt über 2.200 Meter hoch. Die Azteken bauten hier ihre Hauptstadt Tenochtitlan auf Inseln in einem See."
+    },
+    {
+      "id": "nordamerika-vancouver",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Vancouver?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Vancouver",
+        "position": [-123.12, 49.28]
+      },
+      "toleranceKm": 400,
+      "explanation": "Vancouver liegt an der Westküste Kanadas zwischen Pazifik und Bergen."
+    },
+    {
+      "id": "nordamerika-bundesstaaten",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie viele Bundesstaaten haben die USA?",
+      "answer": "50",
+      "distractors": [
+        "13",
+        "48",
+        "52"
+      ],
+      "explanation": "Für jeden Bundesstaat steht ein Stern auf der Flagge. Die 13 Streifen erinnern an die ersten Kolonien."
+    },
+    {
+      "id": "nordamerika-kanada-sprachen",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welche zwei Amtssprachen hat Kanada?",
+      "answer": "Englisch und Französisch",
+      "distractors": [
+        "Englisch und Spanisch",
+        "Englisch und Deutsch",
+        "Französisch und Spanisch"
+      ],
+      "explanation": "Französisch wird vor allem in der Provinz Québec gesprochen."
+    },
+    {
+      "id": "nordamerika-tornado",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Warum gibt es in der Mitte der USA so viele Tornados?",
+      "answer": "Kalte und feuchtwarme Luft prallen dort aufeinander",
+      "distractors": [
+        "Dort liegen besonders viele aktive Vulkane",
+        "Die großen Städte heizen dort die Luft stark auf",
+        "Der Wind vom Pazifik wird dort im Kreis gelenkt"
+      ],
+      "explanation": "Kein Gebirge hält die Luft aus Kanada und vom Golf im Süden auf. Die Gegend heißt „Tornado Alley“."
+    },
+    {
+      "id": "nordamerika-groenland-staat",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Zu welchem Staat gehört Grönland, das geografisch zu Nordamerika zählt?",
+      "answer": "Dänemark",
+      "distractors": [
+        "Kanada",
+        "Island",
+        "Norwegen"
+      ],
+      "explanation": "Grönland regelt vieles selbst, gehört aber zum Königreich Dänemark. Rund 56.000 Menschen leben dort."
+    },
+    {
+      "id": "nordamerika-ureinwohner",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wer lebte schon lange in Nordamerika, bevor Kolumbus kam?",
+      "answer": "Indigene Völker wie Cherokee und Navajo",
+      "distractors": [
+        "Siedler aus England und Irland",
+        "Seefahrer aus Spanien und Portugal",
+        "Niemand, das Land war unbewohnt"
+      ],
+      "explanation": "Ihre Vorfahren kamen vor mehr als 15.000 Jahren aus Asien. Viele Völker verloren später durch die Siedler ihr Land."
+    },
+    {
+      "id": "nordamerika-yellowstone",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was liegt unter dem Yellowstone-Nationalpark?",
+      "answer": "Ein riesiger Vulkan",
+      "distractors": [
+        "Ein versunkener Wald",
+        "Ein See aus Erdöl",
+        "Ein alter Gletscher"
+      ],
+      "explanation": "Die Hitze aus der Tiefe treibt über 500 Geysire an. Der letzte große Ausbruch liegt rund 640.000 Jahre zurück."
+    },
+    {
+      "id": "nordamerika-staedte-west-ost",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Städte in den USA von Westen nach Osten.",
+      "hint": "Tippe sie der Reihe nach an, die westlichste zuerst.",
+      "items": [
+        "San Francisco",
+        "Denver",
+        "Chicago",
+        "New York"
+      ],
+      "explanation": "Die USA haben auf dem Festland vier Zeitzonen, und jede dieser Städte liegt in einer anderen."
+    },
+    {
+      "id": "nordamerika-nord-sued",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Städte von Norden nach Süden.",
+      "hint": "Tippe sie der Reihe nach an, die nördlichste zuerst.",
+      "items": [
+        "Anchorage (Alaska)",
+        "Vancouver",
+        "Los Angeles",
+        "Mexiko-Stadt"
+      ],
+      "explanation": "In Anchorage ist es im Dezember nur gut fünf Stunden hell."
+    },
+    {
+      "id": "nordamerika-sehenswuerdigkeiten",
+      "type": "match",
+      "grade": 6,
+      "prompt": "In welcher Stadt findest du was?",
+      "hint": "Wähle eine Sehenswürdigkeit und tippe dann auf die passende Stadt.",
+      "pairs": [
+        ["Freiheitsstatue", "New York"],
+        ["Weißes Haus", "Washington"],
+        ["Hollywood", "Los Angeles"],
+        ["Golden Gate Bridge", "San Francisco"]
+      ],
+      "explanation": "Die Freiheitsstatue war ein Geschenk aus Frankreich."
     }
   ]
 }

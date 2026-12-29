@@ -72,6 +72,231 @@
       },
       "toleranceKm": 500,
       "explanation": "Der Uluru ragt fast 350 Meter aus der Ebene im Zentrum Australiens. Für die Anangu, die dort schon sehr lange leben, ist er heilig."
+    },
+    {
+      "id": "australien-papua-neuguinea",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Land teilt sich die Insel Neuguinea mit Indonesien?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "australien",
+        "view": "alles"
+      },
+      "answers": ["PG"],
+      "explanation": "In Papua-Neuguinea werden über 800 Sprachen gesprochen, so viele wie in keinem anderen Land."
+    },
+    {
+      "id": "australien-murray",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "australien",
+        "view": "alles",
+        "highlightRiver": "Murray"
+      },
+      "answers": ["Murray", "Murray River"],
+      "exact": true,
+      "explanation": "Der Murray ist mit rund 2.500 Kilometern der längste Fluss Australiens. Sein Wasser wird für Felder gebraucht."
+    },
+    {
+      "id": "australien-tasmanien",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die große Insel südlich von Australien?",
+      "answers": ["Tasmanien", "Tasmania"],
+      "explanation": "Sie ist ein eigener Bundesstaat Australiens. Nur dort lebt der Beutelteufel noch in größerer Zahl wild."
+    },
+    {
+      "id": "australien-outback",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie nennt man das weite, trockene und fast menschenleere Innere Australiens?",
+      "answers": ["Outback"],
+      "explanation": "Manche Farmen sind so groß wie ein kleines Land. Kinder lernen dort oft per Internet, und Ärzte kommen mit dem Flugzeug."
+    },
+    {
+      "id": "australien-maori",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißen die Ureinwohner Neuseelands?",
+      "answers": [
+        "Māori",
+        "Maori",
+        "Maoris"
+      ],
+      "explanation": "Sie kamen vor rund 700 Jahren mit Booten aus Polynesien. Bekannt ist ihr Tanz, der Haka."
+    },
+    {
+      "id": "australien-melbourne",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Melbourne?",
+      "map": {
+        "id": "australien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Melbourne",
+        "position": [144.96, -37.81]
+      },
+      "toleranceKm": 300,
+      "explanation": "Melbourne liegt an der Südostküste und ist etwa so groß wie Sydney."
+    },
+    {
+      "id": "australien-perth",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Perth?",
+      "map": {
+        "id": "australien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Perth",
+        "position": [115.86, -31.95]
+      },
+      "toleranceKm": 300,
+      "explanation": "Perth liegt an der Westküste. Die nächste Millionenstadt ist über 2.000 Kilometer entfernt."
+    },
+    {
+      "id": "australien-auckland",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Auckland?",
+      "map": {
+        "id": "australien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Auckland",
+        "position": [174.76, -36.85]
+      },
+      "toleranceKm": 300,
+      "explanation": "Auckland ist die größte Stadt Neuseelands. Sie liegt auf einem Feld aus rund 50 erloschenen und ruhenden Vulkanen."
+    },
+    {
+      "id": "australien-darwin",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt die Stadt Darwin?",
+      "map": {
+        "id": "australien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Darwin",
+        "position": [130.84, -12.46]
+      },
+      "toleranceKm": 300,
+      "explanation": "Darwin liegt in den Tropen im Norden Australiens. Dort gibt es nur eine Regenzeit und eine Trockenzeit."
+    },
+    {
+      "id": "australien-aborigines",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie lange leben die Aborigines schon in Australien?",
+      "answer": "Mehr als 50.000 Jahre",
+      "distractors": [
+        "Etwa 250 Jahre",
+        "Etwa 1.000 Jahre",
+        "Etwa 5.000 Jahre"
+      ],
+      "explanation": "Ihre Kultur gehört zu den ältesten der Welt. Die ersten europäischen Siedler kamen erst 1788."
+    },
+    {
+      "id": "australien-beuteltiere",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Was ist das Besondere an Beuteltieren wie dem Känguru?",
+      "answer": "Die Jungen wachsen in einem Beutel am Bauch heran",
+      "distractors": [
+        "Sie sammeln ihr Futter in einem Beutel am Hals",
+        "Sie legen Eier und bewachen sie im Beutel",
+        "Sie schlafen nachts in Beuteln aus Blättern"
+      ],
+      "explanation": "Ein neugeborenes Känguru ist nur so groß wie eine Bohne und klettert selbst in den Beutel."
+    },
+    {
+      "id": "australien-schnabeltier",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was ist am Schnabeltier ungewöhnlich?",
+      "answer": "Es ist ein Säugetier und legt Eier",
+      "distractors": [
+        "Es ist ein Vogel ohne Federn",
+        "Es ist ein Fisch mit Lungen",
+        "Es ist ein Reptil mit Fell"
+      ],
+      "explanation": "Außer ihm legen nur noch die Ameisenigel Eier. Die Männchen haben sogar einen giftigen Sporn."
+    },
+    {
+      "id": "australien-besiedlung",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wo leben die meisten Menschen in Australien?",
+      "answer": "An der Küste im Südosten",
+      "distractors": [
+        "In der Mitte des Landes",
+        "An der Küste im Nordwesten",
+        "Rund um den Uluru"
+      ],
+      "explanation": "Im Landesinneren ist es zu trocken. Sydney, Melbourne und Brisbane liegen alle an der Ostseite."
+    },
+    {
+      "id": "australien-atoll",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was ist ein Atoll?",
+      "answer": "Ein ringförmiges Korallenriff mit einer Lagune",
+      "distractors": [
+        "Ein Vulkan, der unter Wasser ausbricht",
+        "Ein Boot mit einem Ausleger an der Seite",
+        "Ein Sturm, der sich im Kreis dreht"
+      ],
+      "explanation": "Atolle wachsen um Vulkaninseln, die langsam versinken. Wenn der Meeresspiegel steigt, sind sie bedroht."
+    },
+    {
+      "id": "australien-korallenbleiche",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Warum bleichen Korallen am Great Barrier Reef aus?",
+      "answer": "Das Wasser wird zu warm",
+      "distractors": [
+        "Das Wasser wird zu salzig",
+        "Fische fressen die Farbe ab",
+        "Die Sonne scheint zu selten"
+      ],
+      "explanation": "Bei Hitze stoßen Korallen die Algen ab, die ihnen Farbe und Nahrung geben. Bleibt es zu lange warm, sterben sie."
+    },
+    {
+      "id": "australien-staedte-west-ost",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Städte von Westen nach Osten.",
+      "hint": "Tippe sie der Reihe nach an, die westlichste zuerst.",
+      "items": [
+        "Perth",
+        "Adelaide",
+        "Melbourne",
+        "Sydney"
+      ],
+      "explanation": "Von Perth nach Sydney fährt der Zug „Indian Pacific“ rund 4.350 Kilometer und braucht drei Nächte."
+    },
+    {
+      "id": "australien-begriffe",
+      "type": "match",
+      "grade": 6,
+      "prompt": "Was gehört zusammen?",
+      "hint": "Wähle einen Begriff und tippe dann auf die passende Erklärung.",
+      "pairs": [
+        ["Uluru", "Roter Felsen"],
+        ["Koala", "Tier, das Eukalyptus frisst"],
+        ["Didgeridoo", "Blasinstrument"],
+        ["Bumerang", "Wurfholz"]
+      ],
+      "explanation": "Das Didgeridoo wird aus einem Ast gebaut, den Termiten ausgehöhlt haben."
     }
   ]
 }

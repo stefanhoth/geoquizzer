@@ -14,6 +14,209 @@
         "Eriekanal"
       ],
       "explanation": "Der Panamakanal ist rund 80 Kilometer lang. Er erspart Schiffen den weiten Weg um ganz Südamerika."
+    },
+    {
+      "id": "mittelamerika-kuba",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches Land liegt auf der größten Insel der Karibik?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "nordamerika",
+        "view": "mittelamerika"
+      },
+      "answers": ["CU"],
+      "explanation": "Kuba ist über 1.200 Kilometer lang. Die Hauptstadt Havanna ist für ihre alten Autos bekannt."
+    },
+    {
+      "id": "mittelamerika-hispaniola",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche zwei Länder teilen sich die Insel Hispaniola in der Karibik?",
+      "hint": "Tippe beide an.",
+      "map": {
+        "id": "nordamerika",
+        "view": "mittelamerika"
+      },
+      "answers": ["HT", "DO"],
+      "explanation": "Kolumbus landete dort 1492 auf seiner ersten Reise. Im Westen liegt Haiti, im Osten die Dominikanische Republik."
+    },
+    {
+      "id": "mittelamerika-panama",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches Land verbindet Mittelamerika mit Südamerika?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "nordamerika",
+        "view": "mittelamerika"
+      },
+      "answers": ["PA"],
+      "explanation": "Panama ist an der schmalsten Stelle nur etwa 60 Kilometer breit. Deshalb wurde hier der Kanal gebaut."
+    },
+    {
+      "id": "mittelamerika-guatemala",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "In welchem Land liegt die alte Maya-Stadt Tikal?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "nordamerika",
+        "view": "mittelamerika"
+      },
+      "answers": ["GT"],
+      "explanation": "Tikal liegt im Regenwald von Guatemala. Die höchste Pyramide ist etwa 65 Meter hoch."
+    },
+    {
+      "id": "mittelamerika-jamaika",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Aus welchem Land kommt der Reggae?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "nordamerika",
+        "view": "mittelamerika"
+      },
+      "answers": ["JM"],
+      "tapTolerancePx": 8,
+      "explanation": "Reggae entstand in den 1960er-Jahren auf Jamaika. Der berühmteste Sänger war Bob Marley."
+    },
+    {
+      "id": "mittelamerika-karibik",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt das Meer am Fragezeichen?",
+      "map": {
+        "id": "nordamerika",
+        "view": "mittelamerika",
+        "marker": [-75.5, 15]
+      },
+      "answers": [
+        "Karibik",
+        "Karibisches Meer",
+        "Karibische Meer"
+      ],
+      "exact": true,
+      "explanation": "Das Karibische Meer ist ein Teil des Atlantiks. Das Wasser ist im ganzen Jahr mehr als 25 Grad warm."
+    },
+    {
+      "id": "mittelamerika-hurrikan",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißen die tropischen Wirbelstürme in der Karibik?",
+      "answers": [
+        "Hurrikan",
+        "Hurrikane",
+        "Hurricane"
+      ],
+      "explanation": "Hurrikane entstehen nur über mindestens 26 bis 27 Grad warmem Wasser. Die Saison dauert von Juni bis November."
+    },
+    {
+      "id": "mittelamerika-maya",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt das Volk, das in Guatemala und im Süden Mexikos große Pyramiden im Regenwald baute?",
+      "answers": ["Maya", "Mayas"],
+      "explanation": "Die Maya hatten eine eigene Schrift und einen sehr genauen Kalender. Noch heute leben dort Millionen Maya."
+    },
+    {
+      "id": "mittelamerika-havanna",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Havanna?",
+      "map": {
+        "id": "nordamerika",
+        "view": "mittelamerika"
+      },
+      "target": {
+        "name": "Havanna",
+        "position": [-82.37, 23.11]
+      },
+      "toleranceKm": 250,
+      "explanation": "Havanna ist die Hauptstadt Kubas. Bis nach Florida sind es nur rund 170 Kilometer."
+    },
+    {
+      "id": "mittelamerika-panamakanal-nadel",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt der Panamakanal?",
+      "map": {
+        "id": "nordamerika",
+        "view": "mittelamerika"
+      },
+      "target": {
+        "name": "Panamakanal",
+        "position": [-79.7, 9.1]
+      },
+      "toleranceKm": 250,
+      "explanation": "Schiffe zwischen Atlantik und Pazifik sparen sich durch ihn den langen Weg um Südamerika."
+    },
+    {
+      "id": "mittelamerika-panamakanal-schleusen",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie kommen die Schiffe im Panamakanal über die Berge?",
+      "answer": "Schleusen heben sie wie auf Stufen nach oben",
+      "distractors": [
+        "Starke Kräne setzen sie auf breite Züge",
+        "Sie fahren durch einen langen Tunnel",
+        "Pumpen drücken sie den Hang hinauf"
+      ],
+      "explanation": "Der Kanal führt über einen Stausee, der 26 Meter über dem Meer liegt. Auf der anderen Seite geht es wieder hinunter."
+    },
+    {
+      "id": "mittelamerika-costa-rica",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was hat Costa Rica 1948 abgeschafft?",
+      "answer": "Die Armee",
+      "distractors": [
+        "Die Schulpflicht",
+        "Das Geld",
+        "Die Eisenbahn"
+      ],
+      "explanation": "Das gesparte Geld fließt in Schulen und Gesundheit. Mehr als ein Viertel des Landes ist Schutzgebiet."
+    },
+    {
+      "id": "mittelamerika-faultier",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Warum bewegt sich das Faultier so langsam?",
+      "answer": "Es spart Energie, weil Blätter wenig Kraft geben",
+      "distractors": [
+        "Es trägt schwere Vorräte in seinem Fell",
+        "Es sieht am Tag nichts und tastet sich vor",
+        "Es will im Schlaf nicht vom Baum fallen"
+      ],
+      "explanation": "Faultiere leben in den Regenwäldern Mittel- und Südamerikas. Nur etwa einmal pro Woche klettern sie auf den Boden."
+    },
+    {
+      "id": "mittelamerika-nordwest-suedost",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Du reist auf dem Landweg nach Süden. Welche Länder kommen der Reihe nach?",
+      "hint": "Beginne im Norden bei Mexiko.",
+      "items": [
+        "Guatemala",
+        "Honduras",
+        "Nicaragua",
+        "Costa Rica",
+        "Panama"
+      ],
+      "explanation": "Die Straße heißt Panamericana. Hinter Panama reißt sie ab, denn dort liegt dichter Dschungel."
+    },
+    {
+      "id": "mittelamerika-sprachen",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Welche Sprache ist wo Amtssprache?",
+      "hint": "Wähle ein Land und tippe dann auf die passende Sprache.",
+      "pairs": [
+        ["Kuba", "Spanisch"],
+        ["Jamaika", "Englisch"],
+        ["Haiti", "Französisch"]
+      ],
+      "explanation": "Die Sprachen kamen mit den Kolonialmächten. In Haiti ist auch Haitianisch Amtssprache."
     }
   ]
 }

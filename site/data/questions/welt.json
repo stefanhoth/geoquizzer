@@ -282,6 +282,535 @@
         ["Rand", "Südafrika"]
       ],
       "explanation": "Der Rand ist nach dem Witwatersrand benannt, einem Höhenzug in Südafrika, in dem viel Gold gefunden wurde."
+    },
+    {
+      "id": "welt-afrika-staaten",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Auf welchem Kontinent gibt es die meisten Staaten?",
+      "hint": "Tippe ihn auf der Karte an.",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "disabled": ["europa"]
+      },
+      "answers": ["afrika"],
+      "explanation": "In Afrika gibt es 54 Staaten. In Asien sind es etwas weniger, obwohl der Kontinent größer ist."
+    },
+    {
+      "id": "welt-nordamerika",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Auf welchem Kontinent liegen Kanada, die USA und Mexiko?",
+      "hint": "Tippe ihn auf der Karte an.",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "disabled": ["europa"]
+      },
+      "answers": ["nordamerika"],
+      "explanation": "Auch Mittelamerika und die Inseln der Karibik zählen zu Nordamerika."
+    },
+    {
+      "id": "welt-suedamerika",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Auf welchem Kontinent liegt der Amazonas-Regenwald?",
+      "hint": "Tippe ihn auf der Karte an.",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "disabled": ["europa"]
+      },
+      "answers": ["suedamerika"],
+      "explanation": "Der größte Teil des Amazonas-Regenwalds gehört zu Brasilien."
+    },
+    {
+      "id": "welt-kaeltester-kontinent",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welcher Kontinent ist der kälteste?",
+      "hint": "Tippe ihn auf der Karte an.",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "disabled": ["europa"]
+      },
+      "answers": ["antarktis"],
+      "explanation": "In der Antarktis wurden schon minus 89,2 Grad gemessen. Fast der ganze Kontinent liegt unter Eis."
+    },
+    {
+      "id": "welt-rotes-meer-kontinente",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche zwei Kontinente trennt das Rote Meer?",
+      "hint": "Tippe beide an.",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "disabled": ["europa"]
+      },
+      "answers": ["afrika", "asien"],
+      "explanation": "Im Westen liegen Ägypten und der Sudan, im Osten die Arabische Halbinsel."
+    },
+    {
+      "id": "welt-kontinente-anzahl",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie viele Kontinente zählt man in Deutschland meistens?",
+      "answer": "7",
+      "distractors": [
+        "5",
+        "6",
+        "8"
+      ],
+      "explanation": "Afrika, Antarktis, Asien, Australien, Europa, Nordamerika und Südamerika. In manchen Ländern zählt man Amerika als einen Kontinent."
+    },
+    {
+      "id": "welt-wasseranteil",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie viel der Erdoberfläche ist von Meer bedeckt?",
+      "answer": "Etwa 70 Prozent",
+      "distractors": [
+        "Etwa 30 Prozent",
+        "Etwa 50 Prozent",
+        "Etwa 90 Prozent"
+      ],
+      "explanation": "Deshalb heißt die Erde auch „Blauer Planet“. Fast das ganze Wasser ist aber salzig, nur knapp drei Prozent sind Süßwasser."
+    },
+    {
+      "id": "welt-tag-und-nacht",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Warum gibt es Tag und Nacht?",
+      "answer": "Weil sich die Erde um sich selbst dreht",
+      "distractors": [
+        "Weil die Erde um die Sonne kreist",
+        "Weil der Mond die Sonne verdeckt",
+        "Weil die Sonne um die Erde wandert"
+      ],
+      "explanation": "Für eine Drehung braucht die Erde rund 24 Stunden. Auf der Seite, die zur Sonne zeigt, ist Tag."
+    },
+    {
+      "id": "welt-jahreszeiten",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Warum gibt es bei uns Jahreszeiten?",
+      "answer": "Weil die Erdachse schräg steht",
+      "distractors": [
+        "Weil die Erde mal näher an der Sonne ist",
+        "Weil die Sonne im Winter schwächer brennt",
+        "Weil sich die Erde im Winter langsamer dreht"
+      ],
+      "explanation": "Im Sommer ist unsere Halbkugel zur Sonne geneigt. Übrigens ist die Erde der Sonne Anfang Januar am nächsten, also mitten in unserem Winter."
+    },
+    {
+      "id": "welt-breitenkreise",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "In welche Richtung verlaufen die Breitenkreise auf dem Globus?",
+      "answer": "Von Westen nach Osten",
+      "distractors": [
+        "Von Norden nach Süden",
+        "Schräg über beide Pole",
+        "Strahlenförmig vom Äquator weg"
+      ],
+      "explanation": "Der längste Breitenkreis ist der Äquator. Die Längenkreise verlaufen dagegen von Pol zu Pol."
+    },
+    {
+      "id": "welt-nullmeridian",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Durch welchen Ort verläuft der Nullmeridian?",
+      "answer": "Greenwich in London",
+      "distractors": [
+        "Paris",
+        "Rom",
+        "New York"
+      ],
+      "explanation": "Von dort aus zählt man die Längengrade nach Westen und Osten, jeweils bis 180. Festgelegt wurde das 1884."
+    },
+    {
+      "id": "welt-zeitzonen",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Um wie viel Grad dreht sich die Erde in einer Stunde?",
+      "answer": "15 Grad",
+      "distractors": [
+        "1 Grad",
+        "24 Grad",
+        "60 Grad"
+      ],
+      "explanation": "360 Grad geteilt durch 24 Stunden ergibt 15 Grad. Deshalb gibt es grob 24 Zeitzonen."
+    },
+    {
+      "id": "welt-massstab",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Eine Karte hat den Maßstab 1 : 100.000. Wie lang ist 1 Zentimeter in Wirklichkeit?",
+      "answer": "1 Kilometer",
+      "distractors": [
+        "100 Meter",
+        "10 Kilometer",
+        "100 Kilometer"
+      ],
+      "explanation": "100.000 Zentimeter sind 1.000 Meter, also ein Kilometer."
+    },
+    {
+      "id": "welt-hoehenlinien",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was bedeutet es, wenn Höhenlinien auf einer Karte eng beieinanderliegen?",
+      "answer": "Das Gelände ist dort steil",
+      "distractors": [
+        "Das Gelände ist dort flach",
+        "Dort fließt ein breiter Fluss",
+        "Dort wachsen dichte Wälder"
+      ],
+      "explanation": "Jede Linie verbindet Punkte gleicher Höhe. Wer eine flache Wanderung sucht, achtet auf große Abstände."
+    },
+    {
+      "id": "welt-kompass",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wohin zeigt die Kompassnadel?",
+      "answer": "Nach Norden",
+      "distractors": [
+        "Zur Sonne",
+        "Zum Äquator",
+        "Nach Westen"
+      ],
+      "explanation": "Die Erde wirkt wie ein riesiger Magnet. Die Nadel zeigt zum magnetischen Pol, der nicht genau am Nordpol liegt."
+    },
+    {
+      "id": "welt-wetter-klima",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was ist der Unterschied zwischen Wetter und Klima?",
+      "answer": "Klima beschreibt den Durchschnitt über viele Jahre",
+      "distractors": [
+        "Klima gibt es nur in heißen Ländern",
+        "Wetter meint Regen, Klima meint Wärme",
+        "Wetter gilt für die ganze Erde zugleich"
+      ],
+      "explanation": "Meist rechnet man mit 30 Jahren. Ein einzelner kalter Tag sagt deshalb nichts über das Klima aus."
+    },
+    {
+      "id": "welt-treibhauseffekt",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welches Gas entsteht beim Verbrennen von Kohle, Öl und Gas und heizt die Erde auf?",
+      "answer": "Kohlendioxid (CO₂)",
+      "distractors": [
+        "Sauerstoff",
+        "Stickstoff",
+        "Helium"
+      ],
+      "explanation": "Es lässt weniger Wärme ins Weltall entweichen. Wälder und Meere nehmen einen Teil davon wieder auf."
+    },
+    {
+      "id": "welt-erdbeben-ursache",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wo entstehen die meisten Erdbeben?",
+      "answer": "An den Rändern der Erdplatten",
+      "distractors": [
+        "In der Mitte der Kontinente",
+        "Unter großen Wüsten",
+        "In der Nähe der Pole"
+      ],
+      "explanation": "Die Platten schieben sich aneinander vorbei oder untereinander. Wenn sie sich verhaken und losreißen, bebt die Erde."
+    },
+    {
+      "id": "welt-tsunami",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was löst einen Tsunami meistens aus?",
+      "answer": "Ein Erdbeben unter dem Meer",
+      "distractors": [
+        "Ein starker Sturm auf hoher See",
+        "Die Anziehungskraft des Mondes",
+        "Ein schmelzender Eisberg"
+      ],
+      "explanation": "Auf dem offenen Meer ist die Welle kaum zu sehen. Erst im flachen Wasser an der Küste wird sie hoch und gefährlich."
+    },
+    {
+      "id": "welt-lava-magma",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie nennt man geschmolzenes Gestein, solange es noch unter der Erde ist?",
+      "answer": "Magma",
+      "distractors": [
+        "Lava",
+        "Basalt",
+        "Asche"
+      ],
+      "explanation": "Erst wenn es aus dem Vulkan austritt, heißt es Lava."
+    },
+    {
+      "id": "welt-flussdelta",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie entsteht ein Flussdelta?",
+      "answer": "Der Fluss lagert an der Mündung Sand und Schlamm ab",
+      "distractors": [
+        "Das Meer spült bei Sturm tiefe Buchten in die Küste",
+        "Ein Gletscher teilt den Fluss in mehrere Arme",
+        "Menschen graben Kanäle, um Felder zu bewässern"
+      ],
+      "explanation": "Der Fluss wird an der Mündung langsam und verzweigt sich. Von oben sieht das oft wie ein Dreieck aus, wie der griechische Buchstabe Delta."
+    },
+    {
+      "id": "welt-regenwald-artenreich",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "In welchem Lebensraum an Land gibt es die meisten Tier- und Pflanzenarten?",
+      "answer": "Im tropischen Regenwald",
+      "distractors": [
+        "In der Savanne",
+        "Im Nadelwald",
+        "In der Wüste"
+      ],
+      "explanation": "Er bedeckt nur einen kleinen Teil der Erde. Trotzdem lebt dort wahrscheinlich mehr als die Hälfte aller Arten."
+    },
+    {
+      "id": "welt-bevoelkerung",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie viele Menschen leben ungefähr auf der Erde?",
+      "answer": "Über 8 Milliarden",
+      "distractors": [
+        "Etwa 800 Millionen",
+        "Etwa 3 Milliarden",
+        "Über 20 Milliarden"
+      ],
+      "explanation": "Die Marke von 8 Milliarden wurde 2022 erreicht. 1960 waren es erst rund 3 Milliarden."
+    },
+    {
+      "id": "welt-meiste-einwohner-land",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "In welchem Land leben die meisten Menschen?",
+      "answer": "Indien",
+      "distractors": [
+        "USA",
+        "Russland",
+        "Brasilien"
+      ],
+      "explanation": "In Indien leben über 1,4 Milliarden Menschen. 2023 hat es China überholt."
+    },
+    {
+      "id": "welt-groesstes-land",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welches ist das größte Land der Erde?",
+      "answer": "Russland",
+      "distractors": [
+        "Kanada",
+        "China",
+        "USA"
+      ],
+      "explanation": "Russland ist rund 17 Millionen Quadratkilometer groß und hat elf Zeitzonen."
+    },
+    {
+      "id": "welt-kaspisches-meer",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was ist das Kaspische Meer eigentlich?",
+      "answer": "Der größte See der Erde",
+      "distractors": [
+        "Ein Teil des Mittelmeers",
+        "Eine Bucht im Indischen Ozean",
+        "Ein Stausee an der Wolga"
+      ],
+      "explanation": "Es hat keine Verbindung zu den Ozeanen. Sein Wasser ist salzig, aber weniger als im Meer."
+    },
+    {
+      "id": "welt-aequator",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt die gedachte Linie, die die Erde in eine Nord- und eine Südhalbkugel teilt?",
+      "answers": ["Äquator"],
+      "explanation": "Der Äquator ist rund 40.000 Kilometer lang. Dort sind Tag und Nacht das ganze Jahr etwa gleich lang."
+    },
+    {
+      "id": "welt-marianengraben",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die tiefste Stelle der Weltmeere, die im Pazifik liegt?",
+      "answers": ["Marianengraben", "Marianenrinne"],
+      "explanation": "Dort geht es rund 11.000 Meter hinab. Der Mount Everest würde ganz darin verschwinden."
+    },
+    {
+      "id": "welt-pangaea",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der Urkontinent, in dem vor etwa 250 Millionen Jahren alle Kontinente verbunden waren?",
+      "answers": ["Pangäa", "Pangaea"],
+      "explanation": "Afrika und Südamerika passen noch heute fast wie Puzzleteile zusammen."
+    },
+    {
+      "id": "welt-savanne",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie nennt man das Grasland mit einzelnen Bäumen zwischen Regenwald und Wüste?",
+      "answers": ["Savanne", "Savannen"],
+      "explanation": "In der Savanne wechseln sich Regenzeit und Trockenzeit ab."
+    },
+    {
+      "id": "welt-globus",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie nennt man ein kugelförmiges Modell der Erde?",
+      "answers": ["Globus", "Erdglobus"],
+      "explanation": "Nur ein Globus zeigt Größen und Formen richtig. Auf flachen Karten ist immer etwas verzerrt."
+    },
+    {
+      "id": "welt-legende",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der Teil einer Karte, der Farben und Zeichen erklärt?",
+      "answers": [
+        "Legende",
+        "Kartenlegende",
+        "Zeichenerklärung"
+      ],
+      "explanation": "Das Wort kommt aus dem Lateinischen und bedeutet „das, was zu lesen ist“."
+    },
+    {
+      "id": "welt-gletscher",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie nennt man große Eismassen, die im Gebirge langsam talwärts fließen?",
+      "answers": ["Gletscher"],
+      "explanation": "Gletscher entstehen, wenn Schnee über viele Jahre zu Eis gepresst wird. Durch den Klimawandel schmelzen fast alle."
+    },
+    {
+      "id": "welt-erdaufbau",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Du bohrst dich in die Erde hinein. Welche Schichten kommen der Reihe nach?",
+      "hint": "Beginne an der Oberfläche.",
+      "items": [
+        "Erdkruste",
+        "Erdmantel",
+        "Äußerer Kern",
+        "Innerer Kern"
+      ],
+      "explanation": "Bis zum Mittelpunkt sind es rund 6.370 Kilometer. Die tiefste Bohrung kam nur gut 12 Kilometer weit."
+    },
+    {
+      "id": "welt-wasserkreislauf",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Bringe den Wasserkreislauf in die richtige Reihenfolge.",
+      "hint": "Beginne am Meer.",
+      "items": [
+        "Wasser verdunstet über dem Meer",
+        "Wolken bilden sich",
+        "Es regnet über dem Land",
+        "Flüsse bringen das Wasser ins Meer"
+      ],
+      "explanation": "Die Sonne treibt den Kreislauf an. Das Wasser auf der Erde wird also immer wieder verwendet."
+    },
+    {
+      "id": "welt-ozeane",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Ozeane nach ihrer Größe.",
+      "hint": "Tippe sie der Reihe nach an, den größten zuerst.",
+      "items": [
+        "Pazifischer Ozean",
+        "Atlantischer Ozean",
+        "Indischer Ozean",
+        "Arktischer Ozean"
+      ],
+      "explanation": "Der Arktische Ozean rund um den Nordpol ist der kleinste. Er heißt auch Nordpolarmeer."
+    },
+    {
+      "id": "welt-laender-flaeche",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Ordne die Länder nach ihrer Fläche.",
+      "hint": "Tippe sie der Reihe nach an, das größte zuerst.",
+      "items": [
+        "Russland",
+        "Kanada",
+        "Australien",
+        "Deutschland"
+      ],
+      "explanation": "Rund 17, 10, 7,7 und 0,36 Millionen Quadratkilometer. In Australien hätte Deutschland mehr als 20-mal Platz."
+    },
+    {
+      "id": "welt-laender-einwohner",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Länder nach ihrer Einwohnerzahl.",
+      "hint": "Tippe sie der Reihe nach an, das mit den meisten Menschen zuerst.",
+      "items": [
+        "Indien",
+        "USA",
+        "Brasilien",
+        "Deutschland"
+      ],
+      "explanation": "Rund 1.450, 340, 210 und 83 Millionen Menschen."
+    },
+    {
+      "id": "welt-kartenmassstab",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Welche Karte zeigt das größte Gebiet, wenn alle auf ein gleich großes Blatt passen?",
+      "hint": "Beginne mit der Karte, die das größte Gebiet zeigt.",
+      "items": [
+        "Weltkarte",
+        "Karte von Europa",
+        "Karte von Bayern",
+        "Stadtplan von München"
+      ],
+      "explanation": "Je größer das Gebiet, desto weniger Einzelheiten passen auf das Blatt."
+    },
+    {
+      "id": "welt-rekorde",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Was gehört zusammen?",
+      "hint": "Wähle einen Rekord und tippe dann auf den passenden Namen.",
+      "pairs": [
+        ["Höchster Berg", "Mount Everest"],
+        ["Größte Insel", "Grönland"],
+        ["Größter Ozean", "Pazifik"],
+        ["Tiefster See", "Baikalsee"]
+      ],
+      "explanation": "Der Baikalsee in Russland ist über 1.600 Meter tief und enthält etwa ein Fünftel des flüssigen Süßwassers der Erdoberfläche."
+    },
+    {
+      "id": "welt-herkunft-pflanzen",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Woher stammt welche Pflanze ursprünglich?",
+      "hint": "Wähle eine Pflanze und tippe dann auf die passende Gegend.",
+      "pairs": [
+        ["Kartoffel", "Anden"],
+        ["Kaffee", "Äthiopien"],
+        ["Tee", "China"],
+        ["Sonnenblume", "Nordamerika"]
+      ],
+      "explanation": "Vor Kolumbus kannte in Europa niemand Kartoffeln, Tomaten oder Mais."
+    },
+    {
+      "id": "welt-tiere-landschaften",
+      "type": "match",
+      "grade": 6,
+      "prompt": "Welche Tiere leben in welcher Landschaft?",
+      "hint": "Wähle ein Tier und tippe dann auf die passende Landschaft.",
+      "pairs": [
+        ["Giraffe", "Savanne"],
+        ["Dromedar", "Wüste"],
+        ["Rentier", "Tundra"],
+        ["Faultier", "Regenwald"]
+      ],
+      "explanation": "Rentiere scharren im Winter mit den Hufen Flechten unter dem Schnee hervor."
     }
   ]
 }

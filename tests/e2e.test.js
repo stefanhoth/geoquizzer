@@ -36,6 +36,7 @@ async function open(options, hash = '') {
   page.on('console', (m) => m.type() === 'error' && page.problems.push(m.text()));
   page.on('request', (r) => r.url().startsWith(base) || page.problems.push(`fremde Adresse: ${r.url()}`));
   await page.goto(base + hash);
+  await page.waitForSelector('#heading'); // Die App baut die Seite erst auf, wenn die Fragen geladen sind
   return page;
 }
 
@@ -233,11 +234,13 @@ test('Startseite am Desktop', async () => {
   assert.deepEqual(page.problems, []);
 });
 
-test('Alle Nachbarländer und Landwege sind auch am Handy antippbar', async () => {
+test('Alle gesuchten Länder sind auch am Handy antippbar', async () => {
   const page = await open(PHONE);
   await page.waitForSelector('#start');
   const list = [...questions.values()].filter((q) => ['neighbors', 'route'].includes(q.type));
   const small = [];
+  // Sehr schmale Gebiete haben mit tapTolerancePx eine eigene Tipphilfe
+  list.push(...[...questions.values()].filter((q) => q.type === 'map-region' && !q.tapTolerancePx));
   for (const q of list) {
     const { areas, others } = await page.evaluate(async (id) => {
       const { drawMap } = await import('./js/map.js');
@@ -250,10 +253,10 @@ test('Alle Nachbarländer und Landwege sind auch am Handy antippbar', async () =
       drawMap(document.getElementById('work'), await loadMap(q.map.id), q, { selectable: true });
       const map = document.getElementById('map').getBoundingClientRect();
       const count = {};
-      for (let x = map.x + 1; x < map.right; x += 2) {
-        for (let y = map.y + 1; y < map.bottom; y += 2) {
+      for (let x = map.x + 1; x < map.right; x += 3) {
+        for (let y = map.y + 1; y < map.bottom; y += 3) {
           const region = document.elementFromPoint(x, y)?.dataset?.region;
-          if (region) count[region] = (count[region] ?? 0) + 4;
+          if (region) count[region] = (count[region] ?? 0) + 9;
         }
       }
       const wanted = q.answers ?? q.map.focus.slice(1, -1);

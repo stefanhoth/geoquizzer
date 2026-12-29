@@ -307,6 +307,787 @@
       "grade": 7,
       "from": "IT",
       "to": "UA"
+    },
+    {
+      "id": "europa-norwegen",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Norwegen?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "nordeuropa"
+      },
+      "answers": ["NO"],
+      "explanation": "Norwegen hat eine lange Küste mit vielen Fjorden. Im Norden reicht das Land weit über den Polarkreis."
+    },
+    {
+      "id": "europa-finnland-seen",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches Land nennt man „Land der tausend Seen“?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "nordeuropa"
+      },
+      "answers": ["FI"],
+      "explanation": "In Finnland gibt es sogar mehr als 180.000 Seen. Sie sind in der Eiszeit entstanden."
+    },
+    {
+      "id": "europa-daenemark-lego",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Aus welchem Land kommen die Legosteine?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "nordeuropa"
+      },
+      "answers": ["DK"],
+      "explanation": "Lego kommt aus Billund in Dänemark. Der Name steht für „leg godt“, also „spiel gut“."
+    },
+    {
+      "id": "europa-baltikum",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche drei Länder nennt man zusammen das Baltikum?",
+      "hint": "Tippe alle drei an.",
+      "map": {
+        "id": "europa",
+        "view": "nordeuropa"
+      },
+      "answers": [
+        "EE",
+        "LV",
+        "LT"
+      ],
+      "explanation": "Estland, Lettland und Litauen liegen an der Ostsee. Bis 1991 gehörten sie zur Sowjetunion."
+    },
+    {
+      "id": "europa-skandinavische-halbinsel",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche zwei Länder bedecken fast die ganze Skandinavische Halbinsel?",
+      "hint": "Tippe beide an.",
+      "map": {
+        "id": "europa",
+        "view": "nordeuropa"
+      },
+      "answers": ["NO", "SE"],
+      "explanation": "Norwegen liegt im Westen am Atlantik, Schweden im Osten an der Ostsee."
+    },
+    {
+      "id": "europa-irland-gruene-insel",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches Land heißt wegen seiner vielen Wiesen auch „Grüne Insel“?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "westeuropa"
+      },
+      "answers": ["IE"],
+      "explanation": "In Irland regnet es oft und es wird selten sehr kalt. Deshalb bleibt das Gras fast das ganze Jahr grün."
+    },
+    {
+      "id": "europa-portugal",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Portugal?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "suedwesteuropa"
+      },
+      "answers": ["PT"],
+      "explanation": "Portugal liegt ganz im Westen der Iberischen Halbinsel. Das Cabo da Roca ist der westlichste Punkt des europäischen Festlands."
+    },
+    {
+      "id": "europa-iberische-halbinsel",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche zwei Länder nehmen fast die ganze Iberische Halbinsel ein?",
+      "hint": "Tippe beide an.",
+      "map": {
+        "id": "europa",
+        "view": "suedwesteuropa"
+      },
+      "answers": ["ES", "PT"],
+      "explanation": "Dazu kommen noch das kleine Andorra und das britische Gibraltar."
+    },
+    {
+      "id": "europa-sizilien-land",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Zu welchem Land gehören Sizilien und Sardinien?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "mittelmeer"
+      },
+      "answers": ["IT"],
+      "explanation": "Sizilien und Sardinien sind die beiden größten Inseln im Mittelmeer."
+    },
+    {
+      "id": "europa-griechenland",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "In welchem Land fanden die ersten Olympischen Spiele statt?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "oestliches-mittelmeer"
+      },
+      "answers": ["GR"],
+      "explanation": "Sie wurden in Olympia gefeiert, zum ersten Mal wohl 776 vor Christus."
+    },
+    {
+      "id": "europa-kroatien-inseln",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Land hat mehr als 1.000 Inseln in der Adria?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "mittelmeer"
+      },
+      "answers": ["HR"],
+      "explanation": "Kroatien hat eine lange Küste. Nur etwa 50 der Inseln sind dauerhaft bewohnt."
+    },
+    {
+      "id": "europa-ungarn-balaton",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "In welchem Land liegt der Plattensee, auch Balaton genannt?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "ostmitteleuropa"
+      },
+      "answers": ["HU"],
+      "explanation": "Der Plattensee in Ungarn ist der größte See in Mitteleuropa und im Durchschnitt nur etwa drei Meter tief."
+    },
+    {
+      "id": "europa-benelux",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche drei Länder heißen zusammen Benelux?",
+      "hint": "Tippe alle drei an.",
+      "map": {
+        "id": "europa",
+        "view": "mitteleuropa"
+      },
+      "answers": [
+        "BE",
+        "NL",
+        "LU"
+      ],
+      "explanation": "Der Name besteht aus den Anfängen: BElgien, NEderland (Niederlande) und LUXemburg."
+    },
+    {
+      "id": "europa-grossglockner-land",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "In welchem Land liegt der Großglockner?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "mitteleuropa"
+      },
+      "answers": ["AT"],
+      "explanation": "Der Großglockner ist mit 3.798 Metern der höchste Berg Österreichs."
+    },
+    {
+      "id": "europa-weichsel-land",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Durch welches Land fließt die Weichsel zur Ostsee?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "mitteleuropa"
+      },
+      "answers": ["PL"],
+      "explanation": "Die Weichsel ist der längste Fluss Polens. Sie fließt durch Krakau und Warschau."
+    },
+    {
+      "id": "europa-rosenoel",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Land am Schwarzen Meer ist für sein Rosenöl berühmt?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "suedosteuropa"
+      },
+      "answers": ["BG"],
+      "explanation": "Im Rosental in Bulgarien werden im Mai und Juni Rosenblüten gepflückt. Ihr Öl kommt in teure Parfüms."
+    },
+    {
+      "id": "europa-schwarzes-meer-karte",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt das Meer am Fragezeichen?",
+      "map": {
+        "id": "europa",
+        "view": "oestliches-mittelmeer",
+        "marker": [32, 43]
+      },
+      "answers": ["Schwarzes Meer", "Schwarze Meer"],
+      "exact": true,
+      "explanation": "In das Schwarze Meer fließen Donau und Dnipro. Über den Bosporus ist es mit dem Mittelmeer verbunden."
+    },
+    {
+      "id": "europa-nordsee-karte",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt das Meer am Fragezeichen?",
+      "map": {
+        "id": "europa",
+        "view": "westeuropa",
+        "marker": [3, 55.5]
+      },
+      "answers": ["Nordsee"],
+      "exact": true,
+      "explanation": "Die Nordsee ist ziemlich flach. In der Eiszeit konnte man zu Fuß von Deutschland nach England gehen."
+    },
+    {
+      "id": "europa-ostsee-karte",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt das Meer am Fragezeichen?",
+      "map": {
+        "id": "europa",
+        "view": "nordeuropa",
+        "marker": [19.3, 56.3]
+      },
+      "answers": [
+        "Ostsee",
+        "Baltisches Meer",
+        "Baltische Meer"
+      ],
+      "exact": true,
+      "explanation": "Die Ostsee ist viel weniger salzig als die Nordsee, weil viele Flüsse hineinfließen und kaum Meerwasser nachkommt."
+    },
+    {
+      "id": "europa-aegaeis",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt das Meer am Fragezeichen?",
+      "map": {
+        "id": "europa",
+        "view": "oestliches-mittelmeer",
+        "marker": [25, 39]
+      },
+      "answers": [
+        "Ägäis",
+        "Ägäisches Meer",
+        "Ägäische Meer"
+      ],
+      "exact": true,
+      "explanation": "Die Ägäis liegt zwischen Griechenland und der Türkei und ist voller Inseln."
+    },
+    {
+      "id": "europa-gibraltar",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die Meerenge zwischen Spanien und Marokko?",
+      "answers": [
+        "Straße von Gibraltar",
+        "Gibraltar",
+        "Meerenge von Gibraltar"
+      ],
+      "explanation": "An der engsten Stelle sind Europa und Afrika nur etwa 14 Kilometer voneinander entfernt."
+    },
+    {
+      "id": "europa-alpen",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Welches Hochgebirge reicht von Frankreich über die Schweiz bis nach Slowenien?",
+      "answers": ["Alpen"],
+      "explanation": "Acht Staaten haben Anteil an den Alpen. Sie entstehen, weil die Afrikanische gegen die Eurasische Platte drückt."
+    },
+    {
+      "id": "europa-themse",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der Fluss, der durch London fließt?",
+      "answers": ["Themse", "Thames"],
+      "explanation": "Die Themse mündet in die Nordsee. Ein großes Sperrwerk schützt London vor Sturmfluten."
+    },
+    {
+      "id": "europa-karpaten",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt das Gebirge, das sich in einem Bogen von der Slowakei bis nach Rumänien zieht?",
+      "answers": ["Karpaten"],
+      "explanation": "In den Karpaten leben noch viele Braunbären, Wölfe und Luchse."
+    },
+    {
+      "id": "europa-kreta",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die größte griechische Insel?",
+      "answers": ["Kreta"],
+      "explanation": "Kreta liegt ganz im Süden der Ägäis. Der Sage nach hauste dort der Minotaurus im Labyrinth."
+    },
+    {
+      "id": "europa-paris",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Paris?",
+      "map": {
+        "id": "europa",
+        "view": "westeuropa"
+      },
+      "target": {
+        "name": "Paris",
+        "position": [2.35, 48.86]
+      },
+      "toleranceKm": 150,
+      "explanation": "Paris liegt an der Seine im Norden Frankreichs."
+    },
+    {
+      "id": "europa-london",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt London?",
+      "map": {
+        "id": "europa",
+        "view": "westeuropa"
+      },
+      "target": {
+        "name": "London",
+        "position": [-0.13, 51.5]
+      },
+      "toleranceKm": 150,
+      "explanation": "London liegt im Südosten Englands. Dort leben etwa neun Millionen Menschen."
+    },
+    {
+      "id": "europa-dublin",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Dublin?",
+      "map": {
+        "id": "europa",
+        "view": "westeuropa"
+      },
+      "target": {
+        "name": "Dublin",
+        "position": [-6.26, 53.35]
+      },
+      "toleranceKm": 150,
+      "explanation": "Dublin liegt an der Ostküste Irlands, gegenüber von Großbritannien."
+    },
+    {
+      "id": "europa-rom",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Rom?",
+      "map": {
+        "id": "europa",
+        "view": "mittelmeer"
+      },
+      "target": {
+        "name": "Rom",
+        "position": [12.5, 41.9]
+      },
+      "toleranceKm": 150,
+      "explanation": "Rom liegt am Tiber. Mitten in der Stadt befindet sich ein eigener Staat, die Vatikanstadt."
+    },
+    {
+      "id": "europa-madrid",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Madrid?",
+      "map": {
+        "id": "europa",
+        "view": "suedwesteuropa"
+      },
+      "target": {
+        "name": "Madrid",
+        "position": [-3.7, 40.42]
+      },
+      "toleranceKm": 150,
+      "explanation": "Madrid liegt fast genau in der Mitte Spaniens, auf einer Hochebene in etwa 650 Metern Höhe."
+    },
+    {
+      "id": "europa-lissabon",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Lissabon?",
+      "map": {
+        "id": "europa",
+        "view": "suedwesteuropa"
+      },
+      "target": {
+        "name": "Lissabon",
+        "position": [-9.14, 38.72]
+      },
+      "toleranceKm": 150,
+      "explanation": "Lissabon liegt dort, wo der Fluss Tejo in den Atlantik mündet."
+    },
+    {
+      "id": "europa-athen",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Athen?",
+      "map": {
+        "id": "europa",
+        "view": "oestliches-mittelmeer"
+      },
+      "target": {
+        "name": "Athen",
+        "position": [23.73, 37.98]
+      },
+      "toleranceKm": 150,
+      "explanation": "Über Athen thront die Akropolis mit einem fast 2.500 Jahre alten Tempel."
+    },
+    {
+      "id": "europa-istanbul",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Istanbul?",
+      "map": {
+        "id": "europa",
+        "view": "oestliches-mittelmeer"
+      },
+      "target": {
+        "name": "Istanbul",
+        "position": [28.98, 41.01]
+      },
+      "toleranceKm": 150,
+      "explanation": "Istanbul liegt auf zwei Kontinenten. Der Bosporus trennt den europäischen vom asiatischen Teil."
+    },
+    {
+      "id": "europa-stockholm",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Stockholm?",
+      "map": {
+        "id": "europa",
+        "view": "nordeuropa"
+      },
+      "target": {
+        "name": "Stockholm",
+        "position": [18.07, 59.33]
+      },
+      "toleranceKm": 200,
+      "explanation": "Stockholm ist auf 14 Inseln gebaut, dort wo der Mälarsee in die Ostsee fließt."
+    },
+    {
+      "id": "europa-oslo",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Oslo?",
+      "map": {
+        "id": "europa",
+        "view": "nordeuropa"
+      },
+      "target": {
+        "name": "Oslo",
+        "position": [10.75, 59.91]
+      },
+      "toleranceKm": 200,
+      "explanation": "Oslo liegt am Ende des etwa 100 Kilometer langen Oslofjords."
+    },
+    {
+      "id": "europa-reykjavik",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Reykjavík?",
+      "map": {
+        "id": "europa",
+        "view": "nordeuropa"
+      },
+      "target": {
+        "name": "Reykjavík",
+        "position": [-21.9, 64.15]
+      },
+      "toleranceKm": 200,
+      "explanation": "Reykjavík ist die nördlichste Hauptstadt eines Staates. Viele Häuser werden mit heißem Wasser aus der Erde geheizt."
+    },
+    {
+      "id": "europa-wien",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Wien?",
+      "map": {
+        "id": "europa",
+        "view": "mitteleuropa"
+      },
+      "target": {
+        "name": "Wien",
+        "position": [16.37, 48.21]
+      },
+      "toleranceKm": 150,
+      "explanation": "Wien liegt an der Donau im Osten Österreichs. Bis nach Bratislava sind es nur etwa 55 Kilometer."
+    },
+    {
+      "id": "europa-venedig",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Venedig?",
+      "map": {
+        "id": "europa",
+        "view": "mittelmeer"
+      },
+      "target": {
+        "name": "Venedig",
+        "position": [12.33, 45.44]
+      },
+      "toleranceKm": 150,
+      "explanation": "Venedig steht auf mehr als 100 kleinen Inseln in einer Lagune. Statt Straßen gibt es dort viele Kanäle."
+    },
+    {
+      "id": "europa-vesuv",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt der Vesuv?",
+      "map": {
+        "id": "europa",
+        "view": "mittelmeer"
+      },
+      "target": {
+        "name": "Vesuv",
+        "position": [14.43, 40.82]
+      },
+      "toleranceKm": 150,
+      "explanation": "Der Vulkan liegt bei Neapel. Im Jahr 79 begrub er die Stadt Pompeji unter Asche."
+    },
+    {
+      "id": "europa-mont-blanc",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt der Mont Blanc?",
+      "map": {
+        "id": "europa",
+        "view": "mitteleuropa"
+      },
+      "target": {
+        "name": "Mont Blanc",
+        "position": [6.86, 45.83]
+      },
+      "toleranceKm": 150,
+      "explanation": "Der höchste Berg der Alpen liegt an der Grenze zwischen Frankreich und Italien. Er ist rund 4.806 Meter hoch."
+    },
+    {
+      "id": "europa-halbinsel",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Was ist eine Halbinsel?",
+      "answer": "Land, das ins Meer ragt, aber mit dem Festland verbunden ist",
+      "distractors": [
+        "Eine Insel, die genau zur Hälfte aus Bergen besteht",
+        "Eine Insel, die sich zwei Staaten teilen",
+        "Eine Sandbank, die nur bei Ebbe zu sehen ist"
+      ],
+      "explanation": "Italien ist ein gutes Beispiel. Auch Skandinavien und der Balkan sind Halbinseln."
+    },
+    {
+      "id": "europa-polder",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was sind Polder in den Niederlanden?",
+      "answer": "Trockengelegtes Land, das tiefer liegt als das Meer",
+      "distractors": [
+        "Künstliche Inseln, auf denen Tulpen wachsen",
+        "Hohe Dünen, die den Strand vor Wellen schützen",
+        "Kanäle, die das Land mit dem Rhein verbinden"
+      ],
+      "explanation": "Etwa ein Viertel der Niederlande liegt unter dem Meeresspiegel. Pumpen halten das Land trocken, früher machten das Windmühlen."
+    },
+    {
+      "id": "europa-geysir",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Was macht ein Geysir auf Island?",
+      "answer": "Er schleudert heißes Wasser in die Luft",
+      "distractors": [
+        "Er spuckt glühende Lava aus der Erde",
+        "Er speichert Trinkwasser unter dem Eis",
+        "Er kühlt die Luft über den Gletschern"
+      ],
+      "explanation": "Heißes Gestein erhitzt das Wasser unter der Erde, bis es herausschießt. Das Wort „Geysir“ kommt aus Island."
+    },
+    {
+      "id": "europa-mittelmeerklima",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie ist das Wetter am Mittelmeer typischerweise?",
+      "answer": "Heiße, trockene Sommer und milde, feuchte Winter",
+      "distractors": [
+        "Kühle, feuchte Sommer und eiskalte, trockene Winter",
+        "Das ganze Jahr über heiß mit täglichem Regen",
+        "Das ganze Jahr über trocken mit kalten Nächten"
+      ],
+      "explanation": "Oliven und Zypressen kommen mit der Trockenheit gut zurecht. Olivenblätter sind klein und ledrig und verdunsten wenig Wasser."
+    },
+    {
+      "id": "europa-eu-staaten",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie viele Staaten gehören zur Europäischen Union?",
+      "answer": "27",
+      "distractors": [
+        "19",
+        "23",
+        "35"
+      ],
+      "explanation": "Seit Großbritannien 2020 ausgetreten ist, sind es 27. Kroatien kam 2013 dazu."
+    },
+    {
+      "id": "europa-strassburg",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "In welcher Stadt hat das Europäische Parlament seinen offiziellen Sitz?",
+      "answer": "Straßburg",
+      "distractors": [
+        "Genf",
+        "Wien",
+        "Frankfurt am Main"
+      ],
+      "explanation": "Straßburg liegt in Frankreich, direkt an der Grenze zu Deutschland. Viele Sitzungen finden auch in Brüssel statt."
+    },
+    {
+      "id": "europa-polarlicht-ursache",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wodurch entstehen Polarlichter?",
+      "answer": "Teilchen von der Sonne treffen auf die Lufthülle der Erde",
+      "distractors": [
+        "Mondlicht spiegelt sich in den großen Gletschern",
+        "Vulkane schleudern glühende Asche in den Himmel",
+        "Blitze entladen sich weit oben in den Schneewolken"
+      ],
+      "explanation": "Das Magnetfeld der Erde lenkt die Teilchen zu den Polen. Deshalb sieht man Polarlichter vor allem in Nordnorwegen, Finnland und Island."
+    },
+    {
+      "id": "europa-fluesse-laenge",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Flüsse nach ihrer Länge.",
+      "hint": "Tippe sie der Reihe nach an, den längsten zuerst.",
+      "items": [
+        "Wolga",
+        "Donau",
+        "Rhein",
+        "Themse"
+      ],
+      "explanation": "Etwa 3.530, 2.850, 1.230 und 350 Kilometer."
+    },
+    {
+      "id": "europa-hauptstaedte-nord-sued",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Ordne die Hauptstädte von Norden nach Süden.",
+      "hint": "Tippe sie der Reihe nach an, die nördlichste zuerst.",
+      "items": [
+        "Oslo",
+        "Kopenhagen",
+        "Wien",
+        "Rom"
+      ],
+      "explanation": "Zwischen Oslo und Rom liegen rund 2.000 Kilometer Luftlinie."
+    },
+    {
+      "id": "europa-vegetation-nord-sued",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Du reist von Nordnorwegen ans Mittelmeer. Welche Pflanzenwelt siehst du der Reihe nach?",
+      "hint": "Beginne im hohen Norden.",
+      "items": [
+        "Tundra mit Moosen und Flechten",
+        "Große Nadelwälder",
+        "Laub- und Mischwälder",
+        "Immergrüne Sträucher und Olivenbäume"
+      ],
+      "explanation": "Je weiter südlich, desto länger und wärmer ist die Wachstumszeit der Pflanzen."
+    },
+    {
+      "id": "europa-donau-staedte",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Du fährst die Donau hinunter. Welche Städte kommen der Reihe nach?",
+      "hint": "Beginne in Deutschland.",
+      "items": [
+        "Ulm",
+        "Wien",
+        "Budapest",
+        "Belgrad"
+      ],
+      "explanation": "Die Donau fließt durch zehn Staaten, so viele wie kein anderer Fluss der Erde."
+    },
+    {
+      "id": "europa-hauptstadt-fluss",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Welcher Fluss fließt durch welche Hauptstadt?",
+      "hint": "Wähle eine Stadt und tippe dann auf den passenden Fluss.",
+      "pairs": [
+        ["Paris", "Seine"],
+        ["Rom", "Tiber"],
+        ["Prag", "Moldau"],
+        ["Budapest", "Donau"]
+      ],
+      "explanation": "In Budapest teilte die Donau früher zwei Städte: Buda und Pest."
+    },
+    {
+      "id": "europa-bauwerke",
+      "type": "match",
+      "grade": 6,
+      "prompt": "In welcher Stadt steht welches Bauwerk?",
+      "hint": "Wähle ein Bauwerk und tippe dann auf die passende Stadt.",
+      "pairs": [
+        ["Eiffelturm", "Paris"],
+        ["Kolosseum", "Rom"],
+        ["Big Ben", "London"],
+        ["Akropolis", "Athen"]
+      ],
+      "explanation": "Im Kolosseum sahen schon vor fast 2.000 Jahren rund 50.000 Menschen bei Kämpfen zu."
+    },
+    {
+      "id": "europa-gerichte",
+      "type": "match",
+      "grade": 6,
+      "prompt": "Aus welchem Land kommt welches Gericht?",
+      "hint": "Wähle ein Gericht und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Paella", "Spanien"],
+        ["Käsefondue", "Schweiz"],
+        ["Gulasch", "Ungarn"],
+        ["Pizza", "Italien"]
+      ],
+      "explanation": "Paella kommt aus der Gegend um Valencia, wo viel Reis wächst."
+    },
+    {
+      "id": "europa-inseln",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Zu welchem Land gehört welche Insel?",
+      "hint": "Wähle eine Insel und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Mallorca", "Spanien"],
+        ["Korsika", "Frankreich"],
+        ["Rhodos", "Griechenland"],
+        ["Gotland", "Schweden"]
+      ],
+      "explanation": "Gotland liegt mitten in der Ostsee, die drei anderen Inseln im Mittelmeer."
+    },
+    {
+      "id": "europa-waehrungen",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Mit welcher Währung bezahlt man in welchem Land?",
+      "hint": "Wähle ein Land und tippe dann auf die passende Währung.",
+      "pairs": [
+        ["Polen", "Złoty"],
+        ["Ungarn", "Forint"],
+        ["Großbritannien", "Pfund"],
+        ["Norwegen", "Krone"]
+      ],
+      "explanation": "Polen und Ungarn gehören zur EU, haben aber ihre eigene Währung behalten."
     }
   ]
 }

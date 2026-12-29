@@ -19,6 +19,7 @@ test('Prüfung findet typische Fehler', () => {
     return validate(data).join('\n');
   };
   assert.match(broken((d, f) => (f('deutschland', 'choice').answr = 'x')), /answr/);
+  assert.match(broken((d) => (d.catalog.categories[1].map = 'atlantis')), /atlantis .* gibt es nicht/);
   assert.match(broken((d, f) => delete f('deutschland', 'text').answers), /answers/);
   assert.match(broken((d, f) => (f('afrika', 'map-region').answers = ['XX'])), /XX fehlt/);
   assert.match(broken((d, f) => (f('afrika', 'map-pin').target.position = [-100, 60])), /außerhalb/);

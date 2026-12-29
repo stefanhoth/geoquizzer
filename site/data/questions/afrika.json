@@ -155,6 +155,399 @@
       "grade": 7,
       "from": "SN",
       "to": "NG"
+    },
+    {
+      "id": "afrika-suedafrika",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Südafrika?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["ZA"],
+      "explanation": "Südafrika liegt an der Südspitze des Kontinents. Dort treffen Atlantik und Indischer Ozean aufeinander."
+    },
+    {
+      "id": "afrika-kenia",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Kenia?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["KE"],
+      "explanation": "Kenia liegt in Ostafrika am Äquator. In Nationalparks wie der Masai Mara leben Löwen, Elefanten und Gnus."
+    },
+    {
+      "id": "afrika-algerien",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Land hat die größte Fläche in Afrika?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["DZ"],
+      "explanation": "Algerien ist fast siebenmal so groß wie Deutschland. Der größte Teil liegt in der Sahara."
+    },
+    {
+      "id": "afrika-marokko",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches afrikanische Land liegt Spanien direkt gegenüber?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["MA"],
+      "explanation": "Marokko und Spanien trennt nur die Straße von Gibraltar."
+    },
+    {
+      "id": "afrika-kongobecken",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "In welchem Land liegt der größte Teil des Kongobeckens mit seinem Regenwald?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["CD"],
+      "explanation": "Der Regenwald im Kongobecken ist nach dem am Amazonas der zweitgrößte der Erde. Die Demokratische Republik Kongo ist das zweitgrößte Land Afrikas."
+    },
+    {
+      "id": "afrika-tansania",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "In welchem Land liegen die Serengeti und der Kilimandscharo?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["TZ"],
+      "explanation": "Durch die Serengeti in Tansania ziehen jedes Jahr über eine Million Gnus."
+    },
+    {
+      "id": "afrika-aethiopien-kaffee",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Aus welchem Land stammt der Kaffee?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["ET"],
+      "explanation": "Im Hochland von Äthiopien wächst Kaffee noch heute wild. Das Land hat über 100 Millionen Einwohner."
+    },
+    {
+      "id": "afrika-mittelmeer-anrainer",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche fünf afrikanischen Länder liegen am Mittelmeer?",
+      "hint": "Tippe alle fünf an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": [
+        "MA",
+        "DZ",
+        "TN",
+        "LY",
+        "EG"
+      ],
+      "explanation": "Marokko, Algerien, Tunesien, Libyen und Ägypten bilden Nordafrika."
+    },
+    {
+      "id": "afrika-namibia",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Land ist nach der Wüste Namib benannt?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["NA"],
+      "explanation": "Die Namib zieht sich an der Atlantikküste Namibias entlang. Sie ist eine der ältesten Wüsten der Erde."
+    },
+    {
+      "id": "afrika-niger-fluss",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "afrika",
+        "view": "alles",
+        "highlightRiver": "Niger"
+      },
+      "answers": ["Niger"],
+      "exact": true,
+      "explanation": "Der Niger macht einen großen Bogen durch Westafrika. Nach ihm sind die Länder Niger und Nigeria benannt."
+    },
+    {
+      "id": "afrika-kongo-fluss",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "afrika",
+        "view": "alles",
+        "highlightRiver": "Kongo"
+      },
+      "answers": ["Kongo"],
+      "exact": true,
+      "explanation": "Der Kongo ist der wasserreichste Fluss Afrikas und überquert zweimal den Äquator."
+    },
+    {
+      "id": "afrika-sambesi",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "afrika",
+        "view": "alles",
+        "highlightRiver": "Sambesi"
+      },
+      "answers": ["Sambesi", "Zambezi"],
+      "exact": true,
+      "explanation": "Der Sambesi stürzt an den Victoriafällen über 100 Meter in die Tiefe und mündet in Mosambik ins Meer."
+    },
+    {
+      "id": "afrika-kairo",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Kairo?",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Kairo",
+        "position": [31.24, 30.04]
+      },
+      "toleranceKm": 500,
+      "explanation": "Kairo liegt am Nil, kurz vor dem Nildelta. Der Großraum hat über 20 Millionen Einwohner."
+    },
+    {
+      "id": "afrika-lagos",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Lagos, eine der größten Städte Afrikas?",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Lagos",
+        "position": [3.4, 6.45]
+      },
+      "toleranceKm": 500,
+      "explanation": "Lagos liegt in Nigeria am Golf von Guinea und wächst sehr schnell."
+    },
+    {
+      "id": "afrika-nairobi",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Nairobi?",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Nairobi",
+        "position": [36.82, -1.29]
+      },
+      "toleranceKm": 500,
+      "explanation": "Nairobi ist die Hauptstadt Kenias. Direkt am Stadtrand beginnt ein Nationalpark mit Löwen und Nashörnern."
+    },
+    {
+      "id": "afrika-victoriafaelle",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegen die Victoriafälle?",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Victoriafälle",
+        "position": [25.86, -17.92]
+      },
+      "toleranceKm": 500,
+      "explanation": "Sie liegen an der Grenze zwischen Sambia und Simbabwe. Die Einheimischen nennen sie „Rauch, der donnert“."
+    },
+    {
+      "id": "afrika-dakar",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Dakar?",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Dakar",
+        "position": [-17.44, 14.69]
+      },
+      "toleranceKm": 500,
+      "explanation": "Dakar ist die Hauptstadt des Senegal und liegt am westlichsten Punkt des afrikanischen Festlands."
+    },
+    {
+      "id": "afrika-sahelzone",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was ist die Sahelzone?",
+      "answer": "Der trockene Streifen am Südrand der Sahara",
+      "distractors": [
+        "Die fruchtbare Ebene entlang des Nils",
+        "Der Regenwald rund um den Kongo",
+        "Die Küste am Mittelmeer"
+      ],
+      "explanation": "Im Sahel regnet es wenig und oft gar nicht. Durch Überweidung und Trockenheit breitet sich die Wüste dort aus."
+    },
+    {
+      "id": "afrika-affenbrotbaum",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie übersteht der Affenbrotbaum die Trockenzeit?",
+      "answer": "Er speichert Wasser in seinem dicken Stamm",
+      "distractors": [
+        "Er zieht sich tief in den Boden zurück",
+        "Er saugt mit den Blättern Tau vom Gras",
+        "Er wächst nur im Schatten von Felsen"
+      ],
+      "explanation": "Der Baum heißt auch Baobab. Manche sind weit über 1.000 Jahre alt."
+    },
+    {
+      "id": "afrika-kakao",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Aus welchem Erdteil kommt heute der meiste Kakao?",
+      "answer": "Afrika",
+      "distractors": [
+        "Europa",
+        "Asien",
+        "Australien"
+      ],
+      "explanation": "Besonders viel Kakao wächst in der Elfenbeinküste und in Ghana. Ursprünglich stammt die Pflanze aus Amerika."
+    },
+    {
+      "id": "afrika-dromedar-hoecker",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Was ist im Höcker eines Dromedars?",
+      "answer": "Fett als Vorrat",
+      "distractors": [
+        "Wasser zum Trinken",
+        "Zusätzliche Knochen",
+        "Luft zum Kühlen"
+      ],
+      "explanation": "Aus dem Fett gewinnt das Tier Energie. Es kann aber auch sehr viel auf einmal trinken, über 100 Liter."
+    },
+    {
+      "id": "afrika-wadi",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was ist ein Wadi?",
+      "answer": "Ein Flussbett, das meistens trocken ist",
+      "distractors": [
+        "Ein Brunnen, um den ein Dorf entstand",
+        "Ein Zelt, in dem Nomaden wohnen",
+        "Ein Markt, auf dem Salz verkauft wird"
+      ],
+      "explanation": "Nach starkem Regen kann ein Wadi in Minuten volllaufen. In der Wüste übernachtet man deshalb besser nicht darin."
+    },
+    {
+      "id": "afrika-pinguine-afrika",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welches Tier lebt wirklich wild an der Küste Südafrikas?",
+      "answer": "Pinguin",
+      "distractors": [
+        "Eisbär",
+        "Koala",
+        "Walross"
+      ],
+      "explanation": "Der Brillenpinguin brütet zum Beispiel bei Kapstadt. Eine kalte Meeresströmung bringt dort viel Fisch."
+    },
+    {
+      "id": "afrika-laender-nord-sued",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Länder von Norden nach Süden.",
+      "hint": "Tippe sie der Reihe nach an, das nördlichste zuerst.",
+      "items": [
+        "Ägypten",
+        "Sudan",
+        "Kenia",
+        "Südafrika"
+      ],
+      "explanation": "Von Kairo bis Kapstadt sind es über 7.000 Kilometer Luftlinie."
+    },
+    {
+      "id": "afrika-nil-stationen",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Du fährst den Nil hinunter. Woran kommst du der Reihe nach vorbei?",
+      "hint": "Beginne im Süden.",
+      "items": [
+        "Viktoriasee",
+        "Khartum",
+        "Assuan-Staudamm",
+        "Kairo",
+        "Mittelmeer"
+      ],
+      "explanation": "In Khartum im Sudan fließen Weißer und Blauer Nil zusammen."
+    },
+    {
+      "id": "afrika-landschaften-aequator",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Du reist vom Äquator nach Norden bis in die Sahara. Was siehst du der Reihe nach?",
+      "hint": "Beginne am Äquator.",
+      "items": [
+        "Tropischer Regenwald",
+        "Feuchtsavanne mit hohem Gras",
+        "Dornsavanne mit Sträuchern",
+        "Wüste"
+      ],
+      "explanation": "Je weiter man sich vom Äquator entfernt, desto kürzer wird die Regenzeit."
+    },
+    {
+      "id": "afrika-fluss-meer",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Wohin fließt welcher Fluss?",
+      "hint": "Wähle einen Fluss und tippe dann auf das passende Meer.",
+      "pairs": [
+        ["Nil", "Mittelmeer"],
+        ["Kongo", "Atlantischer Ozean"],
+        ["Sambesi", "Indischer Ozean"]
+      ],
+      "explanation": "Der Kongo schiebt so viel Süßwasser in den Atlantik, dass man es noch weit draußen im Meer messen kann."
+    },
+    {
+      "id": "afrika-staedte-laender",
+      "type": "match",
+      "grade": 6,
+      "prompt": "In welchem Land liegt welche Stadt?",
+      "hint": "Wähle eine Stadt und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Alexandria", "Ägypten"],
+        ["Casablanca", "Marokko"],
+        ["Johannesburg", "Südafrika"],
+        ["Lagos", "Nigeria"]
+      ],
+      "explanation": "Alexandria wurde von Alexander dem Großen gegründet und nach ihm benannt."
     }
   ]
 }

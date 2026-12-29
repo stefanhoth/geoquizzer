@@ -1,5 +1,7 @@
 // Hilfen für Fragen aus data/countries.json: Namen im Satz, falsche Antworten, Kartenausschnitt, Landwege.
 
+import { editDistance, isTypo, normalize } from './types/text.js';
+
 // Flaggen, die sich fast gleichen, stehen nie zusammen zur Auswahl
 const TOO_SIMILAR = [['NL', 'LU']];
 
@@ -19,6 +21,25 @@ export const toCountry = (c) =>
 
 export const locate = (c) =>
   `${upper(nominative(c))} ${isPlural(c) ? 'liegen' : 'liegt'} ${c.location ?? c.category.location}`;
+
+// Länder, die zu einem eingetippten Namen passen, das ähnlichste zuerst. Bis zu zwei falsche Buchstaben (Lybien)
+// sind erlaubt, außer wenn sie ein anderes Land ergeben (Gambia, Sambia).
+const spellings = (c) => [c.name, ...(c.aliases ?? [])];
+const isNamed = (c, text) => spellings(c).some((x) => normalize(x) === normalize(text));
+export function countriesNamed(text, countries) {
+  const all = [...countries.values()];
+  const exact = all.filter((c) => isNamed(c, text));
+  if (exact.length) return exact;
+  const distance = (c) => Math.min(...spellings(c).map((x) => editDistance(normalize(x), normalize(text))));
+  return all
+    .filter((c) => spellings(c).some((x) => isTypo(x, text, x.length > 5 ? 2 : 1)))
+    .sort((a, b) => distance(a) - distance(b));
+}
+// Hinweis auf Tippfehler. ids: das je Eingabe erkannte Land
+export function spellingNote(texts, ids, countries) {
+  const wrong = texts.flatMap((text, i) => (ids[i] && !isNamed(countries.get(ids[i]), text) ? countries.get(ids[i]).name : []));
+  return wrong.length ? `Achte auf die Schreibweise: ${wrong.join(', ')}.` : '';
+}
 
 // Immer dieselbe Auswahl je Frage, damit Spielstände gültig bleiben
 function hash(text) {

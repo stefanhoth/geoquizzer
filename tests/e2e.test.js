@@ -81,15 +81,19 @@ async function answer(page, q, right) {
     if (!right) names[0] = 'Quatsch';
     for (const [i, name] of names.entries()) await page.fill(`#n${i}`, name);
   }
+  if (q.type === 'route') {
+    // Jedes ausgefüllte Feld bringt ein weiteres
+    for (const [i, name] of (right ? q.solutionPath : ['Quatsch']).entries()) await page.fill(`#n${i}`, name);
+  }
   if (q.type === 'order') {
     for (const i of right ? q.items.keys() : [...q.items.keys()].reverse()) await tap(`#i${i}`);
   }
   if (q.type === 'match') {
     for (const i of right ? q.pairs.keys() : [...q.pairs.keys()].reverse()) await tap(`#k${i}`);
   }
-  if (['map-region', 'map-pin', 'route'].includes(q.type)) await page.locator('#map').scrollIntoViewIfNeeded();
-  if (['map-region', 'route'].includes(q.type)) {
-    const wanted = q.answers ?? q.map.focus.slice(1, -1);
+  if (['map-region', 'map-pin'].includes(q.type)) await page.locator('#map').scrollIntoViewIfNeeded();
+  if (q.type === 'map-region') {
+    const wanted = q.answers;
     let ids = wanted;
     if (!right) {
       const all = await page.locator('[data-region]').evaluateAll((els) => els.map((e) => e.dataset.region));
@@ -98,7 +102,7 @@ async function answer(page, q, right) {
         if (!ids.length && !wanted.includes(id) && (await regionPoint(page, id))) ids.push(id);
       }
       // Ein falsches Gebiet genügt, die übrigen stimmen
-      if (q.answers) ids.push(...wanted.slice(1));
+      ids.push(...wanted.slice(1));
     }
     for (const id of ids) {
       const point = await regionPoint(page, id);
@@ -190,6 +194,7 @@ test('Spielstand bleibt erhalten, „Weiß ich nicht“ zählt als falsch', asyn
 
 test('Nachbarländer: mit der Eingabetaste durch die Felder, Karte verrät nichts', async () => {
   const page = await openRun(PHONE, ['neighbors:EG']);
+  await page.waitForSelector('#n0');
   assert.equal(await page.locator('[data-region]').count(), 0);
   await page.focus('#n0');
   for (const name of ['Libyen', 'Sudan', 'Israel']) {
@@ -203,6 +208,27 @@ test('Nachbarländer: mit der Eingabetaste durch die Felder, Karte verrät nicht
   await page.keyboard.press('Enter');
   assert.equal(await page.textContent('#foot strong'), 'Richtig!');
   assert.equal(await page.locator('#map .ok').count(), 4);
+  assert.deepEqual(page.problems, []);
+});
+
+test('Landweg: Felder kommen beim Tippen dazu', async () => {
+  const page = await openRun(PHONE, ['europa-landweg-frankreich-ungarn']);
+  await page.waitForSelector('#n0');
+  assert.equal(await page.locator('.names input').count(), 1);
+  assert.equal(await page.locator('[data-region]').count(), 0);
+  await page.focus('#n0');
+  for (const name of ['Österreich', 'Schweiz']) {
+    await page.keyboard.type(name);
+    await page.keyboard.press('Enter');
+  }
+  await page.reload();
+  await page.waitForSelector('#n2');
+  assert.deepEqual(await page.locator('.names input').evaluateAll((els) => els.map((e) => e.value)), ['Österreich', 'Schweiz', '']);
+  await page.focus('#n2');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.textContent('#foot strong'), 'Richtig!');
+  assert.equal(await page.locator('#map .ok').count(), 2);
   assert.deepEqual(page.problems, []);
 });
 
@@ -260,10 +286,9 @@ test('Startseite am Desktop', async () => {
 test('Alle gesuchten Länder sind auch am Handy antippbar', async () => {
   const page = await open(PHONE);
   await page.waitForSelector('#start');
-  const list = [...questions.values()].filter((q) => q.type === 'route');
   const small = [];
   // Sehr schmale Gebiete haben mit tapTolerancePx eine eigene Tipphilfe
-  list.push(...[...questions.values()].filter((q) => q.type === 'map-region' && !q.tapTolerancePx));
+  const list = [...questions.values()].filter((q) => q.type === 'map-region' && !q.tapTolerancePx);
   for (const q of list) {
     const { areas, others } = await page.evaluate(async (id) => {
       const { drawMap } = await import('./js/map.js');
@@ -282,7 +307,7 @@ test('Alle gesuchten Länder sind auch am Handy antippbar', async () => {
           if (region) count[region] = (count[region] ?? 0) + 9;
         }
       }
-      const wanted = q.answers ?? q.map.focus.slice(1, -1);
+      const wanted = q.answers;
       return {
         areas: wanted.map((r) => [r, count[r] ?? 0]),
         others: Object.entries(count).filter(([r, area]) => !wanted.includes(r) && area > 40).length,

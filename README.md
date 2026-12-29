@@ -63,7 +63,7 @@ Each type adds its own fields:
 | `match` | match pairs | `pairs`, two matching terms each |
 | `route` | travel overland between two countries | `from`, `to` (country codes) |
 
-`route` needs no `prompt` or `explanation`, both come from the country data. Every connected route counts as correct, and the shortest one is shown as the solution. The map follows from the category.
+`route` needs no `prompt` or `explanation`, both come from the country data. Players type the countries in any order. Every connected route counts as correct, and the shortest one is shown as the solution. The map follows from the category.
 
 Answers are shuffled during play. Positions are always `[longitude, latitude]`.
 

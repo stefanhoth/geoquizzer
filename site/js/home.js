@@ -1,37 +1,12 @@
 // Startseite: Themen, Aufgabenarten und Länge der Runde wählen.
+import { loadSeen, matchingQuestions, pickMix } from './mix.js';
 import { createRun, loadRun, saveRun } from './quiz.js';
 import { showScene } from './scene.js';
 import { load, save } from './store.js';
 import { TYPES } from './types/index.js';
-import { $, esc, shuffle } from './util.js';
+import { $, esc } from './util.js';
 
 const SIZES = [10, 20, 40];
-
-export function matchingQuestions(questions, { categories, types }) {
-  return [...questions.values()].filter(
-    (q) => categories.includes(q.category.id) && types.includes(q.type),
-  );
-}
-
-// Mischt gleichmäßig über die Aufgabenarten, sonst gäbe es fast nur Länderfragen.
-// Jedes Land kommt je Aufgabenart höchstens einmal vor.
-export function pickMix(list, size) {
-  const groups = new Map();
-  const seen = new Set();
-  for (const q of shuffle(list)) {
-    const key = q.country ? `${q.type}:${q.country}` : q.id;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    if (!groups.has(q.type)) groups.set(q.type, []);
-    groups.get(q.type).push(q.id);
-  }
-  const picked = [];
-  const queues = shuffle([...groups.values()]);
-  while (picked.length < size && queues.some((g) => g.length)) {
-    for (const group of queues) if (group.length && picked.length < size) picked.push(group.pop());
-  }
-  return shuffle(picked);
-}
 
 export function showHome({ categories, questions }) {
   showScene('europa');
@@ -48,6 +23,7 @@ export function showHome({ categories, questions }) {
     size: SIZES.includes(saved.size) ? saved.size : SIZES[0],
   };
   const run = loadRun(questions);
+  const seen = loadSeen();
   const unfinished = run && run.at < run.ids.length && (run.at > 0 || run.results.length > 0);
 
   const box = (name, value, label, on, type = 'checkbox') =>
@@ -61,6 +37,7 @@ ${unfinished ? `<p class="tip"><a href="#/mix">Angefangene Runde fortsetzen</a> 
     .map(([id, type]) => box('type', id, type.label, chosen.types.includes(id)))
     .join('')}</fieldset>
 <fieldset><legend>Wie viele?</legend>${SIZES.map((n) => box('size', n, String(n), n === chosen.size, 'radio')).join('')}</fieldset>
+<p class="tip" id="fresh"></p>
 <button class="go" id="start"></button></form>`;
 
   const form = $('mix');
@@ -70,9 +47,16 @@ ${unfinished ? `<p class="tip"><a href="#/mix">Angefangene Runde fortsetzen</a> 
     types: values('type'),
     size: Number(values('size')[0]),
   });
-  const pick = () => pickMix(matchingQuestions(questions, settings()), settings().size);
+  const pick = () => pickMix(matchingQuestions(questions, settings()), settings().size, seen);
   const update = () => {
+    const matching = matchingQuestions(questions, settings());
+    const fresh = matching.filter((q) => !seen.includes(q.id)).length;
     const count = pick().length;
+    $('fresh').textContent = !count
+      ? ''
+      : fresh
+        ? `${fresh} von ${matching.length} Aufgaben sind noch neu für dich. Sie kommen zuerst dran.`
+        : `Du kennst schon alle ${matching.length} Aufgaben dieser Auswahl. Die ältesten kommen zuerst wieder dran.`;
     $('start').disabled = !count;
     $('start').textContent = !count
       ? 'Keine passenden Aufgaben'

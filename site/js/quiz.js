@@ -1,6 +1,7 @@
 // Spielt eine Runde: Frage zeigen, prüfen, auswerten.
 import { loadMap } from './catalog.js';
 import { drawMap } from './map.js';
+import { markSeen } from './mix.js';
 import { showScene } from './scene.js';
 import { load, save } from './store.js';
 import { typeOf } from './types/index.js';
@@ -95,6 +96,7 @@ export function playQuiz(run, landscape, questions, isCurrent) {
       if (!isCurrent() || run !== activeRun || run.at !== position) return;
     }
 
+    markSeen(q.id);
     const instant = type.isInstant?.(q) ?? type.instant;
     const result = run.results[position];
     const done = Boolean(result);

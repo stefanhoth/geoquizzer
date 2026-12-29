@@ -111,6 +111,27 @@
         "Monatelange Trockenheit"
       ],
       "explanation": "Im Sommer weht der Wind feuchte Luft vom Indischen Ozean aufs Land. Der Regen ist wichtig für die Felder, kann aber auch Überschwemmungen auslösen."
+    },
+    {
+      "id": "asien-landweg-indien-vietnam",
+      "type": "route",
+      "grade": 7,
+      "from": "IN",
+      "to": "VN"
+    },
+    {
+      "id": "asien-landweg-tuerkei-indien",
+      "type": "route",
+      "grade": 6,
+      "from": "TR",
+      "to": "IN"
+    },
+    {
+      "id": "asien-landweg-mongolei-thailand",
+      "type": "route",
+      "grade": 7,
+      "from": "MN",
+      "to": "TH"
     }
   ]
 }

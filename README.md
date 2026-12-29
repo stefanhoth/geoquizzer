@@ -1,6 +1,6 @@
 # GeoQuizzer
 
-A geography quiz as a web app, for phone and desktop. It has 100 questions for German school years 6 and 7, six question types, five ready-made rounds, and a custom mix by topic and question type. The app itself is in German.
+A geography quiz as a web app, for phone and desktop. It has 115 written questions for German school years 6 and 7, nearly 700 more generated from country data, ten question types, eight ready-made rounds, and a custom mix by topic and question type. The app itself is in German.
 
 Play it at <https://stefanhoth.github.io/geoquizzer/>.
 
@@ -24,6 +24,8 @@ npm run test:e2e    # play all rounds in a browser
 | --- | --- |
 | `site/data/catalog.json` | categories and ready-made rounds |
 | `site/data/questions/<category>.json` | questions, one file per category |
+| `site/data/countries.json` | capitals, borders and other facts, the source of the country questions |
+| `site/flags/` | flags, one SVG per country |
 | `site/data/maps/<map>.json` | maps with regions, rivers and views |
 | `site/js/types/` | one module per question type |
 | `schema/` | JSON schemas, which give editors completion and error hints |
@@ -54,6 +56,9 @@ Each type adds its own fields:
 | `map-pin` | place a pin | `target` (`name`, `position`), `toleranceKm` |
 | `order` | sort | `items` in the correct order |
 | `match` | match pairs | `pairs`, two matching terms each |
+| `route` | travel overland between two countries | `from`, `to` (country codes) |
+
+`route` needs no `prompt` or `explanation`, both come from the country data. Every connected route counts as correct, and the shortest one is shown as the solution. The map follows from the category.
 
 Answers are shuffled during play. Positions are always `[longitude, latitude]`.
 
@@ -72,6 +77,21 @@ Answers are shuffled during play. Positions are always `[longitude, latitude]`.
 
 Besides `id` and `view`, `map` accepts `highlightRiver` (mark a river), `marker` (question mark at a position), `disabled` (regions that can't be tapped) and `showEquator`. Countries use ISO 3166 codes (`DE`, `FR`), and so do German states (`DE-BY`).
 
+## Country questions
+
+These questions are generated from `countries.json` for every country that has a `grade`. They appear in the custom mix, and rounds in `catalog.json` can use them by ID:
+
+| ID | Question |
+| --- | --- |
+| `flag:FR` | Which country does this flag belong to? |
+| `flag:FR:reverse` | Which flag belongs to France? |
+| `capital:FR` | What is the capital of France? (pick) |
+| `capital:FR:text` | What is the capital of France? (type) |
+| `capital:FR:reverse` | Which country does the capital Paris belong to? |
+| `neighbors:FR` | Tap all neighbouring countries |
+
+To add a country, fill in its entry and put its flag in `site/flags/<code>.svg`. The fields are described in `schema/countries.schema.json`. Microstates (`micro`) can't be tapped and don't count as neighbours. Borders are land borders on the map, without overseas territories.
+
 ## Extend it
 
 - **Category:** add it to `catalog.json` and create `site/data/questions/<id>.json`.
@@ -81,6 +101,7 @@ Besides `id` and `view`, `map` accepts `highlightRiver` (mark a river), `marker`
 ## Data and font
 
 - Maps: [Natural Earth](https://www.naturalearthdata.com/), public domain
+- Flags: [flag-icons](https://github.com/lipis/flag-icons), MIT License, included in `site/flags`
 - Font: [Barlow](https://github.com/jpt/barlow), SIL Open Font License, included in `site/fonts`
 - Saved games stay in the browser. The app loads nothing from other servers.
 

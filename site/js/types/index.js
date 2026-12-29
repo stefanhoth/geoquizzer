@@ -6,6 +6,10 @@ import mapRegion from './map-region.js';
 import mapPin from './map-pin.js';
 import order from './order.js';
 import match from './match.js';
+import flag from './flag.js';
+import capital from './capital.js';
+import neighbors from './neighbors.js';
+import route from './route.js';
 
 export const TYPES = {
   choice,
@@ -14,6 +18,10 @@ export const TYPES = {
   'map-pin': mapPin,
   order,
   match,
+  flag,
+  capital,
+  neighbors,
+  route,
 };
 
 export const typeOf = (question) => TYPES[question.type];

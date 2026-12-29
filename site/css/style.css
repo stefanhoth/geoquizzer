@@ -82,6 +82,7 @@
   --edge: #7d6433;
   --river: #2583b5;
   --mark: #d4006a;
+  --highlight: #e8873a;
 }
 [data-theme='abend'] {
   --sky1: light-dark(#f79a6b, #0d2b4d);
@@ -126,6 +127,7 @@
   --edge: #b0156d;
   --river: #a56bff;
   --mark: #5a00d6;
+  --highlight: #b98bff;
 }
 
 /* Grundlagen */
@@ -200,12 +202,19 @@ legend { padding: 0 0 8px; font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .chip { background: var(--card); color: var(--ink); font-weight: 600; padding: 10px 20px; font-size: 18px; min-height: 48px; }
 
+/* Flaggen */
+.flag { display: block; aspect-ratio: 4 / 3; width: 112px; border-radius: 4px; box-shadow: 0 0 0 1px #0005; }
+.big-flag { width: min(100%, 280px); margin-bottom: 18px; }
+.pictures .item { min-height: 104px; }
+.pictures span { font-size: 16px; }
+
 /* Karte */
 #map { display: block; width: 100%; height: clamp(240px, 45vh, 430px); background: var(--water); border-radius: 10px; -webkit-tap-highlight-color: transparent; }
 #map.wide-map { height: auto; aspect-ratio: 1.85; }
 #map path { stroke: var(--edge); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .land-on { fill: var(--land); }
 .land-off { fill: var(--land-off); }
+#map .land-highlight { fill: var(--highlight); stroke: var(--outline); stroke-width: 2; }
 .lake { fill: var(--water); pointer-events: none; }
 #map .river { fill: none; stroke: var(--river); stroke-width: 1.4; pointer-events: none; }
 #map .mark { stroke: var(--mark); stroke-width: 5; stroke-linecap: round; }
@@ -256,6 +265,9 @@ legend { padding: 0 0 8px; font-weight: 600; }
   #work, #foot { margin-top: 12px; }
   .list, .rounds { grid-template-columns: minmax(0, 1fr); gap: 9px; }
   .item { min-height: 54px; }
+  .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pictures .item { flex-direction: column; justify-content: center; gap: 8px; padding: 12px 8px; text-align: center; }
+  .big-flag { width: 200px; margin-bottom: 14px; }
   .go, .alt { flex: 1 1 auto; }
   .next, #start { width: 100%; }
 }

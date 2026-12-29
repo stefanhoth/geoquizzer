@@ -105,6 +105,13 @@
         "Ein Vulkan ist in sich zusammengestürzt"
       ],
       "explanation": "Der Colorado brauchte dafür Millionen Jahre. Die Schlucht ist stellenweise mehr als 1.800 Meter tief."
+    },
+    {
+      "id": "nordamerika-landweg-mexiko-panama",
+      "type": "route",
+      "grade": 7,
+      "from": "MX",
+      "to": "PA"
     }
   ]
 }

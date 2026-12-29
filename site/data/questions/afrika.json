@@ -134,6 +134,27 @@
         "Lake Victoria"
       ],
       "explanation": "Der Viktoriasee ist fast so groß wie Bayern. Uganda, Kenia und Tansania teilen ihn sich."
+    },
+    {
+      "id": "afrika-landweg-aegypten-marokko",
+      "type": "route",
+      "grade": 6,
+      "from": "EG",
+      "to": "MA"
+    },
+    {
+      "id": "afrika-landweg-kenia-namibia",
+      "type": "route",
+      "grade": 7,
+      "from": "KE",
+      "to": "NA"
+    },
+    {
+      "id": "afrika-landweg-senegal-nigeria",
+      "type": "route",
+      "grade": 7,
+      "from": "SN",
+      "to": "NG"
     }
   ]
 }

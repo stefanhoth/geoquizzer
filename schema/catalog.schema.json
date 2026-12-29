@@ -85,7 +85,14 @@
             "minItems": 1,
             "uniqueItems": true,
             "items": {
-              "$ref": "#/$defs/id"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "$ref": "#/$defs/generated"
+                }
+              ]
             }
           }
         }
@@ -96,6 +103,11 @@
     "id": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "generated": {
+      "description": "Aus den Länderdaten erzeugte Frage",
+      "type": "string",
+      "pattern": "^(flag:[A-Z]{2}(:reverse)?|capital:[A-Z]{2}(:reverse|:text)?|neighbors:[A-Z]{2})$"
     }
   }
 }

@@ -265,6 +265,48 @@
         "Weil das Nordkap so hoch über dem Meer liegt"
       ],
       "explanation": "Im Sommer ist die Nordhalbkugel zur Sonne geneigt. Nördlich des Polarkreises scheint dann auch nachts die Mitternachtssonne."
+    },
+    {
+      "id": "europa-landweg-portugal-polen",
+      "type": "route",
+      "grade": 7,
+      "from": "PT",
+      "to": "PL"
+    },
+    {
+      "id": "europa-landweg-griechenland-deutschland",
+      "type": "route",
+      "grade": 7,
+      "from": "GR",
+      "to": "DE"
+    },
+    {
+      "id": "europa-landweg-frankreich-ungarn",
+      "type": "route",
+      "grade": 6,
+      "from": "FR",
+      "to": "HU"
+    },
+    {
+      "id": "europa-landweg-estland-deutschland",
+      "type": "route",
+      "grade": 7,
+      "from": "EE",
+      "to": "DE"
+    },
+    {
+      "id": "europa-landweg-spanien-daenemark",
+      "type": "route",
+      "grade": 6,
+      "from": "ES",
+      "to": "DK"
+    },
+    {
+      "id": "europa-landweg-italien-ukraine",
+      "type": "route",
+      "grade": 7,
+      "from": "IT",
+      "to": "UA"
     }
   ]
 }

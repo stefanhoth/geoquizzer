@@ -1,4 +1,6 @@
 // Lädt den Fragenkatalog und bei Bedarf die Karten.
+import { buildQuestions } from './countries.js';
+
 const DATA = new URL('../data/', import.meta.url);
 
 async function getJson(path) {
@@ -11,12 +13,11 @@ async function getJson(path) {
 
 export async function loadCatalog() {
   const { categories, quizzes } = await getJson('catalog.json');
-  const files = await Promise.all(categories.map((c) => getJson(`questions/${c.id}.json`)));
-  const questions = new Map();
-  files.forEach((file, i) => {
-    for (const q of file.questions) questions.set(q.id, { ...q, category: categories[i] });
-  });
-  return { categories, quizzes, questions };
+  const [{ countries }, ...files] = await Promise.all([
+    getJson('countries.json'),
+    ...categories.map((c) => getJson(`questions/${c.id}.json`)),
+  ]);
+  return { categories, quizzes, questions: buildQuestions({ categories, files, countries }) };
 }
 
 const maps = new Map();

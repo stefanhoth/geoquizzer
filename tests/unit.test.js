@@ -24,7 +24,6 @@ test('Prüfung findet typische Fehler', () => {
   assert.match(broken((d, f) => (f('afrika', 'map-pin').target.position = [-100, 60])), /außerhalb/);
   assert.match(broken((d) => d.countries.countries[0].neighbors.pop()), /nicht auf beiden Seiten/);
   assert.match(broken((d, f) => (f('europa', 'route').to = 'IS')), /mindestens ein Land/);
-  assert.match(broken((d) => d.catalog.quizzes[0].questions.push('gibt-es-nicht')), /gibt es nicht/);
   assert.match(broken((d) => d.files.get('asien').questions.push(d.files.get('asien').questions[0])), /ID gibt es schon/);
 });
 

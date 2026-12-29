@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "category": "polargebiete",
+  "questions": [
+    {
+      "id": "polargebiete-antarktis-kontinent",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Was stimmt für die Antarktis, aber nicht für das Gebiet am Nordpol?",
+      "answer": "Unter dem Eis liegt ein Kontinent",
+      "distractors": [
+        "Dort leben Eisbären",
+        "Im Winter geht die Sonne wochenlang nicht auf",
+        "Dort leben gar keine Tiere"
+      ],
+      "explanation": "Am Nordpol schwimmt das Eis auf dem Meer. Eisbären leben nur in der Arktis, Pinguine gibt es in der Antarktis."
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "category": "deutschland",
+  "questions": [
+    {
+      "id": "deutschland-bundeslaender-anzahl",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie viele Bundesländer hat Deutschland?",
+      "answer": "16",
+      "distractors": [
+        "14",
+        "12",
+        "18"
+      ],
+      "explanation": "Es sind 16. Drei davon sind Stadtstaaten: Berlin, Hamburg und Bremen."
+    },
+    {
+      "id": "deutschland-elbe-staedte",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welcher Fluss fließt durch Dresden, Magdeburg und Hamburg?",
+      "answer": "Elbe",
+      "distractors": [
+        "Rhein",
+        "Weser",
+        "Donau"
+      ],
+      "explanation": "Die Elbe entspringt im Riesengebirge in Tschechien und mündet bei Cuxhaven in die Nordsee."
+    },
+    {
+      "id": "deutschland-zugspitze",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie heißt der höchste Berg Deutschlands?",
+      "answer": "Zugspitze",
+      "distractors": [
+        "Watzmann",
+        "Feldberg",
+        "Fichtelberg"
+      ],
+      "explanation": "Die Zugspitze ist 2.962 Meter hoch. Sie liegt in den Alpen, genau an der Grenze zu Österreich."
+    },
+    {
+      "id": "deutschland-groesstes-bundesland",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welches Bundesland hat die größte Fläche?",
+      "answer": "Bayern",
+      "distractors": [
+        "Niedersachsen",
+        "Nordrhein-Westfalen",
+        "Brandenburg"
+      ],
+      "explanation": "Bayern ist am größten. Die meisten Menschen leben aber in Nordrhein-Westfalen."
+    },
+    {
+      "id": "deutschland-hannover",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie heißt die Landeshauptstadt von Niedersachsen?",
+      "answer": "Hannover",
+      "distractors": [
+        "Braunschweig",
+        "Göttingen",
+        "Oldenburg"
+      ],
+      "explanation": "Hannover liegt an der Leine und ist auch die größte Stadt in Niedersachsen."
+    },
+    {
+      "id": "deutschland-nord-und-ostsee",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "An welche zwei Meere grenzt Deutschland?",
+      "answer": "Nordsee und Ostsee",
+      "distractors": [
+        "Nordsee und Mittelmeer",
+        "Ostsee und Mittelmeer",
+        "Ostsee und Schwarzes Meer"
+      ],
+      "explanation": "Schleswig-Holstein liegt sogar an beiden Meeren. Der Nord-Ostsee-Kanal verbindet sie."
+    },
+    {
+      "id": "deutschland-nachbarlaender-anzahl",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie viele Nachbarländer hat Deutschland?",
+      "answer": "9",
+      "distractors": [
+        "7",
+        "8",
+        "11"
+      ],
+      "explanation": "Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien und die Niederlande."
+    },
+    {
+      "id": "deutschland-bodensee",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie heißt der größte See, an dem Deutschland Anteil hat?",
+      "answer": "Bodensee",
+      "distractors": [
+        "Müritz",
+        "Chiemsee",
+        "Starnberger See"
+      ],
+      "explanation": "Am Bodensee liegen drei Länder: Deutschland, Österreich und die Schweiz. Der größte See, der ganz in Deutschland liegt, ist die Müritz."
+    },
+    {
+      "id": "deutschland-brocken",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "In welchem Mittelgebirge liegt der Brocken?",
+      "answer": "Harz",
+      "distractors": [
+        "Schwarzwald",
+        "Erzgebirge",
+        "Eifel"
+      ],
+      "explanation": "Der Brocken ist mit 1.141 Metern der höchste Berg im Harz. Er liegt in Sachsen-Anhalt."
+    },
+    {
+      "id": "deutschland-ruegen",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welche ist die größte Insel Deutschlands?",
+      "answer": "Rügen",
+      "distractors": [
+        "Sylt",
+        "Usedom",
+        "Fehmarn"
+      ],
+      "explanation": "Rügen liegt in der Ostsee und ist für ihre weißen Kreidefelsen bekannt."
+    },
+    {
+      "id": "deutschland-thueringen",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Wo liegt Thüringen?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-TH"],
+      "explanation": "Thüringen liegt fast genau in der Mitte Deutschlands. Die Landeshauptstadt ist Erfurt."
+    },
+    {
+      "id": "deutschland-schwerin",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die Landeshauptstadt von Mecklenburg-Vorpommern?",
+      "answers": ["Schwerin"],
+      "explanation": "Schwerin ist die kleinste aller Landeshauptstädte. Der Landtag sitzt in einem Schloss auf einer Insel."
+    },
+    {
+      "id": "deutschland-frankfurt",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Frankfurt am Main?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Frankfurt am Main",
+        "position": [8.68, 50.11]
+      },
+      "toleranceKm": 80,
+      "explanation": "Frankfurt liegt in Hessen. Hier sind der größte Flughafen Deutschlands und die Europäische Zentralbank."
+    },
+    {
+      "id": "deutschland-landschaften-nord-sued",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Landschaften von Norden nach Süden.",
+      "hint": "Tippe sie der Reihe nach an, die nördlichste zuerst.",
+      "items": [
+        "Norddeutsches Tiefland",
+        "Mittelgebirge",
+        "Alpenvorland",
+        "Alpen"
+      ],
+      "explanation": "Von der Küste zu den Alpen steigt das Land insgesamt an. Das sind die vier Großlandschaften Deutschlands."
+    },
+    {
+      "id": "deutschland-staedte-und-fluesse",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Welche Stadt liegt an welchem Fluss?",
+      "hint": "Wähle eine Stadt und tippe dann auf den passenden Fluss.",
+      "pairs": [
+        ["Köln", "Rhein"],
+        ["Magdeburg", "Elbe"],
+        ["Bremen", "Weser"],
+        ["Regensburg", "Donau"]
+      ],
+      "explanation": "Viele große Städte sind an Flüssen entstanden, weil man Waren gut mit Schiffen transportieren konnte."
+    },
+    {
+      "id": "deutschland-saarland",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches ist das kleinste Bundesland, wenn man die Stadtstaaten nicht mitzählt?",
+      "hint": "Tippe es auf der Karte an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-SL"],
+      "explanation": "Das Saarland hat rund 2.570 Quadratkilometer. Bayern ist mehr als 27-mal so groß."
+    },
+    {
+      "id": "deutschland-main",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Main"
+      },
+      "answers": ["Main"],
+      "exact": true,
+      "explanation": "Der Main fließt durch Würzburg und Frankfurt und mündet bei Mainz in den Rhein."
+    },
+    {
+      "id": "deutschland-nachbarn-ohne-euro",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "In vier Nachbarländern Deutschlands bezahlt man nicht mit dem Euro. Welche sind das?",
+      "hint": "Tippe alle vier an.",
+      "map": {
+        "id": "europa",
+        "view": "mitteleuropa",
+        "disabled": ["DE"]
+      },
+      "answers": [
+        "DK",
+        "PL",
+        "CZ",
+        "CH"
+      ],
+      "explanation": "Dort gibt es dänische Kronen, polnische Złoty, tschechische Kronen und Schweizer Franken."
+    },
+    {
+      "id": "deutschland-leipzig",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Leipzig?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Leipzig",
+        "position": [12.37, 51.34]
+      },
+      "toleranceKm": 80,
+      "explanation": "Leipzig liegt im Nordwesten von Sachsen und ist die größte Stadt des Bundeslandes."
+    },
+    {
+      "id": "deutschland-gezeiten",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie nennt man Ebbe und Flut mit einem gemeinsamen Wort?",
+      "answers": [
+        "Gezeiten",
+        "Tide",
+        "Tiden"
+      ],
+      "explanation": "Die Gezeiten entstehen vor allem durch die Anziehungskraft des Mondes. An der Nordsee sieht man sie besonders gut am Wattenmeer."
+    }
+  ]
+}

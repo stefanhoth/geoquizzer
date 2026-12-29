@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "category": "mittelamerika",
+  "questions": [
+    {
+      "id": "mittelamerika-panamakanal",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welcher Kanal verbindet den Atlantik mit dem Pazifik?",
+      "answer": "Panamakanal",
+      "distractors": [
+        "Suezkanal",
+        "Nord-Ostsee-Kanal",
+        "Eriekanal"
+      ],
+      "explanation": "Der Panamakanal ist rund 80 Kilometer lang. Er erspart Schiffen den weiten Weg um ganz Südamerika."
+    }
+  ]
+}

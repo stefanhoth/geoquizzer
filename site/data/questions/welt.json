@@ -1,0 +1,214 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "category": "welt",
+  "questions": [
+    {
+      "id": "welt-groesster-kontinent",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welcher Kontinent ist der größte?",
+      "hint": "Tippe ihn auf der Karte an.",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "disabled": ["europa"]
+      },
+      "answers": ["asien"],
+      "explanation": "Asien ist über 44 Millionen Quadratkilometer groß. Das ist fast ein Drittel der gesamten Landfläche der Erde."
+    },
+    {
+      "id": "welt-indischer-ozean",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der Ozean am Fragezeichen?",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "marker": [77.95, -15]
+      },
+      "answers": [
+        "Indischer Ozean",
+        "Indische Ozean",
+        "Indik"
+      ],
+      "explanation": "Der Indische Ozean ist nach Pazifik und Atlantik der drittgrößte Ozean. Er liegt zwischen Afrika, Asien und Australien."
+    },
+    {
+      "id": "welt-aequator-kontinente",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Durch welche drei Kontinente verläuft der Äquator?",
+      "hint": "Tippe alle drei an.",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "showEquator": true,
+        "disabled": ["europa"]
+      },
+      "answers": [
+        "suedamerika",
+        "afrika",
+        "asien"
+      ],
+      "explanation": "In Südamerika läuft er zum Beispiel durch Brasilien, in Afrika durch Kenia und in Asien durch Indonesien. Er ist etwa 40.000 Kilometer lang."
+    },
+    {
+      "id": "welt-klimazonen",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Ordne die Klimazonen vom Äquator bis zum Nordpol.",
+      "hint": "Tippe sie der Reihe nach an. Beginne am Äquator.",
+      "items": [
+        "Tropen",
+        "Subtropen",
+        "Gemäßigte Zone",
+        "Polarzone"
+      ],
+      "explanation": "Am Äquator steht die Sonne mittags sehr hoch, deshalb ist es dort warm. Zu den Polen hin treffen die Strahlen immer flacher auf."
+    },
+    {
+      "id": "welt-bauwerke",
+      "type": "match",
+      "grade": 6,
+      "prompt": "In welchem Land steht welches Bauwerk?",
+      "hint": "Wähle ein Bauwerk und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Pyramiden von Gizeh", "Ägypten"],
+        ["Taj Mahal", "Indien"],
+        ["Machu Picchu", "Peru"],
+        ["Freiheitsstatue", "USA"]
+      ],
+      "explanation": "Machu Picchu ist eine alte Stadt der Inka hoch in den Anden. Das Taj Mahal ist ein Grabmal aus weißem Marmor."
+    },
+    {
+      "id": "welt-hoechste-berge",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Ordne die Berge nach ihrer Höhe.",
+      "hint": "Tippe sie der Reihe nach an, den höchsten zuerst.",
+      "items": [
+        "Mount Everest (Asien)",
+        "Aconcagua (Südamerika)",
+        "Denali (Nordamerika)",
+        "Kilimandscharo (Afrika)"
+      ],
+      "explanation": "8.849, 6.961, 6.190 und 5.895 Meter: Jeder dieser Berge ist der höchste seines Kontinents."
+    },
+    {
+      "id": "welt-hauptstaedte-weltweit",
+      "type": "match",
+      "grade": 6,
+      "prompt": "Welche Hauptstadt gehört zu welchem Land?",
+      "hint": "Wähle eine Stadt und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Canberra", "Australien"],
+        ["Nairobi", "Kenia"],
+        ["Tokio", "Japan"],
+        ["Buenos Aires", "Argentinien"]
+      ],
+      "explanation": "Viele tippen bei Australien auf Sydney. Canberra wurde extra als Hauptstadt gebaut, weil sich Sydney und Melbourne nicht einigen konnten."
+    },
+    {
+      "id": "welt-kleinster-kontinent",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welcher Kontinent ist der kleinste?",
+      "hint": "Tippe ihn auf der Karte an.",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "disabled": ["europa"]
+      },
+      "answers": ["australien"],
+      "explanation": "Mit den Inseln im Pazifik heißt der Erdteil auch Australien und Ozeanien. Asien ist etwa fünfmal so groß."
+    },
+    {
+      "id": "welt-pazifik",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der Ozean am Fragezeichen?",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "marker": [-145.02, -8.06]
+      },
+      "answers": [
+        "Pazifischer Ozean",
+        "Pazifik",
+        "Pazifische Ozean",
+        "Stiller Ozean"
+      ],
+      "explanation": "Der Pazifik ist der größte und tiefste Ozean. Er bedeckt mehr Fläche als alle Kontinente zusammen."
+    },
+    {
+      "id": "welt-suezkanal",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Zwischen welchen zwei Kontinenten verläuft der Suezkanal?",
+      "hint": "Tippe beide an.",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "disabled": ["europa"]
+      },
+      "answers": ["afrika", "asien"],
+      "explanation": "Der Suezkanal liegt in Ägypten und verbindet das Mittelmeer mit dem Roten Meer. Schiffe sparen sich so den Weg um ganz Afrika."
+    },
+    {
+      "id": "welt-kontinente-nach-flaeche",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Ordne die Kontinente nach ihrer Fläche.",
+      "hint": "Tippe sie der Reihe nach an, den größten zuerst.",
+      "items": [
+        "Asien",
+        "Afrika",
+        "Nordamerika",
+        "Südamerika"
+      ],
+      "explanation": "Ungefähr 44, 30, 24 und 18 Millionen Quadratkilometer. Danach folgen Antarktis, Europa und Australien."
+    },
+    {
+      "id": "welt-tiere",
+      "type": "match",
+      "grade": 6,
+      "prompt": "In welchem Land leben diese Tiere in freier Natur?",
+      "hint": "Wähle ein Tier und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Känguru", "Australien"],
+        ["Großer Panda", "China"],
+        ["Löwe", "Tansania"],
+        ["Eisbär", "Kanada"]
+      ],
+      "explanation": "Große Pandas gibt es wild nur in den Bergwäldern Chinas. Sie fressen fast nur Bambus."
+    },
+    {
+      "id": "welt-neujahr-zuerst",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Wo beginnt das neue Jahr zuerst?",
+      "hint": "Tippe die Städte der Reihe nach an, die früheste zuerst.",
+      "items": [
+        "Sydney",
+        "Tokio",
+        "Dubai",
+        "New York"
+      ],
+      "explanation": "Die Erde dreht sich nach Osten, deshalb wird es im Osten früher Mitternacht. In New York knallt es an Silvester 16 Stunden später als in Sydney."
+    },
+    {
+      "id": "welt-sprachen",
+      "type": "match",
+      "grade": 6,
+      "prompt": "Welche Sprache spricht man vor allem in welchem Land?",
+      "hint": "Wähle ein Land und tippe dann auf die passende Sprache.",
+      "pairs": [
+        ["Brasilien", "Portugiesisch"],
+        ["Mexiko", "Spanisch"],
+        ["Ägypten", "Arabisch"],
+        ["Australien", "Englisch"]
+      ],
+      "explanation": "Portugal, Spanien und England hatten früher Kolonien auf anderen Kontinenten. Deshalb sind ihre Sprachen heute so weit verbreitet."
+    }
+  ]
+}

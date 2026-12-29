@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "category": "asien",
+  "questions": [
+    {
+      "id": "asien-indien",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Indien?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["IN"],
+      "explanation": "In Indien leben mehr als 1,4 Milliarden Menschen, so viele wie in keinem anderen Land."
+    },
+    {
+      "id": "asien-himalaya",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt das höchste Gebirge der Erde?",
+      "answers": ["Himalaya", "Himalaja"],
+      "explanation": "Der Himalaya entstand, weil die Indische Platte gegen die Eurasische Platte drückt. Er wächst bis heute ein paar Millimeter im Jahr."
+    },
+    {
+      "id": "asien-japan",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Japan?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["JP"],
+      "explanation": "Japan besteht aus vier großen und Tausenden kleinen Inseln. Weil dort mehrere Erdplatten zusammentreffen, bebt die Erde oft."
+    },
+    {
+      "id": "asien-peking",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt die Hauptstadt von China?",
+      "answers": ["Peking", "Beijing"],
+      "explanation": "Auf Chinesisch heißt die Stadt Beijing, das bedeutet „nördliche Hauptstadt“. Noch mehr Menschen leben in Shanghai."
+    },
+    {
+      "id": "asien-mount-everest",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt der Mount Everest?",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Mount Everest",
+        "position": [86.93, 27.99]
+      },
+      "toleranceKm": 500,
+      "explanation": "Der höchste Berg der Erde steht im Himalaya, genau auf der Grenze zwischen Nepal und China."
+    }
+  ]
+}

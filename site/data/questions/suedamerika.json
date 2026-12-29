@@ -1,0 +1,70 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "category": "suedamerika",
+  "questions": [
+    {
+      "id": "suedamerika-amazonas",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles",
+        "highlightRiver": "Amazonas"
+      },
+      "answers": ["Amazonas", "Amazon"],
+      "explanation": "Der Amazonas ist der wasserreichste Fluss der Erde. Er fließt durch den größten tropischen Regenwald."
+    },
+    {
+      "id": "suedamerika-argentinien",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Argentinien?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "answers": ["AR"],
+      "explanation": "Argentinien ist nach Brasilien das zweitgrößte Land Südamerikas. Im Westen bilden die Anden die Grenze zu Chile."
+    },
+    {
+      "id": "suedamerika-anden",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt das lange Gebirge im Westen Südamerikas?",
+      "answers": ["Anden", "Kordilleren"],
+      "explanation": "Die Anden sind mit rund 7.000 Kilometern die längste Gebirgskette an Land. Sie ziehen sich von Venezuela bis nach Feuerland."
+    },
+    {
+      "id": "suedamerika-chile",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches Land ist sehr lang, aber nur ganz schmal?",
+      "hint": "Tippe es auf der Karte an.",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "answers": ["CL"],
+      "tapTolerancePx": 12,
+      "explanation": "Chile ist über 4.000 Kilometer lang, aber im Durchschnitt weniger als 200 Kilometer breit. Im Norden liegt die Atacama-Wüste, im Süden gibt es Gletscher."
+    },
+    {
+      "id": "suedamerika-rio-de-janeiro",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Rio de Janeiro?",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Rio de Janeiro",
+        "position": [-43.2, -22.91]
+      },
+      "toleranceKm": 400,
+      "explanation": "Rio liegt an der Küste Brasiliens und ist für den Karneval und den Zuckerhut bekannt. Die Hauptstadt heißt aber Brasília."
+    }
+  ]
+}

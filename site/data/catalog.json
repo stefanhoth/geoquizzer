@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/catalog.schema.json",
+  "categories": [
+    {
+      "id": "deutschland",
+      "name": "Deutschland"
+    },
+    {
+      "id": "europa",
+      "name": "Europa"
+    },
+    {
+      "id": "welt",
+      "name": "Welt"
+    },
+    {
+      "id": "afrika",
+      "name": "Afrika"
+    },
+    {
+      "id": "asien",
+      "name": "Asien"
+    },
+    {
+      "id": "nordamerika",
+      "name": "Nordamerika"
+    },
+    {
+      "id": "mittelamerika",
+      "name": "Mittelamerika"
+    },
+    {
+      "id": "suedamerika",
+      "name": "Südamerika"
+    },
+    {
+      "id": "australien",
+      "name": "Australien"
+    },
+    {
+      "id": "polargebiete",
+      "name": "Antarktis und Arktis"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "deutschland-europa",
+      "title": "Deutschland und Europa",
+      "description": "Zum Einstieg: 20 Fragen mit je vier Antworten.",
+      "grade": 6,
+      "theme": "atlas",
+      "landscape": "europa",
+      "questions": [
+        "deutschland-bundeslaender-anzahl",
+        "deutschland-elbe-staedte",
+        "deutschland-zugspitze",
+        "deutschland-groesstes-bundesland",
+        "deutschland-hannover",
+        "deutschland-nord-und-ostsee",
+        "deutschland-nachbarlaender-anzahl",
+        "deutschland-bodensee",
+        "deutschland-brocken",
+        "deutschland-ruegen",
+        "europa-italien-stiefel",
+        "europa-warschau",
+        "europa-vatikanstadt",
+        "europa-donau-muendung",
+        "europa-pyrenaeen",
+        "europa-wolga",
+        "europa-ural",
+        "europa-island",
+        "europa-aermelkanal",
+        "europa-schweiz-nicht-in-eu"
+      ]
+    },
+    {
+      "id": "deutschland-europa-2",
+      "title": "Deutschland und Europa, Runde 2",
+      "description": "Karten, Nadeln, Tippen und Sortieren, etwas kniffliger.",
+      "grade": 7,
+      "theme": "abend",
+      "landscape": "europa",
+      "questions": [
+        "deutschland-thueringen",
+        "deutschland-schwerin",
+        "deutschland-frankfurt",
+        "deutschland-landschaften-nord-sued",
+        "deutschland-staedte-und-fluesse",
+        "deutschland-saarland",
+        "deutschland-main",
+        "deutschland-nachbarn-ohne-euro",
+        "deutschland-leipzig",
+        "deutschland-gezeiten",
+        "europa-rumaenien",
+        "europa-zagreb",
+        "europa-barcelona",
+        "europa-hauptstaedte-west-ost",
+        "europa-baltikum-hauptstaedte",
+        "europa-bratislava",
+        "europa-adria",
+        "europa-fjord",
+        "europa-irland-milde-winter",
+        "europa-mitternachtssonne"
+      ]
+    },
+    {
+      "id": "welt",
+      "title": "Die Welt",
+      "description": "Weltreise von Afrika bis zur Antarktis, ohne Europa.",
+      "grade": 6,
+      "theme": "neon",
+      "landscape": "welt",
+      "questions": [
+        "welt-groesster-kontinent",
+        "welt-indischer-ozean",
+        "welt-aequator-kontinente",
+        "welt-klimazonen",
+        "welt-bauwerke",
+        "afrika-aegypten",
+        "afrika-sahara",
+        "afrika-kapstadt",
+        "asien-indien",
+        "asien-himalaya",
+        "nordamerika-new-york",
+        "nordamerika-washington",
+        "mittelamerika-panamakanal",
+        "suedamerika-amazonas",
+        "suedamerika-argentinien",
+        "australien-dezember-sommer",
+        "australien-sydney",
+        "polargebiete-antarktis-kontinent",
+        "welt-hoechste-berge",
+        "welt-hauptstaedte-weltweit"
+      ]
+    },
+    {
+      "id": "welt-2",
+      "title": "Die Welt, Runde 2",
+      "description": "20 neue Aufgaben von Madagaskar bis Rio.",
+      "grade": 6,
+      "theme": "neon",
+      "landscape": "welt",
+      "questions": [
+        "welt-kleinster-kontinent",
+        "welt-pazifik",
+        "welt-suezkanal",
+        "welt-kontinente-nach-flaeche",
+        "welt-tiere",
+        "afrika-madagaskar",
+        "afrika-nil",
+        "afrika-kilimandscharo",
+        "afrika-oase",
+        "asien-japan",
+        "asien-peking",
+        "asien-mount-everest",
+        "nordamerika-mexiko",
+        "nordamerika-groenland",
+        "suedamerika-anden",
+        "suedamerika-chile",
+        "suedamerika-rio-de-janeiro",
+        "australien-great-barrier-reef",
+        "welt-neujahr-zuerst",
+        "welt-sprachen"
+      ]
+    }
+  ]
+}

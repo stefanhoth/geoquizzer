@@ -1,0 +1,99 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "category": "afrika",
+  "questions": [
+    {
+      "id": "afrika-aegypten",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Ägypten?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["EG"],
+      "explanation": "Ägypten liegt im Nordosten Afrikas. Fast alle Menschen dort leben in der Nähe des Nils, denn der Rest ist vor allem Wüste."
+    },
+    {
+      "id": "afrika-sahara",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt die größte heiße Wüste der Erde?",
+      "answers": ["Sahara"],
+      "explanation": "Die Sahara in Nordafrika ist fast so groß wie die USA. Nur ein kleiner Teil besteht aus Sanddünen, das meiste ist Stein und Geröll."
+    },
+    {
+      "id": "afrika-kapstadt",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Kapstadt?",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Kapstadt",
+        "position": [18.42, -33.93]
+      },
+      "toleranceKm": 500,
+      "explanation": "Kapstadt liegt in Südafrika am Fuß des Tafelbergs, nicht weit vom Kap der Guten Hoffnung."
+    },
+    {
+      "id": "afrika-madagaskar",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Madagaskar?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["MG"],
+      "explanation": "Madagaskar ist die viertgrößte Insel der Erde. Lemuren kommen in freier Natur nur dort und auf den nahen Komoren vor."
+    },
+    {
+      "id": "afrika-nil",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "afrika",
+        "view": "alles",
+        "highlightRiver": "Nil"
+      },
+      "answers": ["Nil", "Nile"],
+      "exact": true,
+      "explanation": "Der Nil fließt von Süden nach Norden und mündet in Ägypten ins Mittelmeer. Mit über 6.600 Kilometern ist er einer der längsten Flüsse der Erde."
+    },
+    {
+      "id": "afrika-kilimandscharo",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt der Kilimandscharo?",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Kilimandscharo",
+        "position": [37.35, -3.07]
+      },
+      "toleranceKm": 500,
+      "explanation": "Der höchste Berg Afrikas ist ein Vulkan in Tansania. Obwohl er nahe am Äquator liegt, hat er ganz oben noch Eis."
+    },
+    {
+      "id": "afrika-oase",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Was ist eine Oase?",
+      "answer": "Ein Ort in der Wüste, an dem es Wasser gibt",
+      "distractors": [
+        "Eine besonders hohe Düne aus feinem Sand",
+        "Ein ausgetrockneter See voller Salz",
+        "Ein heißer Wind, der Sand mitbringt"
+      ],
+      "explanation": "Das Wasser kommt oft aus dem Grundwasser. Deshalb wachsen dort Dattelpalmen und Menschen können in der Wüste leben."
+    }
+  ]
+}

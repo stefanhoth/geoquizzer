@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "category": "australien",
+  "questions": [
+    {
+      "id": "australien-dezember-sommer",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Warum ist in Australien im Dezember Sommer?",
+      "answer": "Weil die Südhalbkugel dann zur Sonne geneigt ist",
+      "distractors": [
+        "Weil Australien direkt auf dem Äquator liegt",
+        "Weil Australien von warmem Wasser umgeben ist",
+        "Weil sich die Erde im Dezember schneller dreht"
+      ],
+      "explanation": "Auf der Südhalbkugel sind die Jahreszeiten umgekehrt wie bei uns. Weihnachten kann man dort am Strand feiern."
+    },
+    {
+      "id": "australien-sydney",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Sydney?",
+      "map": {
+        "id": "australien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Sydney",
+        "position": [151.2, -33.87]
+      },
+      "toleranceKm": 400,
+      "explanation": "Sydney liegt an der Südostküste und ist für sein Opernhaus am Hafen bekannt. Die Hauptstadt ist es aber nicht."
+    },
+    {
+      "id": "australien-great-barrier-reef",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Was ist das Great Barrier Reef?",
+      "answer": "Das größte Korallenriff der Erde",
+      "distractors": [
+        "Die längste Bergkette Australiens",
+        "Eine Mauer zum Schutz vor Haien",
+        "Ein riesiger roter Felsen in der Wüste"
+      ],
+      "explanation": "Es liegt vor der Nordostküste Australiens und ist über 2.300 Kilometer lang. Wird das Meer zu warm, bleichen die Korallen aus."
+    }
+  ]
+}

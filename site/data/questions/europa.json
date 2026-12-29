@@ -1,0 +1,270 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "category": "europa",
+  "questions": [
+    {
+      "id": "europa-italien-stiefel",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welches Land sieht auf der Karte aus wie ein Stiefel?",
+      "answer": "Italien",
+      "distractors": [
+        "Griechenland",
+        "Spanien",
+        "Kroatien"
+      ],
+      "explanation": "Italien ragt wie ein Stiefel ins Mittelmeer. Vor der Stiefelspitze liegt die Insel Sizilien."
+    },
+    {
+      "id": "europa-warschau",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welche Stadt ist die Hauptstadt von Polen?",
+      "answer": "Warschau",
+      "distractors": [
+        "Krakau",
+        "Danzig",
+        "Breslau"
+      ],
+      "explanation": "Warschau liegt an der Weichsel, dem längsten Fluss Polens."
+    },
+    {
+      "id": "europa-vatikanstadt",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welches ist das kleinste Land Europas?",
+      "answer": "Vatikanstadt",
+      "distractors": [
+        "Monaco",
+        "San Marino",
+        "Liechtenstein"
+      ],
+      "explanation": "Die Vatikanstadt ist nicht einmal einen halben Quadratkilometer groß. Sie liegt mitten in Rom."
+    },
+    {
+      "id": "europa-donau-muendung",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "In welches Meer mündet die Donau?",
+      "answer": "Schwarzes Meer",
+      "distractors": [
+        "Mittelmeer",
+        "Ostsee",
+        "Nordsee"
+      ],
+      "explanation": "Die Donau entspringt im Schwarzwald, fließt durch zehn Länder und mündet ins Schwarze Meer."
+    },
+    {
+      "id": "europa-pyrenaeen",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welches Gebirge liegt zwischen Spanien und Frankreich?",
+      "answer": "Pyrenäen",
+      "distractors": [
+        "Alpen",
+        "Karpaten",
+        "Apennin"
+      ],
+      "explanation": "Mitten in den Pyrenäen liegt auch der kleine Staat Andorra."
+    },
+    {
+      "id": "europa-wolga",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welcher Fluss ist der längste in Europa?",
+      "answer": "Wolga",
+      "distractors": [
+        "Donau",
+        "Rhein",
+        "Loire"
+      ],
+      "explanation": "Die Wolga ist etwa 3.500 Kilometer lang. Sie fließt durch Russland ins Kaspische Meer."
+    },
+    {
+      "id": "europa-ural",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welches Gebirge gilt als Grenze zwischen Europa und Asien?",
+      "answer": "Ural",
+      "distractors": [
+        "Karpaten",
+        "Alpen",
+        "Skandinavisches Gebirge"
+      ],
+      "explanation": "Der Ural zieht sich über 2.000 Kilometer von Norden nach Süden durch Russland."
+    },
+    {
+      "id": "europa-island",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welche Insel im Nordatlantik ist für Vulkane und Geysire bekannt?",
+      "answer": "Island",
+      "distractors": [
+        "Irland",
+        "Malta",
+        "Zypern"
+      ],
+      "explanation": "Unter Island driften zwei Erdplatten auseinander. Deshalb gibt es dort so viele Vulkane."
+    },
+    {
+      "id": "europa-aermelkanal",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welches Gewässer trennt England von Frankreich?",
+      "answer": "Ärmelkanal",
+      "distractors": [
+        "Bosporus",
+        "Adria",
+        "Kattegat"
+      ],
+      "explanation": "An der schmalsten Stelle ist der Ärmelkanal nur gut 30 Kilometer breit. Züge fahren im Eurotunnel darunter hindurch."
+    },
+    {
+      "id": "europa-schweiz-nicht-in-eu",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welches dieser Länder ist kein Mitglied der Europäischen Union?",
+      "answer": "Schweiz",
+      "distractors": [
+        "Österreich",
+        "Schweden",
+        "Kroatien"
+      ],
+      "explanation": "Die Schweiz liegt mitten in Europa, gehört aber nicht zur EU. Bezahlt wird dort mit Schweizer Franken."
+    },
+    {
+      "id": "europa-rumaenien",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Wo liegt Rumänien?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "suedosteuropa"
+      },
+      "answers": ["RO"],
+      "explanation": "Rumänien liegt am Schwarzen Meer. Dort bildet die Donau ein riesiges Delta. Die Hauptstadt ist Bukarest."
+    },
+    {
+      "id": "europa-zagreb",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die Hauptstadt von Kroatien?",
+      "answers": ["Zagreb", "Agram"],
+      "explanation": "Zagreb liegt im Landesinneren an der Save, nicht an der Küste."
+    },
+    {
+      "id": "europa-barcelona",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Barcelona?",
+      "map": {
+        "id": "europa",
+        "view": "suedwesteuropa"
+      },
+      "target": {
+        "name": "Barcelona",
+        "position": [2.17, 41.39]
+      },
+      "toleranceKm": 150,
+      "explanation": "Barcelona liegt am Mittelmeer und ist nach Madrid die zweitgrößte Stadt Spaniens."
+    },
+    {
+      "id": "europa-hauptstaedte-west-ost",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Hauptstädte von Westen nach Osten.",
+      "hint": "Tippe sie der Reihe nach an, die westlichste zuerst.",
+      "items": [
+        "Lissabon",
+        "Paris",
+        "Berlin",
+        "Kyjiw (Kiew)"
+      ],
+      "explanation": "Lissabon ist die westlichste Hauptstadt auf dem europäischen Festland. Bis Kyjiw sind es über 3.000 Kilometer."
+    },
+    {
+      "id": "europa-baltikum-hauptstaedte",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Welche Hauptstadt gehört zu welchem Land?",
+      "hint": "Wähle eine Stadt und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Tallinn", "Estland"],
+        ["Riga", "Lettland"],
+        ["Vilnius", "Litauen"],
+        ["Helsinki", "Finnland"]
+      ],
+      "explanation": "Eselsbrücke für die drei baltischen Staaten: Von Norden nach Süden stehen sie im Alphabet, also Estland, Lettland, Litauen."
+    },
+    {
+      "id": "europa-bratislava",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Zu welchem Land gehört die Hauptstadt Bratislava?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "europa",
+        "view": "ostmitteleuropa"
+      },
+      "answers": ["SK"],
+      "explanation": "Bratislava ist die Hauptstadt der Slowakei. Sie liegt an der Donau, direkt an der Grenze zu Österreich und Ungarn."
+    },
+    {
+      "id": "europa-adria",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt das Meer am Fragezeichen?",
+      "map": {
+        "id": "europa",
+        "view": "mittelmeer",
+        "marker": [16, 42.9]
+      },
+      "answers": [
+        "Adria",
+        "Adriatisches Meer",
+        "Adriatische Meer"
+      ],
+      "explanation": "Die Adria ist ein Teil des Mittelmeers. Sie liegt zwischen Italien und der Balkanhalbinsel."
+    },
+    {
+      "id": "europa-fjord",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie ist ein Fjord entstanden?",
+      "answer": "Ein Gletscher hat ein Tal ausgeschliffen, das später überflutet wurde",
+      "distractors": [
+        "Ein Vulkan ist eingestürzt und hat sich mit Regenwasser gefüllt",
+        "Menschen haben einen Kanal für große Schiffe gegraben",
+        "Ein Fluss hat Sand angespült und viele Inseln gebildet"
+      ],
+      "explanation": "In der Eiszeit waren die Gletscher sehr mächtig. Als das Eis schmolz, stieg das Meer und füllte die tiefen Täler."
+    },
+    {
+      "id": "europa-irland-milde-winter",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Warum sind die Winter in Irland viel milder als in Moskau?",
+      "answer": "Das Meer mit seiner warmen Strömung heizt die Luft",
+      "distractors": [
+        "Irland liegt viel höher als Moskau",
+        "In Irland sind viele Vulkane aktiv",
+        "Irland liegt direkt am Mittelmeer"
+      ],
+      "explanation": "Der Nordatlantikstrom bringt warmes Wasser nach Westeuropa. Moskau liegt weit weg vom Meer und hat Kontinentalklima."
+    },
+    {
+      "id": "europa-mitternachtssonne",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Warum geht die Sonne am Nordkap im Sommer wochenlang nicht unter?",
+      "answer": "Weil die Erdachse schräg steht",
+      "distractors": [
+        "Weil die Erde im Sommer näher an der Sonne ist",
+        "Weil sich die Erde im Sommer langsamer dreht",
+        "Weil das Nordkap so hoch über dem Meer liegt"
+      ],
+      "explanation": "Im Sommer ist die Nordhalbkugel zur Sonne geneigt. Nördlich des Polarkreises scheint dann auch nachts die Mitternachtssonne."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "category": "nordamerika",
+  "questions": [
+    {
+      "id": "nordamerika-new-york",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt New York?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "New York",
+        "position": [-74, 40.71]
+      },
+      "toleranceKm": 400,
+      "explanation": "New York liegt an der Ostküste der USA am Atlantik. Es ist die größte Stadt des Landes, aber nicht die Hauptstadt."
+    },
+    {
+      "id": "nordamerika-washington",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt die Hauptstadt der USA?",
+      "answers": [
+        "Washington",
+        "Washington, D.C.",
+        "Washington DC"
+      ],
+      "explanation": "Washington, D.C. gehört zu keinem Bundesstaat. Dort steht das Weiße Haus. Der Bundesstaat Washington liegt ganz woanders, nämlich im Nordwesten."
+    },
+    {
+      "id": "nordamerika-mexiko",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Mexiko?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "answers": ["MX"],
+      "explanation": "Mexiko liegt südlich der USA. Hier bauten die Maya und die Azteken schon vor Jahrhunderten große Städte und Pyramiden."
+    },
+    {
+      "id": "nordamerika-groenland",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt die größte Insel der Erde?",
+      "answers": ["Grönland", "Kalaallit Nunaat"],
+      "explanation": "Grönland gehört geografisch zu Nordamerika, politisch aber zu Dänemark. Der größte Teil liegt unter einem dicken Eispanzer."
+    }
+  ]
+}

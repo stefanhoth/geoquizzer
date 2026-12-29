@@ -109,6 +109,7 @@ test('Nachbarländer eintippen', () => {
   for (const pair of [['Kongo', 'DR Kongo'], ['Republik Kongo', 'Kongo']]) {
     assert.ok(isCorrect(questions.get('neighbors:AO'), [...pair, 'Namibia', 'Sambia']), pair.join());
   }
+  assert.match(egypt.explanation, /Landesteil von Palästina heißt Gazastreifen/);
   // Jede Musterlösung zählt
   for (const q of questions.values()) {
     if (q.type === 'neighbors') assert.ok(isCorrect(q, q.answers.map((id) => q.countries.get(id).name)), q.id);

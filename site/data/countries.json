@@ -92,7 +92,7 @@
     {"id":"TL","name":"Osttimor","aliases":["Timor-Leste","Ost-Timor"],"category":"asien","neighbors":["ID"]},
     {"id":"HK","name":"Hongkong","category":"asien","micro":true,"neighbors":["CN"]},
     {"id":"TW","name":"Taiwan","category":"asien","neighbors":[]},
-    {"id":"PS","name":"Palästina","aliases":["Palästinensische Gebiete","Westjordanland","Gazastreifen","Gaza"],"category":"asien","neighbors":["EG","IL","JO"]},
+    {"id":"PS","name":"Palästina","aliases":["Palästinensische Gebiete","Westjordanland","Gazastreifen","Gaza"],"category":"asien","exclave":{"name":"Gazastreifen","only":["EG"],"shared":["IL"]},"neighbors":["EG","IL","JO"]},
     {"id":"EG","name":"Ägypten","category":"afrika","capital":"Kairo","grade":6,"neighbors":["IL","LY","PS","SD"]},
     {"id":"MA","name":"Marokko","category":"afrika","capital":"Rabat","grade":7,"skipNeighbors":true,"neighbors":["DZ","EH"]},
     {"id":"DZ","name":"Algerien","category":"afrika","capital":"Algier","grade":7,"neighbors":["EH","LY","MA","ML","MR","NE","TN"]},

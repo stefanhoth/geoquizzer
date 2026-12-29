@@ -1,4 +1,4 @@
-import { isPlural, locate, mapFor, nominative } from '../countries.js';
+import { genitive, isPlural, locate, mapFor, nominative } from '../countries.js';
 import { drawMap } from '../map.js';
 import { $, esc, range } from '../util.js';
 import { isTypo, normalize } from './text.js';
@@ -40,6 +40,10 @@ export default {
       .sort((a, b) => a.name.localeCompare(b.name, 'de'));
     const large = all.filter((c) => !c.micro);
     const micro = all.filter((c) => c.micro).map((c) => c.name);
+    // Sonst sucht man die Grenze auf der Karte vergeblich, etwa zwischen Ägypten und dem Westjordanland
+    const parts = large
+      .filter((c) => c.exclave?.only.includes(country.id))
+      .map((c) => `Der angrenzende Landesteil ${genitive(c)} heißt ${c.exclave.name}.`);
     const hint = [large.length === 2 ? 'Nenne beide.' : `Nenne alle ${large.length}. Die Reihenfolge ist egal.`];
     if (micro.length) hint.push('Sehr kleine Staaten zählen hier nicht.');
     return {
@@ -49,6 +53,7 @@ export default {
       countries,
       explanation: [
         `${locate(country)}${country.capital ? `, die Hauptstadt ist ${country.capital}` : ''}.`,
+        ...parts,
         micro.length ? `Sehr kleine Nachbarn: ${micro.join(', ')}.` : '',
       ]
         .filter(Boolean)

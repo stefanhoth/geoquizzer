@@ -1,6 +1,6 @@
 # GeoQuizzer
 
-Geografie-Quiz als WebApp, für Handy und Desktop. 80 Fragen für Klasse 6 und 7, sechs Aufgabenarten, vier fertige Runden und eine eigene Mischung nach Thema und Aufgabenart.
+Geografie-Quiz als WebApp, für Handy und Desktop. 100 Fragen für Klasse 6 und 7, sechs Aufgabenarten, fünf fertige Runden und eine eigene Mischung nach Thema und Aufgabenart.
 
 Die App besteht aus statischen Dateien in `site/`, ohne Build-Schritt. Jeder Push auf `main` wird geprüft und danach über GitHub Pages veröffentlicht. Dafür muss unter *Settings → Pages* als Quelle „GitHub Actions“ eingestellt sein.
 

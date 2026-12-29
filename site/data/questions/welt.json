@@ -209,6 +209,79 @@
         ["Australien", "Englisch"]
       ],
       "explanation": "Portugal, Spanien und England hatten früher Kolonien auf anderen Kontinenten. Deshalb sind ihre Sprachen heute so weit verbreitet."
+    },
+    {
+      "id": "welt-unbewohnter-kontinent",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Auf welchem Kontinent lebt niemand dauerhaft?",
+      "hint": "Tippe ihn auf der Karte an.",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "disabled": ["europa"]
+      },
+      "answers": ["antarktis"],
+      "explanation": "In der Antarktis gibt es nur Forschungsstationen, zum Beispiel die deutsche Neumayer-Station III. Die Teams bleiben meist nur für einige Monate oder etwa ein Jahr."
+    },
+    {
+      "id": "welt-atlantik",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der Ozean am Fragezeichen?",
+      "map": {
+        "id": "welt",
+        "view": "alles",
+        "marker": [-38, 25]
+      },
+      "answers": [
+        "Atlantischer Ozean",
+        "Atlantik",
+        "Atlantische Ozean"
+      ],
+      "explanation": "Der Atlantik ist der zweitgrößte Ozean. Er wird jedes Jahr ein paar Zentimeter breiter, weil sich die Erdplatten auseinanderbewegen."
+    },
+    {
+      "id": "welt-kontinente-nach-einwohnern",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Wo leben die meisten Menschen? Ordne die Kontinente.",
+      "hint": "Tippe sie der Reihe nach an, den mit den meisten Menschen zuerst.",
+      "items": [
+        "Asien",
+        "Afrika",
+        "Nordamerika",
+        "Australien und Ozeanien"
+      ],
+      "explanation": "In Asien leben mehr als die Hälfte aller Menschen. In Afrika wächst die Bevölkerung zurzeit am schnellsten."
+    },
+    {
+      "id": "welt-wuesten",
+      "type": "match",
+      "grade": 6,
+      "prompt": "Auf welchem Kontinent liegt welche Wüste?",
+      "hint": "Wähle eine Wüste und tippe dann auf den passenden Kontinent.",
+      "pairs": [
+        ["Gobi", "Asien"],
+        ["Kalahari", "Afrika"],
+        ["Atacama", "Südamerika"],
+        ["Große Victoria-Wüste", "Australien"]
+      ],
+      "explanation": "Nicht jede Wüste ist immer heiß: In der Gobi kann es im Winter unter minus 30 Grad kalt werden. Die Atacama ist eine der trockensten Gegenden der Erde."
+    },
+    {
+      "id": "welt-waehrungen",
+      "type": "match",
+      "grade": 6,
+      "prompt": "Mit welcher Währung bezahlt man in welchem Land?",
+      "hint": "Wähle eine Währung und tippe dann auf das passende Land.",
+      "pairs": [
+        ["Yen", "Japan"],
+        ["Rupie", "Indien"],
+        ["Dollar", "USA"],
+        ["Rand", "Südafrika"]
+      ],
+      "explanation": "Der Rand ist nach dem Witwatersrand benannt, einem Höhenzug in Südafrika, in dem viel Gold gefunden wurde."
     }
   ]
 }

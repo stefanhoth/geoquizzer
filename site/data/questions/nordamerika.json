@@ -50,6 +50,61 @@
       "prompt": "Wie heißt die größte Insel der Erde?",
       "answers": ["Grönland", "Kalaallit Nunaat"],
       "explanation": "Grönland gehört geografisch zu Nordamerika, politisch aber zu Dänemark. Der größte Teil liegt unter einem dicken Eispanzer."
+    },
+    {
+      "id": "nordamerika-kanada",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches Land ist nach Russland das größte der Erde?",
+      "hint": "Tippe es auf der Karte an.",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "answers": ["CA"],
+      "explanation": "Kanada ist fast 10 Millionen Quadratkilometer groß. Es hat aber nur etwa halb so viele Einwohner wie Deutschland."
+    },
+    {
+      "id": "nordamerika-mississippi",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles",
+        "highlightRiver": "Mississippi"
+      },
+      "answers": ["Mississippi", "Missisipi"],
+      "explanation": "Der Mississippi fließt von Norden nach Süden durch die USA und mündet in den Golf von Mexiko. Sein Name bedeutet etwa „großer Fluss“."
+    },
+    {
+      "id": "nordamerika-los-angeles",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Los Angeles?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Los Angeles",
+        "position": [-118.24, 34.05]
+      },
+      "toleranceKm": 400,
+      "explanation": "Los Angeles liegt in Kalifornien am Pazifik und ist für die Filmstudios in Hollywood bekannt. In der Nähe reiben zwei Erdplatten aneinander, deshalb gibt es oft Erdbeben."
+    },
+    {
+      "id": "nordamerika-grand-canyon",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie ist der Grand Canyon in den USA entstanden?",
+      "answer": "Ein Fluss hat sich tief ins Gestein gegraben",
+      "distractors": [
+        "Ein Meteorit ist dort eingeschlagen",
+        "Menschen haben dort nach Gold gegraben",
+        "Ein Vulkan ist in sich zusammengestürzt"
+      ],
+      "explanation": "Der Colorado brauchte dafür Millionen Jahre. Die Schlucht ist stellenweise mehr als 1.800 Meter tief."
     }
   ]
 }

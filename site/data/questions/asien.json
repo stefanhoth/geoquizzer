@@ -59,6 +59,58 @@
       },
       "toleranceKm": 500,
       "explanation": "Der höchste Berg der Erde steht im Himalaya, genau auf der Grenze zwischen Nepal und China."
+    },
+    {
+      "id": "asien-indonesien",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches Land besteht aus mehr als 17.000 Inseln?",
+      "hint": "Tippe es auf der Karte an.",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "answers": ["ID"],
+      "explanation": "Indonesien ist der größte Inselstaat der Erde. Es liegt am Äquator und hat mehr als 100 aktive Vulkane."
+    },
+    {
+      "id": "asien-singapur",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Singapur?",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Singapur",
+        "position": [103.82, 1.35]
+      },
+      "toleranceKm": 500,
+      "explanation": "Singapur ist Stadt und Staat zugleich. Es liegt an der Südspitze der Malaiischen Halbinsel, nur etwa 140 Kilometer vom Äquator entfernt."
+    },
+    {
+      "id": "asien-totes-meer",
+      "type": "text",
+      "grade": 6,
+      "prompt": "In welchem See in Vorderasien geht man nicht unter, weil er so salzig ist?",
+      "hint": "Er heißt Meer, ist aber ein See.",
+      "answers": ["Totes Meer", "Tote Meer"],
+      "exact": true,
+      "explanation": "Das Tote Meer ist fast zehnmal so salzig wie der Ozean. Sein Ufer liegt mehr als 430 Meter unter dem Meeresspiegel, tiefer als jede andere Landstelle."
+    },
+    {
+      "id": "asien-monsun",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Was bringt der Sommermonsun nach Indien?",
+      "answer": "Viel Regen",
+      "distractors": [
+        "Sand aus der Wüste",
+        "Schnee und Frost",
+        "Monatelange Trockenheit"
+      ],
+      "explanation": "Im Sommer weht der Wind feuchte Luft vom Indischen Ozean aufs Land. Der Regen ist wichtig für die Felder, kann aber auch Überschwemmungen auslösen."
     }
   ]
 }

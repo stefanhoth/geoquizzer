@@ -94,6 +94,46 @@
         "Ein heißer Wind, der Sand mitbringt"
       ],
       "explanation": "Das Wasser kommt oft aus dem Grundwasser. Deshalb wachsen dort Dattelpalmen und Menschen können in der Wüste leben."
+    },
+    {
+      "id": "afrika-nigeria",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "In welchem Land Afrikas leben die meisten Menschen?",
+      "hint": "Es liegt in Westafrika am Meer. Tippe es an.",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "answers": ["NG"],
+      "explanation": "In Nigeria leben über 200 Millionen Menschen, mehr als doppelt so viele wie in Deutschland. Die größte Stadt ist Lagos."
+    },
+    {
+      "id": "afrika-rotes-meer",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt das Meer am Fragezeichen?",
+      "map": {
+        "id": "afrika",
+        "view": "alles",
+        "marker": [38.3, 20.3]
+      },
+      "answers": ["Rotes Meer", "Rote Meer"],
+      "exact": true,
+      "explanation": "Das Rote Meer trennt Afrika von der Arabischen Halbinsel. Sein Name kommt vielleicht von Algen, die das Wasser manchmal rötlich färben."
+    },
+    {
+      "id": "afrika-viktoriasee",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der größte See Afrikas?",
+      "hint": "Er ist nach einer britischen Königin benannt.",
+      "answers": [
+        "Viktoriasee",
+        "Victoriasee",
+        "Lake Victoria"
+      ],
+      "explanation": "Der Viktoriasee ist fast so groß wie Bayern. Uganda, Kenia und Tansania teilen ihn sich."
     }
   ]
 }

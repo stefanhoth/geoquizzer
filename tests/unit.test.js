@@ -72,13 +72,40 @@ test('Landweg', () => {
   const questions = resolveQuestions(data);
   const { isCorrect, note } = TYPES.route;
   const q = questions.get('europa-landweg-estland-deutschland');
-  assert.ok(isCorrect(q, ['LV', 'LT', 'PL']));
-  assert.ok(isCorrect(q, ['LV', 'BY', 'UA', 'SK', 'CZ']), 'Umwege zählen auch');
-  assert.ok(!isCorrect(q, ['LV', 'PL']) && !isCorrect(q, ['PL', 'LT', 'LV']));
-  assert.match(note(q, ['LV', 'PL']), /Lettland und Polen haben keine gemeinsame Grenze/);
+  assert.ok(isCorrect(q, ['Lettland', 'Litauen', 'Polen']));
+  assert.ok(isCorrect(q, ['Polen', 'Letland', 'Littauen', '']), 'andere Reihenfolge, Tippfehler');
+  assert.match(note(q, ['Polen', 'Letland', 'Littauen']), /Schreibweise: Lettland, Litauen\.$/);
+  assert.ok(isCorrect(q, ['Estland', 'Lettland', 'Weißrussland', 'Polen', 'Deutschland']), 'mit Start und Ziel');
+  assert.ok(isCorrect(q, ['Tschechien', 'Ukraine', 'Lettland', 'Slowakei', 'Belarus']), 'Umwege zählen auch');
+  assert.ok(!isCorrect(q, ['Lettland', 'Polen']) && !isCorrect(q, ['Lettland', 'Litauen']) && !isCorrect(q, ['Deutschland']));
+  assert.match(note(q, ['Lettland', 'Polen']), /Nach Lettland fehlt die Verbindung nach Deutschland/);
+  assert.match(note(q, ['Lettland', 'Litauen', 'Polen', 'Spanien']), /Nicht auf deinem Weg: Spanien/);
+  assert.match(note(q, ['Lettland', 'Quatsch']), /„Quatsch“ kenne ich nicht/);
   // Kaliningrad hat keine Landverbindung zum übrigen Russland
-  assert.ok(!isCorrect(q, ['RU', 'PL']));
-  assert.match(note(q, ['RU', 'PL']), /Kaliningrad/);
+  assert.ok(!isCorrect(q, ['Russland', 'Polen']));
+  assert.match(note(q, ['Russland', 'Polen']), /Kaliningrad/);
+  // „Kongo“ steht für beide Staaten, hier passt nur einer
+  assert.ok(isCorrect(questions.get('afrika-landweg-kenia-namibia'), ['Uganda', 'Kongo', 'Angola']));
+  // Jeder mögliche Weg zählt, auch mit Umwegen und in anderer Reihenfolge
+  for (const r of questions.values()) {
+    if (r.type !== 'route') continue;
+    let ways = 0;
+    const walk = (path) => {
+      const country = r.countries.get(path.at(-1));
+      for (const next of country.neighbors) {
+        if (path.includes(next) || (path.length > 1 && !canCross(country, path.at(-2), next))) continue;
+        if (next !== r.to) {
+          if (path.length < r.solutionPath.length + 3) walk([...path, next]);
+          continue;
+        }
+        const names = path.slice(1).map((id) => r.countries.get(id).name);
+        assert.ok(isCorrect(r, names.reverse()), `${r.id}: ${names}`);
+        ways++;
+      }
+    };
+    walk([r.from]);
+    assert.ok(ways > 1, r.id);
+  }
   const { countries } = q;
   assert.ok(canCross(countries.get('RU'), 'PL', 'LT') && !canCross(countries.get('RU'), 'PL', 'LV'));
   assert.deepEqual(shortestRoute('FR', 'DK', countries), ['FR', 'DE', 'DK']);

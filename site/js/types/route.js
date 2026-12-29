@@ -1,21 +1,52 @@
-import { canCross, fromCountry, mapFor, shortestRoute, toCountry } from '../countries.js';
+import { canCross, countriesNamed, fromCountry, mapFor, shortestRoute, spellingNote, toCountry } from '../countries.js';
 import { drawMap } from '../map.js';
+import { nameFields } from './name-fields.js';
+import { normalize } from './text.js';
 
-// Antwort: Länder zwischen Start und Ziel in der angetippten Reihenfolge. Jeder zusammenhängende Weg zählt.
-const nameOf = (id, map) => map.regions.find((r) => r.id === id)?.name ?? id;
-// Erste Stelle, an der es nicht weitergeht, als Text, oder null
-function problem(q, a) {
-  const route = [q.from, ...a, q.to].map((id) => q.countries.get(id));
-  for (let i = 1; i < route.length; i++) {
-    if (!route[i - 1].neighbors.includes(route[i].id)) {
-      return `${route[i - 1].name} und ${route[i].name} haben keine gemeinsame Grenze.`;
+// Antwort: Liste der Eingaben. Die Reihenfolge ist egal, solange alle zusammen Start und Ziel verbinden.
+
+// Sucht mit den eingegebenen Ländern den Weg vom Start zum Ziel, sonst den, der am weitesten reicht.
+// Start, Ziel und Wiederholungen dürfen mit dastehen.
+function travel(q, a) {
+  const texts = a.filter((text) => normalize(text));
+  const found = texts.map((text) => countriesNamed(text, q.countries).map((c) => c.id));
+  const first = (i) => texts.findIndex((text) => normalize(text) === normalize(texts[i])) === i;
+  const entries = [...texts.keys()].filter((i) => first(i) && ![q.from, q.to].includes(found[i][0]));
+
+  let best = { reached: false, path: [] };
+  const complete = () => best.reached && best.path.length === entries.length;
+  const walk = (before, here, path) => {
+    const country = q.countries.get(here);
+    const open = (id) => country.neighbors.includes(id) && (!before || canCross(country, before, id));
+    const reached = open(q.to);
+    if (reached === best.reached ? path.length > best.path.length : reached) best = { reached, path };
+    for (const i of entries) {
+      if (path.some((step) => step.i === i)) continue;
+      for (const id of found[i]) {
+        if (complete()) return;
+        if (open(id) && !path.some((step) => step.id === id)) walk(here, id, [...path, { i, id }]);
+      }
     }
-    if (i > 1 && !canCross(route[i - 1], route[i - 2].id, route[i].id)) {
-      const { name, exclave } = route[i - 1];
-      return `${exclave.name} gehört zu ${name}, hat aber keine Landverbindung zum Rest des Landes.`;
-    }
+  };
+  walk(null, q.from, []);
+
+  const { reached, path } = best;
+  const unused = entries.filter((i) => !path.some((step) => step.i === i));
+  const ids = found.map((list, i) => path.find((step) => step.i === i)?.id ?? list[0]);
+  return { texts, ids, reached, unused, path: path.map((step) => step.id), ok: complete() };
+}
+
+// Sagt, warum die Länder keinen Weg ergeben
+function problem(q, { texts, ids, reached, unused, path }) {
+  const name = (id) => q.countries.get(id).name;
+  const unknown = unused.find((i) => !ids[i]);
+  if (unknown != null) return `„${texts[unknown].trim()}“ kenne ich nicht.`;
+  if (reached) return `Nicht auf deinem Weg: ${unused.map((i) => name(ids[i])).join(', ')}.`;
+  const last = q.countries.get(path.at(-1) ?? q.from);
+  if (path.length && [q.to, ...unused.map((i) => ids[i])].some((id) => last.neighbors.includes(id))) {
+    return `${last.exclave.name} gehört zu ${last.name}, hat aber keine Landverbindung zum Rest des Landes.`;
   }
-  return null;
+  return `Nach ${last.name} fehlt die Verbindung ${toCountry(q.countries.get(q.to))}.`;
 }
 
 export default {
@@ -27,7 +58,7 @@ export default {
     const between = path.slice(1, -1).map((id) => countries.get(id).name);
     return {
       prompt: `Reise auf dem Landweg ${fromCountry(from)} ${toCountry(to)}. Durch welche Länder kommst du?`,
-      hint: 'Tippe die Länder dazwischen der Reihe nach an. Fähren und Brücken übers Meer zählen nicht.',
+      hint: 'Nenne alle Länder dazwischen, die Reihenfolge ist egal. Fähren und Brücken übers Meer zählen nicht.',
       solutionPath: between,
       explanation:
         q.explanation ??
@@ -49,48 +80,46 @@ export default {
 
   solutionIn: 'text',
   ownsMap: true,
-  isReady: (q, a) => a?.length > 0,
-  isCorrect: (q, a) => a.length > 0 && !problem(q, a),
+  isReady: (q, a) => Boolean(a?.some((text) => normalize(text))),
+  isCorrect: (q, a) => travel(q, a).ok,
   solution: (q) => q.solutionPath.join(', '),
-  describe: (q, a, { map }) => a.map((id) => nameOf(id, map)).join(', '),
+  describe: (q, a) => a.filter((text) => text.trim()).join(', '),
   hideSolutionText: true, // steht schon in der Erklärung
   note(q, a) {
-    const text = problem(q, a);
-    if (text) return text;
-    return a.length > q.solutionPath.length ? `Dein Weg mit ${a.length} Ländern stimmt auch.` : '';
+    const trip = travel(q, a);
+    if (!trip.ok) return problem(q, trip);
+    const { texts, ids, path } = trip;
+    const longer = path.length > q.solutionPath.length ? `Dein Weg mit ${path.length} Ländern stimmt auch.` : '';
+    return [longer, spellingNote(texts, ids, q.countries)].filter(Boolean).join(' ');
   },
 
-  mount({ q, map, work, done, correct, answer, setDraft }) {
-    const view = drawMap(work, map, q, { selectable: true, done });
+  mount(context) {
+    const { q, map, work, done, correct, answer } = context;
+    const { texts, ids, reached, unused, path } = travel(q, answer() ?? []);
+    const chosen = correct ? path : ids;
+    const states = texts.map((_, i) => !unused.includes(i));
+    // Alles passt, aber der Weg endet zu früh: ein leeres Feld zeigt die Lücke
+    if (!reached && !unused.length) states.push(false);
+    nameFields(done && answer() ? { ...context, answer: () => texts } : context, { states });
+
+    const view = drawMap(work, map, q, { selectable: done, done });
     const shortest = q.map.focus.slice(1, -1);
     const paint = () =>
       view.paint(({ highlightLabels, step }) => {
-        const chosen = answer() ?? [];
         const marks = [];
         for (const el of view.regions) {
           const id = el.dataset.region;
           const place = chosen.indexOf(id);
-          const solution = done && !correct && shortest.includes(id);
-          el.classList.toggle('sel', !done && place >= 0);
-          el.classList.toggle('ok', done && (solution || (correct && place >= 0)));
-          el.classList.toggle('no', done && !correct && place >= 0 && !solution);
+          const solution = !correct && shortest.includes(id);
+          el.classList.toggle('ok', solution || (correct && place >= 0));
+          el.classList.toggle('no', !solution && unused.some((i) => ids[i] === id));
           if (place >= 0 || solution) view.raise(el);
           // Nach einer falschen Antwort zählen die Nummern den kürzesten Weg ab
-          const number = done && !correct ? shortest.indexOf(id) : place;
+          const number = correct ? place : shortest.indexOf(id);
           if (number >= 0) marks.push(step(el, number + 1));
         }
         return highlightLabels() + marks.join('');
       });
-    if (!done) {
-      view.svg.onclick = (event) => {
-        const id = event.target.dataset?.region;
-        if (!id) return;
-        const chosen = answer() ?? [];
-        // Noch einmal antippen nimmt das Land und alles danach zurück
-        setDraft(chosen.includes(id) ? chosen.slice(0, chosen.indexOf(id)) : [...chosen, id]);
-        paint();
-      };
-    }
     paint();
     return paint;
   },

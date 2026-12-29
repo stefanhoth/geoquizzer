@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { createProjection, distanceKm } from '../site/js/projection.js';
 import { TYPES } from '../site/js/types/index.js';
 import { canCross, shortestRoute } from '../site/js/countries.js';
-import { pickMix } from '../site/js/home.js';
+import { pickMix } from '../site/js/mix.js';
 import { readData, resolveQuestions, validate } from '../tools/validate.js';
 
 const near = (actual, expected, tolerance) =>
@@ -100,4 +100,19 @@ test('Mischung verteilt die Aufgabenarten und wiederholt kein Land', () => {
   for (const type of Object.keys(TYPES)) assert.equal(mix.filter((q) => q.type === type).length, 4, type);
   const countries = mix.filter((q) => q.country).map((q) => `${q.type}:${q.country}`);
   assert.equal(new Set(countries).size, countries.length);
+});
+
+test('Mischung nimmt erst neue Fragen, dann die ältesten', () => {
+  const list = [...resolveQuestions(readData()).values()].filter((q) => q.category.id === 'afrika');
+  const topic = (id) => id.replace(/:(reverse|text)$/, '');
+  const topics = new Set(list.map((q) => topic(q.id)));
+  const seen = [];
+  while (seen.length + 20 <= topics.size) seen.push(...pickMix(list, 20, seen));
+  assert.equal(new Set(seen.map(topic)).size, seen.length, 'auch keine Varianten derselben Frage');
+
+  const pins = list.filter((q) => q.type === 'map-pin');
+  const ids = pins.map((q) => q.id);
+  assert.deepEqual(pickMix(pins, 2, ids).sort(), ids.slice(0, 2).sort(), 'alles gestellt: die ältesten zuerst');
+  assert.ok(pickMix(pins, 1, ids.slice(1)).includes(ids[0]));
+  assert.equal(pickMix(pins, 40, ids).length, pins.length);
 });

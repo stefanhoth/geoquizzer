@@ -182,6 +182,28 @@ test('Spielstand bleibt erhalten, „Weiß ich nicht“ zählt als falsch', asyn
   assert.deepEqual(page.problems, []);
 });
 
+test('Neue Runden bringen neue Fragen, auch nach dem Neuladen', async () => {
+  const page = await open(PHONE);
+  const asked = [];
+  for (let round = 0; round < 3; round++) {
+    await page.goto(base);
+    await page.reload();
+    const fresh = Number((await page.textContent('#fresh')).split(' ')[0]);
+    assert.equal(fresh, questions.size - asked.length);
+    await page.click('#start');
+    for (let i = 0; i < 10; i++) {
+      const old = i ? asked.at(-1) : null;
+      await page.waitForFunction((old) => (document.querySelector('.question')?.dataset.question ?? old) !== old, old);
+      asked.push(await page.getAttribute('.question', 'data-question'));
+      await page.click('#skip');
+      await page.click('#next');
+    }
+    await page.waitForSelector('.big');
+  }
+  assert.equal(new Set(asked).size, 30);
+  assert.deepEqual(page.problems, []);
+});
+
 test('Runde nach Thema und Aufgabenart', async () => {
   const page = await open(PHONE);
   await noSideways(page, 'Startseite');

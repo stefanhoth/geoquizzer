@@ -154,7 +154,8 @@ legend { padding: 0 0 8px; font-weight: 600; }
 .toggle :checked + span { background: var(--card); color: var(--ink); box-shadow: none; }
 .toggle :checked + span::before { content: '✓'; margin-right: 8px; }
 .toggle :focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
-#start { margin-top: 24px; }
+#fresh { margin-top: 20px; }
+#start { margin-top: 12px; }
 
 /* Aufgabe */
 .topic { margin: 0 0 4px; color: var(--topic); font-weight: 600; }

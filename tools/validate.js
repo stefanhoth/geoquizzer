@@ -3,11 +3,10 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv/dist/2020.js';
-import { buildQuestions, MAP_OF, shortestRoute } from '../site/js/countries.js';
+import { buildQuestions } from '../site/js/catalog.js';
 import { focusView } from '../site/js/map.js';
 import { createProjection } from '../site/js/projection.js';
 import { TYPES } from '../site/js/types/index.js';
-import { normalize } from '../site/js/types/text.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DATA = join(ROOT, 'site/data');
@@ -58,8 +57,11 @@ export function validate(data) {
     if (!categories.includes(id)) errors.push(`questions/${id}.json: Kategorie fehlt in catalog.json`);
   }
 
+  const mapOf = new Map(catalog.categories.map((c) => [c.id, c.map]));
+  for (const [id, map] of mapOf) if (map && !maps.has(map)) errors.push(`catalog.json: Karte ${map} von ${id} gibt es nicht`);
+  if (errors.length) return errors;
   const byId = new Map(countries.countries.map((c) => [c.id, c]));
-  checkCountries(countries.countries, byId, categories, maps, errors);
+  checkCountries(countries.countries, byId, mapOf, maps, errors);
   if (errors.length) return errors;
 
   const seen = new Set();
@@ -75,14 +77,8 @@ export function validate(data) {
       if (!q.id.startsWith(`${name}-`)) fail(`ID muss mit „${name}-“ beginnen`);
       if (!TYPES[q.type]) fail(`Typ ${q.type} ist nicht in js/types/index.js eingetragen`);
       if (q.country && !byId.get(q.country)?.grade) fail(`Land ${q.country} fehlt in countries.json oder hat keine Klassenstufe`);
-      if (q.type === 'route') checkRoute(q, name, byId, maps, fail);
-      if (q.type === 'choice' && q.distractors.includes(q.answer)) fail('richtige Antwort steht auch bei den falschen');
-      if (q.type === 'text' && q.answers.some((a) => !normalize(a))) fail('Antwort ohne Buchstaben oder Ziffern');
-      if (q.type === 'match') {
-        for (const side of [0, 1]) {
-          if (duplicates(q.pairs.map((p) => p[side])).length) fail('Begriff kommt in mehreren Paaren vor');
-        }
-      }
+      const category = catalog.categories.find((c) => c.id === name);
+      TYPES[q.type]?.check?.({ ...q, category }, { countries: byId, maps, fail });
     }
   }
 
@@ -103,11 +99,11 @@ export function validate(data) {
   return errors;
 }
 
-function checkCountries(list, byId, categories, maps, errors) {
+function checkCountries(list, byId, mapOf, maps, errors) {
   if (byId.size !== list.length) errors.push('countries.json: Land doppelt');
   for (const c of list) {
     const fail = (text) => errors.push(`countries.json ${c.id}: ${text}`);
-    if (!categories.includes(c.category) || !MAP_OF[c.category]) {
+    if (!mapOf.get(c.category)) {
       fail(`Kategorie ${c.category} gibt es nicht oder sie hat keine Karte`);
       continue;
     }
@@ -116,17 +112,8 @@ function checkCountries(list, byId, categories, maps, errors) {
     }
     if (!c.grade) continue;
     if (!existsSync(join(ROOT, `site/flags/${c.id.toLowerCase()}.svg`))) fail('Flagge fehlt in site/flags');
-    if (!maps.get(MAP_OF[c.category]).regions.some((r) => r.id === c.id)) fail('fehlt auf der Karte');
+    if (!maps.get(mapOf.get(c.category)).regions.some((r) => r.id === c.id)) fail('fehlt auf der Karte');
   }
-}
-
-function checkRoute(q, category, byId, maps, fail) {
-  if (!MAP_OF[category]) return fail(`Kategorie ${category} hat keine Karte`);
-  for (const id of [q.from, q.to]) if (!byId.has(id)) return fail(`Land ${id} fehlt in countries.json`);
-  const path = shortestRoute(q.from, q.to, byId);
-  if (path.length < 3) return fail('Zwischen Start und Ziel muss mindestens ein Land liegen');
-  const regions = maps.get(MAP_OF[category]).regions.map((r) => r.id);
-  for (const id of path) if (!regions.includes(id)) fail(`Land ${id} fehlt auf der Karte`);
 }
 
 function checkMap(q, map, fail) {
@@ -137,7 +124,7 @@ function checkMap(q, map, fail) {
   const { disabled = [], highlightRiver, marker } = q.map;
   // Kleinststaaten sind bei Länderfragen pauschal gesperrt, auch wenn die Karte sie nicht zeigt
   if (!q.map.focus) for (const id of disabled) if (!regions.includes(id)) fail(`Gebiet ${id} fehlt auf der Karte`);
-  if (['map-region', 'neighbors'].includes(q.type)) {
+  if (q.answers && TYPES[q.type].ownsMap) {
     for (const id of q.answers) {
       if (!regions.includes(id)) fail(`Gebiet ${id} fehlt auf der Karte`);
       if (disabled.includes(id)) fail(`Gebiet ${id} ist Lösung, aber gesperrt`);

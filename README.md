@@ -98,6 +98,23 @@ To add a country, fill in its entry and put its flag in `site/flags/<code>.svg`.
 - **Round:** add an entry under `quizzes` in `catalog.json`. Themes are `atlas`, `abend` and `neon`, landscapes are `europa` and `welt`.
 - **Question type:** add a module in `site/js/types/`, register it in `index.js`, and extend `schema/questions.schema.json`. `choice.js` is a good template. A module provides `label`, `solutionIn`, `isReady`, `isCorrect`, `solution`, `describe` and `mount`.
 
+## Question type modules
+
+A question type module can contain:
+
+| Member | Purpose |
+| --- | --- |
+| `label` | name on the start page |
+| `isReady`, `isCorrect` | is the answer complete, is it right |
+| `solution`, `describe` | the solution and the player's answer as text |
+| `solutionIn` | where the solution is shown: `headline`, `text`, `work` or `map` |
+| `mount` | draws the question and handles input |
+| `check` | optional, extra checks for `npm run validate` |
+| `derive` | optional, fills in prompt, answers and explanation from the country data |
+| `variants` | optional, generates questions for each country |
+
+For country questions in a new category, set `map` and `location` in `catalog.json` as well.
+
 ## Data and font
 
 - Maps: [Natural Earth](https://www.naturalearthdata.com/), public domain

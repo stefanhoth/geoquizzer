@@ -36,6 +36,7 @@ async function open(options, hash = '') {
   page.on('console', (m) => m.type() === 'error' && page.problems.push(m.text()));
   page.on('request', (r) => r.url().startsWith(base) || page.problems.push(`fremde Adresse: ${r.url()}`));
   await page.goto(base + hash);
+  await page.waitForSelector('#heading'); // Die App baut die Seite erst auf, wenn die Fragen geladen sind
   return page;
 }
 

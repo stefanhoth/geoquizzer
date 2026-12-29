@@ -38,6 +38,9 @@ export default {
   describe: (q, a) => a,
   note: (q, a, correct) =>
     correct && !matches(q, a) ? `Achte auf die Schreibweise: ${q.answers[0]}.` : '',
+  check(q, { fail }) {
+    if (q.answers.some((a) => !normalize(a))) fail('Antwort ohne Buchstaben oder Ziffern');
+  },
 
   mount({ control, done, correct, answer, setDraft, check }) {
     if (done && answer() == null) return;

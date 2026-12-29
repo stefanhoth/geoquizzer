@@ -1,4 +1,4 @@
-import { canCross } from '../countries.js';
+import { canCross, fromCountry, mapFor, shortestRoute, toCountry } from '../countries.js';
 import { drawMap } from '../map.js';
 
 // Antwort: Länder zwischen Start und Ziel in der angetippten Reihenfolge. Jeder zusammenhängende Weg zählt.
@@ -20,6 +20,33 @@ function problem(q, a) {
 
 export default {
   label: 'Landweg',
+  derive(q, { countries }) {
+    const from = countries.get(q.from);
+    const to = countries.get(q.to);
+    const path = shortestRoute(q.from, q.to, countries);
+    const between = path.slice(1, -1).map((id) => countries.get(id).name);
+    return {
+      prompt: `Reise auf dem Landweg ${fromCountry(from)} ${toCountry(to)}. Durch welche Länder kommst du?`,
+      hint: 'Tippe die Länder dazwischen der Reihe nach an. Fähren und Brücken übers Meer zählen nicht.',
+      solutionPath: between,
+      explanation:
+        q.explanation ??
+        (between.length === 1
+          ? `Der kürzeste Weg führt nur durch ein Land: ${between[0]}.`
+          : `Der kürzeste Weg führt durch ${between.length} Länder, zum Beispiel: ${between.join(', ')}.`),
+      countries,
+      map: mapFor(q.category, countries, path, [q.from, q.to]),
+    };
+  },
+  check(q, { countries, maps, fail }) {
+    const map = maps.get(q.category.map);
+    if (!map) return fail(`Kategorie ${q.category.id} hat keine Karte`);
+    for (const id of [q.from, q.to]) if (!countries.has(id)) return fail(`Land ${id} fehlt in countries.json`);
+    const path = shortestRoute(q.from, q.to, countries);
+    if (path.length < 3) return fail('Zwischen Start und Ziel muss mindestens ein Land liegen');
+    for (const id of path) if (!map.regions.some((r) => r.id === id)) fail(`Land ${id} fehlt auf der Karte`);
+  },
+
   solutionIn: 'text',
   ownsMap: true,
   isReady: (q, a) => a?.length > 0,

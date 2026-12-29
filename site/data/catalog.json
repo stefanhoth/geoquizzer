@@ -7,7 +7,9 @@
     },
     {
       "id": "europa",
-      "name": "Europa"
+      "name": "Europa",
+      "map": "europa",
+      "location": "in Europa"
     },
     {
       "id": "welt",
@@ -15,27 +17,39 @@
     },
     {
       "id": "afrika",
-      "name": "Afrika"
+      "name": "Afrika",
+      "map": "afrika",
+      "location": "in Afrika"
     },
     {
       "id": "asien",
-      "name": "Asien"
+      "name": "Asien",
+      "map": "asien",
+      "location": "in Asien"
     },
     {
       "id": "nordamerika",
-      "name": "Nordamerika"
+      "name": "Nordamerika",
+      "map": "nordamerika",
+      "location": "in Nordamerika"
     },
     {
       "id": "mittelamerika",
-      "name": "Mittelamerika"
+      "name": "Mittelamerika",
+      "map": "nordamerika",
+      "location": "in Mittelamerika"
     },
     {
       "id": "suedamerika",
-      "name": "Südamerika"
+      "name": "Südamerika",
+      "map": "suedamerika",
+      "location": "in Südamerika"
     },
     {
       "id": "australien",
-      "name": "Australien"
+      "name": "Australien",
+      "map": "australien",
+      "location": "in Ozeanien"
     },
     {
       "id": "polargebiete",

@@ -93,9 +93,9 @@ These questions are generated from `countries.json` for every country that has a
 | `capital:FR` | What is the capital of France? (pick) |
 | `capital:FR:text` | What is the capital of France? (type) |
 | `capital:FR:reverse` | Which country does the capital Paris belong to? |
-| `neighbors:FR` | Tap all neighbouring countries |
+| `neighbors:FR` | Name all neighbouring countries (type, in any order) |
 
-To add a country, fill in its entry and put its flag in `site/flags/<code>.svg`. The fields are described in `schema/countries.schema.json`. Microstates (`micro`) can't be tapped and don't count as neighbours. Borders are land borders on the map, without overseas territories.
+To add a country, fill in its entry and put its flag in `site/flags/<code>.svg`. The fields are described in `schema/countries.schema.json`. Other common names go in `aliases` and count when typed. Microstates (`micro`) can't be tapped and don't count as neighbours. Borders are land borders on the map, without overseas territories.
 
 ## Extend it
 

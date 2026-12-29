@@ -94,6 +94,28 @@ test('Erzeugte Länderfragen', () => {
   assert.ok(TYPES.capital.isCorrect(questions.get('capital:UA:text'), 'Kiew'));
 });
 
+test('Nachbarländer eintippen', () => {
+  const questions = resolveQuestions(readData());
+  const { isCorrect, isReady, note } = TYPES.neighbors;
+  const egypt = questions.get('neighbors:EG');
+  assert.ok(isCorrect(egypt, ['sudan', 'Gazastreifen', 'Lybien', 'Israel']), 'Reihenfolge, anderer Name, Tippfehler');
+  assert.match(note(egypt, ['sudan', 'Gazastreifen', 'Lybien', 'Israel'], true), /Schreibweise: Libyen\.$/);
+  assert.ok(!isCorrect(egypt, ['Sudan', 'Sudan', 'Libyen', 'Israel']), 'doppelt');
+  assert.ok(!isCorrect(egypt, ['Sudan', '', 'Libyen', 'Israel']));
+  assert.ok(isReady(egypt, ['', 'Sudan', '', '']) && !isReady(egypt, ['', ' ', '', '']) && !isReady(egypt, null));
+  // Sambia und Gambia trennt nur ein Buchstabe
+  assert.ok(!isCorrect(questions.get('neighbors:BW'), ['Namibia', 'Südafrika', 'Gambia', 'Simbabwe']));
+  // Beide Kongos in beliebiger Reihenfolge, einer davon mit Kurznamen
+  for (const pair of [['Kongo', 'DR Kongo'], ['Republik Kongo', 'Kongo']]) {
+    assert.ok(isCorrect(questions.get('neighbors:AO'), [...pair, 'Namibia', 'Sambia']), pair.join());
+  }
+  assert.match(egypt.explanation, /Landesteil von Palästina heißt Gazastreifen/);
+  // Jede Musterlösung zählt
+  for (const q of questions.values()) {
+    if (q.type === 'neighbors') assert.ok(isCorrect(q, q.answers.map((id) => q.countries.get(id).name)), q.id);
+  }
+});
+
 test('Mischung verteilt die Aufgabenarten und wiederholt kein Land', () => {
   const questions = resolveQuestions(readData());
   const mix = pickMix([...questions.values()], 40).map((id) => questions.get(id));

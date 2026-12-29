@@ -175,10 +175,12 @@ legend { padding: 0 0 8px; font-weight: 600; }
 @media (hover: hover) {
   .item:not(:disabled):hover, .chip:hover { background: var(--y); color: var(--outline); }
 }
-#answer { font: 600 20px/1.3 Barlow, 'Segoe UI', sans-serif; width: 100%; max-width: 460px; min-height: 58px; padding: 10px 16px; border: 0; border-radius: 10px; background: var(--card); color: var(--ink); }
-#answer::placeholder { color: inherit; opacity: 0.6; font-weight: 400; }
-#answer:is(.ok, .no) { background: var(--ok); color: #fff; opacity: 1; -webkit-text-fill-color: #fff; }
-#answer.no { background: var(--no); }
+.typed { font: 600 20px/1.3 Barlow, 'Segoe UI', sans-serif; width: 100%; max-width: 460px; min-height: 58px; padding: 10px 16px; border: 0; border-radius: 10px; background: var(--card); color: var(--ink); }
+.typed::placeholder { color: inherit; opacity: 0.6; font-weight: 400; }
+.typed:is(.ok, .no) { background: var(--ok); color: #fff; opacity: 1; -webkit-text-fill-color: #fff; }
+.typed.no { background: var(--no); }
+.names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.names .typed { min-height: 50px; padding: 8px 12px; font-size: 18px; }
 .pair { display: grid; gap: 8px; }
 .pair div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; align-items: center; font-weight: 600; font-size: 18px; }
 .slot { min-height: 50px; background: var(--slot); color: var(--on-sea); box-shadow: inset 0 0 0 2px var(--slot-line); font-weight: 600; padding: 8px 12px; text-align: left; }

@@ -162,6 +162,36 @@
         "welt-neujahr-zuerst",
         "welt-sprachen"
       ]
+    },
+    {
+      "id": "welt-3",
+      "title": "Die Welt, Runde 3",
+      "description": "20 neue Aufgaben von Singapur bis zum Mississippi.",
+      "grade": 6,
+      "theme": "neon",
+      "landscape": "welt",
+      "questions": [
+        "welt-unbewohnter-kontinent",
+        "welt-atlantik",
+        "asien-singapur",
+        "welt-wuesten",
+        "afrika-nigeria",
+        "afrika-rotes-meer",
+        "asien-monsun",
+        "welt-kontinente-nach-einwohnern",
+        "asien-indonesien",
+        "asien-totes-meer",
+        "australien-uluru",
+        "australien-neuseeland",
+        "afrika-viktoriasee",
+        "welt-waehrungen",
+        "nordamerika-kanada",
+        "nordamerika-mississippi",
+        "nordamerika-los-angeles",
+        "nordamerika-grand-canyon",
+        "suedamerika-binnenstaaten",
+        "suedamerika-regenwald-stockwerke"
+      ]
     }
   ]
 }

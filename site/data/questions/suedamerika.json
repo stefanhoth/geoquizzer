@@ -65,6 +65,33 @@
       },
       "toleranceKm": 400,
       "explanation": "Rio liegt an der Küste Brasiliens und ist für den Karneval und den Zuckerhut bekannt. Die Hauptstadt heißt aber Brasília."
+    },
+    {
+      "id": "suedamerika-binnenstaaten",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welche zwei Länder Südamerikas liegen nicht am Meer?",
+      "hint": "Tippe beide an.",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "answers": ["BO", "PY"],
+      "explanation": "Bolivien hatte früher eine Küste, verlor sie aber in einem Krieg an Chile. Länder ohne Zugang zum Meer heißen Binnenstaaten."
+    },
+    {
+      "id": "suedamerika-regenwald-stockwerke",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Ordne die Stockwerke des tropischen Regenwalds.",
+      "hint": "Tippe sie der Reihe nach an. Beginne am Boden.",
+      "items": [
+        "Krautschicht",
+        "Strauchschicht",
+        "Kronendach",
+        "Urwaldriesen"
+      ],
+      "explanation": "Die Urwaldriesen können über 60 Meter hoch werden. Das Kronendach fängt so viel Licht ab, dass es am Boden ziemlich dunkel ist."
     }
   ]
 }

@@ -43,6 +43,35 @@
         "Ein riesiger roter Felsen in der Wüste"
       ],
       "explanation": "Es liegt vor der Nordostküste Australiens und ist über 2.300 Kilometer lang. Wird das Meer zu warm, bleichen die Korallen aus."
+    },
+    {
+      "id": "australien-neuseeland",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Wo liegt Neuseeland?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "australien",
+        "view": "alles"
+      },
+      "answers": ["NZ"],
+      "explanation": "Neuseeland besteht vor allem aus einer Nord- und einer Südinsel. In der Sprache der Māori heißt das Land Aotearoa."
+    },
+    {
+      "id": "australien-uluru",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt der Uluru, der große rote Felsen?",
+      "map": {
+        "id": "australien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Uluru",
+        "position": [131.04, -25.34]
+      },
+      "toleranceKm": 500,
+      "explanation": "Der Uluru ragt fast 350 Meter aus der Ebene im Zentrum Australiens. Für die Anangu, die dort schon sehr lange leben, ist er heilig."
     }
   ]
 }

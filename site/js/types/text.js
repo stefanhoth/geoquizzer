@@ -24,10 +24,12 @@ export function editDistance(a, b) {
   return previous[b.length];
 }
 
+// Höchstens so viele Buchstaben falsch, bei kurzen Wörtern keiner
+export const isTypo = (expected, text, letters = 1) =>
+  normalize(expected).length > 4 && editDistance(normalize(expected), normalize(text)) <= letters;
+
 const matches = (q, a) => q.answers.some((x) => normalize(x) === normalize(a));
-const almost = (q, a) =>
-  !q.exact &&
-  q.answers.some((x) => normalize(x).length > 4 && editDistance(normalize(x), normalize(a)) < 2);
+const almost = (q, a) => !q.exact && q.answers.some((x) => isTypo(x, a));
 
 export default {
   label: 'Eintippen',
@@ -44,7 +46,7 @@ export default {
 
   mount({ control, done, correct, answer, setDraft, check }) {
     if (done && answer() == null) return;
-    control.innerHTML = `<form><input id="answer" name="answer" aria-label="Deine Antwort" placeholder="Deine Antwort" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="40" value="${esc(answer() ?? '')}" class="${done ? (correct ? 'ok' : 'no') : ''}" ${done ? 'disabled' : ''}></form>`;
+    control.innerHTML = `<form><input id="answer" name="answer" aria-label="Deine Antwort" placeholder="Deine Antwort" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="40" value="${esc(answer() ?? '')}" class="typed ${done ? (correct ? 'ok' : 'no') : ''}" ${done ? 'disabled' : ''}></form>`;
     $('answer').oninput = (e) => setDraft(e.target.value);
     control.firstChild.onsubmit = (e) => {
       e.preventDefault();

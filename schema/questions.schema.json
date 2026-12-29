@@ -448,7 +448,7 @@
             ]
           },
           "then": {
-            "description": "Nachbarländer auf der Karte antippen. Alles entsteht aus den Länderdaten.",
+            "description": "Alle Nachbarländer eintippen. Alles entsteht aus den Länderdaten.",
             "required": [
               "country"
             ],

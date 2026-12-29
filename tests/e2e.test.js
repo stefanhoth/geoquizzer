@@ -76,14 +76,19 @@ async function answer(page, q, right) {
   const typed = q.type === 'text' || q.input === 'text';
   if (q.answer) return tap(right ? '#i0' : '#i1');
   if (typed) await page.fill('#answer', right ? q.answers[0].toLowerCase() : 'Quatsch');
+  if (q.type === 'neighbors') {
+    const names = q.answers.map((id) => q.countries.get(id).name);
+    if (!right) names[0] = 'Quatsch';
+    for (const [i, name] of names.entries()) await page.fill(`#n${i}`, name);
+  }
   if (q.type === 'order') {
     for (const i of right ? q.items.keys() : [...q.items.keys()].reverse()) await tap(`#i${i}`);
   }
   if (q.type === 'match') {
     for (const i of right ? q.pairs.keys() : [...q.pairs.keys()].reverse()) await tap(`#k${i}`);
   }
-  if (['map-region', 'map-pin', 'neighbors', 'route'].includes(q.type)) await page.locator('#map').scrollIntoViewIfNeeded();
-  if (['map-region', 'neighbors', 'route'].includes(q.type)) {
+  if (['map-region', 'map-pin', 'route'].includes(q.type)) await page.locator('#map').scrollIntoViewIfNeeded();
+  if (['map-region', 'route'].includes(q.type)) {
     const wanted = q.answers ?? q.map.focus.slice(1, -1);
     let ids = wanted;
     if (!right) {
@@ -183,6 +188,24 @@ test('Spielstand bleibt erhalten, „Weiß ich nicht“ zählt als falsch', asyn
   assert.deepEqual(page.problems, []);
 });
 
+test('Nachbarländer: mit der Eingabetaste durch die Felder, Karte verrät nichts', async () => {
+  const page = await openRun(PHONE, ['neighbors:EG']);
+  assert.equal(await page.locator('[data-region]').count(), 0);
+  await page.focus('#n0');
+  for (const name of ['Libyen', 'Sudan', 'Israel']) {
+    await page.keyboard.type(name);
+    await page.keyboard.press('Enter');
+  }
+  await page.reload();
+  assert.equal(await page.inputValue('#n2'), 'Israel');
+  await page.focus('#n3');
+  await page.keyboard.type('Palästina');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.textContent('#foot strong'), 'Richtig!');
+  assert.equal(await page.locator('#map .ok').count(), 4);
+  assert.deepEqual(page.problems, []);
+});
+
 test('Neue Runden bringen neue Fragen, auch nach dem Neuladen', async () => {
   const page = await open(PHONE);
   const asked = [];
@@ -237,7 +260,7 @@ test('Startseite am Desktop', async () => {
 test('Alle gesuchten Länder sind auch am Handy antippbar', async () => {
   const page = await open(PHONE);
   await page.waitForSelector('#start');
-  const list = [...questions.values()].filter((q) => ['neighbors', 'route'].includes(q.type));
+  const list = [...questions.values()].filter((q) => q.type === 'route');
   const small = [];
   // Sehr schmale Gebiete haben mit tapTolerancePx eine eigene Tipphilfe
   list.push(...[...questions.values()].filter((q) => q.type === 'map-region' && !q.tapTolerancePx));

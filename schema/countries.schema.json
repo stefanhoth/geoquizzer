@@ -31,6 +31,15 @@
             "type": "string",
             "minLength": 1
           },
+          "aliases": {
+            "description": "Weitere Namen, die beim Eintippen zählen",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
           "article": {
             "description": "Nur wenn der Name einen Artikel braucht: die Schweiz, der Irak, die USA (plural)",
             "enum": [

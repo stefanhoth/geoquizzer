@@ -270,6 +270,725 @@
         "Tiden"
       ],
       "explanation": "Die Gezeiten entstehen vor allem durch die Anziehungskraft des Mondes. An der Nordsee sieht man sie besonders gut am Wattenmeer."
+    },
+    {
+      "id": "deutschland-schleswig-holstein",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches Bundesland liegt zwischen Nordsee und Ostsee?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-SH"],
+      "explanation": "Schleswig-Holstein ist das nördlichste Bundesland. Im Norden grenzt es an Dänemark."
+    },
+    {
+      "id": "deutschland-ruegen-bundesland",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Zu welchem Bundesland gehört die Insel Rügen?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-MV"],
+      "explanation": "Rügen gehört zu Mecklenburg-Vorpommern. Dort gibt es auch die Mecklenburgische Seenplatte mit der Müritz."
+    },
+    {
+      "id": "deutschland-meiste-einwohner",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "In welchem Bundesland leben die meisten Menschen?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-NW"],
+      "explanation": "In Nordrhein-Westfalen leben rund 18 Millionen Menschen. Viele davon wohnen im Ruhrgebiet und am Rhein."
+    },
+    {
+      "id": "deutschland-schwarzwald",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "In welchem Bundesland liegt der Schwarzwald?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-BW"],
+      "explanation": "Der Schwarzwald liegt im Südwesten von Baden-Württemberg. Sein höchster Berg ist der Feldberg mit 1.493 Metern."
+    },
+    {
+      "id": "deutschland-sachsen",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "In welchem Bundesland liegt Dresden?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-SN"],
+      "explanation": "Dresden ist die Landeshauptstadt von Sachsen und liegt an der Elbe."
+    },
+    {
+      "id": "deutschland-hessen",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Bundesland hat Wiesbaden als Landeshauptstadt?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-HE"],
+      "explanation": "Wiesbaden ist die Hauptstadt von Hessen, obwohl Frankfurt viel größer ist."
+    },
+    {
+      "id": "deutschland-brandenburg",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welches Bundesland umschließt Berlin ganz?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-BB"],
+      "explanation": "Brandenburg liegt rund um Berlin. Die Landeshauptstadt Potsdam grenzt direkt an Berlin."
+    },
+    {
+      "id": "deutschland-sachsen-anhalt",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "In welchem Bundesland liegen Magdeburg und Halle?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-ST"],
+      "explanation": "Beide Städte liegen in Sachsen-Anhalt: Magdeburg an der Elbe, Halle an der Saale."
+    },
+    {
+      "id": "deutschland-rheinland-pfalz",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welches Bundesland hat Mainz als Landeshauptstadt?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-RP"],
+      "explanation": "Mainz ist die Hauptstadt von Rheinland-Pfalz. An Rhein und Mosel wird dort viel Wein angebaut."
+    },
+    {
+      "id": "deutschland-ostfriesische-inseln",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Zu welchem Bundesland gehören die Ostfriesischen Inseln, zum Beispiel Norderney und Borkum?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-NI"],
+      "explanation": "Die Ostfriesischen Inseln gehören zu Niedersachsen. Zwischen ihnen und dem Festland liegt das Wattenmeer."
+    },
+    {
+      "id": "deutschland-hamburg-karte",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Wo liegt Hamburg?",
+      "hint": "Tippe das Bundesland an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-HH"],
+      "tapTolerancePx": 10,
+      "explanation": "Hamburg ist nach Berlin die zweitgrößte Stadt Deutschlands und zugleich ein eigenes Bundesland."
+    },
+    {
+      "id": "deutschland-ostseekueste",
+      "type": "map-region",
+      "grade": 6,
+      "prompt": "Welche zwei Bundesländer liegen an der Ostsee?",
+      "hint": "Tippe beide an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-SH", "DE-MV"],
+      "explanation": "Schleswig-Holstein und Mecklenburg-Vorpommern teilen sich die deutsche Ostseeküste."
+    },
+    {
+      "id": "deutschland-grenze-polen",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche drei Bundesländer grenzen an Polen?",
+      "hint": "Tippe alle drei an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": [
+        "DE-MV",
+        "DE-BB",
+        "DE-SN"
+      ],
+      "explanation": "Große Teile der Grenze verlaufen entlang der Flüsse Oder und Neiße."
+    },
+    {
+      "id": "deutschland-grenze-frankreich",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche drei Bundesländer grenzen an Frankreich?",
+      "hint": "Tippe alle drei an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": [
+        "DE-SL",
+        "DE-RP",
+        "DE-BW"
+      ],
+      "explanation": "Zwischen Baden-Württemberg und Frankreich bildet der Rhein die Grenze."
+    },
+    {
+      "id": "deutschland-grenze-niederlande",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche zwei Bundesländer grenzen an die Niederlande?",
+      "hint": "Tippe beide an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-NI", "DE-NW"],
+      "explanation": "Niedersachsen und Nordrhein-Westfalen teilen sich die Grenze zu den Niederlanden."
+    },
+    {
+      "id": "deutschland-duesseldorf",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt die Landeshauptstadt von Nordrhein-Westfalen?",
+      "answers": ["Düsseldorf"],
+      "explanation": "Düsseldorf liegt am Rhein. Köln ist zwar größer, aber nicht die Hauptstadt."
+    },
+    {
+      "id": "deutschland-potsdam",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die Landeshauptstadt von Brandenburg?",
+      "answers": ["Potsdam"],
+      "explanation": "Potsdam liegt an der Havel. Berühmt ist das Schloss Sanssouci."
+    },
+    {
+      "id": "deutschland-kiel",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die Landeshauptstadt von Schleswig-Holstein?",
+      "answers": ["Kiel"],
+      "explanation": "In Kiel legen viele Fähren nach Skandinavien ab. Hier beginnt auch der Nord-Ostsee-Kanal."
+    },
+    {
+      "id": "deutschland-saarbruecken",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt die Landeshauptstadt des Saarlands?",
+      "answers": ["Saarbrücken"],
+      "explanation": "Saarbrücken liegt an der Saar, ganz nah an der Grenze zu Frankreich."
+    },
+    {
+      "id": "deutschland-stuttgart",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wie heißt die Landeshauptstadt von Baden-Württemberg?",
+      "answer": "Stuttgart",
+      "distractors": [
+        "Karlsruhe",
+        "Freiburg",
+        "Mannheim"
+      ],
+      "explanation": "Stuttgart liegt in einem Tal am Neckar und ist für den Autobau bekannt."
+    },
+    {
+      "id": "deutschland-landeshauptstaedte",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Welche Landeshauptstadt gehört zu welchem Bundesland?",
+      "hint": "Wähle eine Stadt und tippe dann auf das passende Bundesland.",
+      "pairs": [
+        ["Erfurt", "Thüringen"],
+        ["Dresden", "Sachsen"],
+        ["Magdeburg", "Sachsen-Anhalt"],
+        ["München", "Bayern"]
+      ],
+      "explanation": "Bei Berlin, Hamburg und Bremen braucht man nicht zu überlegen: Dort sind Stadt und Bundesland gleich."
+    },
+    {
+      "id": "deutschland-rhein",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Rhein"
+      },
+      "answers": ["Rhein"],
+      "exact": true,
+      "explanation": "Der Rhein entspringt in den Schweizer Alpen und mündet in den Niederlanden in die Nordsee. Er ist die wichtigste Wasserstraße Deutschlands."
+    },
+    {
+      "id": "deutschland-elbe-markiert",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Elbe"
+      },
+      "answers": ["Elbe"],
+      "exact": true,
+      "explanation": "Die Elbe kommt aus Tschechien und fließt durch Dresden, Magdeburg und Hamburg in die Nordsee."
+    },
+    {
+      "id": "deutschland-donau",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Donau"
+      },
+      "answers": ["Donau"],
+      "exact": true,
+      "explanation": "Die Donau entspringt im Schwarzwald und fließt als einziger großer Fluss Deutschlands nach Osten bis ins Schwarze Meer."
+    },
+    {
+      "id": "deutschland-weser",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Weser"
+      },
+      "answers": ["Weser"],
+      "exact": true,
+      "explanation": "Die Weser entsteht in Hann. Münden aus Werra und Fulda. Sie mündet bei Bremerhaven in die Nordsee."
+    },
+    {
+      "id": "deutschland-mosel",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Mosel"
+      },
+      "answers": ["Mosel"],
+      "exact": true,
+      "explanation": "Die Mosel kommt aus Frankreich und mündet in Koblenz am Deutschen Eck in den Rhein."
+    },
+    {
+      "id": "deutschland-neckar",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Neckar"
+      },
+      "answers": ["Neckar"],
+      "exact": true,
+      "explanation": "Der Neckar fließt durch Stuttgart und Heidelberg und mündet bei Mannheim in den Rhein."
+    },
+    {
+      "id": "deutschland-oder",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Oder"
+      },
+      "answers": ["Oder", "Odra"],
+      "exact": true,
+      "explanation": "Die Oder bildet zusammen mit der Neiße den größten Teil der Grenze zwischen Deutschland und Polen."
+    },
+    {
+      "id": "deutschland-ems",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Ems"
+      },
+      "answers": ["Ems"],
+      "exact": true,
+      "explanation": "Die Ems fließt durch das Emsland und mündet bei Emden in die Nordsee."
+    },
+    {
+      "id": "deutschland-berlin",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Berlin?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Berlin",
+        "position": [13.4, 52.52]
+      },
+      "toleranceKm": 80,
+      "explanation": "Berlin ist die Hauptstadt und mit über 3,5 Millionen Menschen auch die größte Stadt Deutschlands."
+    },
+    {
+      "id": "deutschland-muenchen",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt München?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "München",
+        "position": [11.58, 48.14]
+      },
+      "toleranceKm": 80,
+      "explanation": "München liegt an der Isar und ist die drittgrößte Stadt Deutschlands. Bis zu den Alpen ist es nicht weit."
+    },
+    {
+      "id": "deutschland-koeln",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt Köln?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Köln",
+        "position": [6.96, 50.94]
+      },
+      "toleranceKm": 80,
+      "explanation": "Köln liegt am Rhein. Schon die Römer gründeten dort eine Stadt."
+    },
+    {
+      "id": "deutschland-dresden-nadel",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Dresden?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Dresden",
+        "position": [13.74, 51.05]
+      },
+      "toleranceKm": 80,
+      "explanation": "Dresden liegt an der Elbe, nicht weit von der Grenze zu Tschechien."
+    },
+    {
+      "id": "deutschland-nuernberg",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Nürnberg?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Nürnberg",
+        "position": [11.08, 49.45]
+      },
+      "toleranceKm": 80,
+      "explanation": "Nürnberg liegt in Franken, im Norden Bayerns. Bekannt sind die Burg und der Christkindlesmarkt."
+    },
+    {
+      "id": "deutschland-rostock",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Rostock?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Rostock",
+        "position": [12.13, 54.09]
+      },
+      "toleranceKm": 80,
+      "explanation": "Rostock liegt an der Ostsee und hat einen der größten deutschen Ostseehäfen."
+    },
+    {
+      "id": "deutschland-sylt",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt die Insel Sylt?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Sylt",
+        "position": [8.31, 54.9]
+      },
+      "toleranceKm": 80,
+      "explanation": "Sylt ist die nördlichste deutsche Insel. Mit dem Festland ist sie durch einen Bahndamm verbunden."
+    },
+    {
+      "id": "deutschland-helgoland",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt Helgoland?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Helgoland",
+        "position": [7.89, 54.18]
+      },
+      "toleranceKm": 80,
+      "explanation": "Helgoland liegt weit draußen in der Nordsee. Wahrzeichen ist der rote Felsen „Lange Anna“."
+    },
+    {
+      "id": "deutschland-wattenmeer",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Was passiert im Wattenmeer bei Ebbe?",
+      "answer": "Der Meeresboden liegt frei und man kann darauf laufen",
+      "distractors": [
+        "Das Wasser friert an der Oberfläche zu",
+        "Das Wasser steigt bis an die Deiche",
+        "Der Salzgehalt sinkt fast auf null"
+      ],
+      "explanation": "Zweimal am Tag zieht sich das Wasser zurück. Im Schlick leben Würmer, Muscheln und Krebse, die viele Zugvögel satt machen."
+    },
+    {
+      "id": "deutschland-deich",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wozu werden an der Nordsee Deiche gebaut?",
+      "answer": "Sie schützen das Land vor Sturmfluten",
+      "distractors": [
+        "Sie halten den Sand am Strand fest",
+        "Sie stauen Trinkwasser für die Städte",
+        "Sie dienen als Brücken zu den Inseln"
+      ],
+      "explanation": "Hinter den Deichen liegt das Land oft kaum höher als das Meer. Schafe halten das Gras kurz und treten den Boden fest."
+    },
+    {
+      "id": "deutschland-hallig",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was ist eine Hallig?",
+      "answer": "Eine kleine Marschinsel, die bei Sturmflut überschwemmt wird",
+      "distractors": [
+        "Ein alter Leuchtturm auf einer Sandbank im Watt",
+        "Ein Fischerboot mit flachem Boden für das Watt",
+        "Ein Graben, der das Wasser aus den Wiesen leitet"
+      ],
+      "explanation": "Die Häuser stehen auf künstlichen Hügeln, den Warften. Bei „Landunter“ schauen nur noch sie aus dem Wasser."
+    },
+    {
+      "id": "deutschland-maar",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie sind die runden Maare in der Eifel entstanden?",
+      "answer": "Durch Explosionen von Vulkanen",
+      "distractors": [
+        "Durch Einschläge von Meteoriten",
+        "Durch schmelzende Gletscher",
+        "Durch den Abbau von Kohle"
+      ],
+      "explanation": "Heißes Magma traf auf Wasser und der Dampf sprengte Trichter in den Boden. In vielen davon liegt heute ein See."
+    },
+    {
+      "id": "deutschland-ruhrgebiet",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welcher Bodenschatz machte das Ruhrgebiet groß?",
+      "answer": "Steinkohle",
+      "distractors": [
+        "Gold",
+        "Erdöl",
+        "Kupfer"
+      ],
+      "explanation": "Mit der Kohle wurde Stahl hergestellt. 2018 schloss die letzte Steinkohlezeche Deutschlands in Bottrop."
+    },
+    {
+      "id": "deutschland-nord-ostsee-kanal",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welchen Vorteil hat der Nord-Ostsee-Kanal für Schiffe?",
+      "answer": "Sie sparen sich den Weg um Dänemark herum",
+      "distractors": [
+        "Sie können bis nach Berlin fahren",
+        "Sie kommen ohne Schleusen aus",
+        "Sie erreichen direkt den Rhein"
+      ],
+      "explanation": "Der Kanal ist fast 100 Kilometer lang und verbindet Brunsbüttel an der Elbe mit Kiel."
+    },
+    {
+      "id": "deutschland-foehn",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Was ist der Föhn im Alpenvorland?",
+      "answer": "Ein warmer, trockener Wind von den Bergen",
+      "distractors": [
+        "Ein kalter Nebel, der aus Tälern aufsteigt",
+        "Ein kurzer Schneesturm im späten Frühling",
+        "Ein feuchter Wind, der vom Meer kommt"
+      ],
+      "explanation": "Die Luft kommt über die Alpen und erwärmt sich beim Absinken. Bei Föhn wirken die Berge oft zum Greifen nah."
+    },
+    {
+      "id": "deutschland-elbsandstein",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Aus welchem Gestein bestehen die Felsen der Sächsischen Schweiz?",
+      "answer": "Sandstein",
+      "distractors": [
+        "Granit",
+        "Basalt",
+        "Schiefer"
+      ],
+      "explanation": "Vor etwa 100 Millionen Jahren lag dort ein Meer. Aus seinem Sand wurde Stein, den Wind und Wasser zu Türmen geformt haben."
+    },
+    {
+      "id": "deutschland-boerde",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Warum sind die Börden so gute Ackergebiete?",
+      "answer": "Ihr Boden enthält fruchtbaren Löss",
+      "distractors": [
+        "Dort regnet es fast das ganze Jahr",
+        "Ihr Boden besteht aus Vulkanasche",
+        "Dort wird es im Winter nie kalt"
+      ],
+      "explanation": "Löss ist feiner Staub, den der Wind in der Eiszeit angeweht hat. In der Magdeburger Börde wachsen Weizen und Zuckerrüben."
+    },
+    {
+      "id": "deutschland-staedte-nord-sued",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Ordne die Städte von Norden nach Süden.",
+      "hint": "Tippe sie der Reihe nach an, die nördlichste zuerst.",
+      "items": [
+        "Hamburg",
+        "Hannover",
+        "Frankfurt am Main",
+        "München"
+      ],
+      "explanation": "Von Hamburg nach München sind es etwa 600 Kilometer Luftlinie."
+    },
+    {
+      "id": "deutschland-staedte-einwohner",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Ordne die Städte nach ihrer Einwohnerzahl.",
+      "hint": "Tippe sie der Reihe nach an, die größte zuerst.",
+      "items": [
+        "Berlin",
+        "Hamburg",
+        "München",
+        "Köln"
+      ],
+      "explanation": "Nur diese vier deutschen Städte haben mehr als eine Million Einwohner."
+    },
+    {
+      "id": "deutschland-staedte-west-ost",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Städte von Westen nach Osten.",
+      "hint": "Tippe sie der Reihe nach an, die westlichste zuerst.",
+      "items": [
+        "Aachen",
+        "Kassel",
+        "Leipzig",
+        "Cottbus"
+      ],
+      "explanation": "Aachen liegt an der Grenze zu Belgien und den Niederlanden, Cottbus nahe der Grenze zu Polen."
+    },
+    {
+      "id": "deutschland-berge",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Berge nach ihrer Höhe.",
+      "hint": "Tippe sie der Reihe nach an, den höchsten zuerst.",
+      "items": [
+        "Zugspitze (Alpen)",
+        "Feldberg (Schwarzwald)",
+        "Fichtelberg (Erzgebirge)",
+        "Brocken (Harz)"
+      ],
+      "explanation": "2.962, 1.493, 1.215 und 1.141 Meter: Die Alpen sind viel höher als die Mittelgebirge."
+    },
+    {
+      "id": "deutschland-rhein-stationen",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Du fährst den Rhein hinunter. Woran kommst du der Reihe nach vorbei?",
+      "hint": "Beginne in den Alpen und ende an der Nordsee.",
+      "items": [
+        "Bodensee",
+        "Straßburg",
+        "Mainz",
+        "Köln",
+        "Rotterdam"
+      ],
+      "explanation": "Der Rhein ist rund 1.230 Kilometer lang. In Rotterdam liegt der größte Hafen Europas."
+    },
+    {
+      "id": "deutschland-sehenswuerdigkeiten",
+      "type": "match",
+      "grade": 6,
+      "prompt": "In welcher Stadt steht was?",
+      "hint": "Wähle ein Bauwerk und tippe dann auf die passende Stadt.",
+      "pairs": [
+        ["Brandenburger Tor", "Berlin"],
+        ["Elbphilharmonie", "Hamburg"],
+        ["Zwinger", "Dresden"],
+        ["Hofbräuhaus", "München"]
+      ],
+      "explanation": "Der Dresdner Zwinger ist kein Käfig, sondern ein prächtiger Palastbau mit Museen."
+    },
+    {
+      "id": "deutschland-nebenfluesse",
+      "type": "match",
+      "grade": 7,
+      "prompt": "In welchen Fluss mündet welcher Nebenfluss?",
+      "hint": "Wähle einen Nebenfluss und tippe dann auf den größeren Fluss.",
+      "pairs": [
+        ["Main", "Rhein"],
+        ["Isar", "Donau"],
+        ["Saale", "Elbe"],
+        ["Spree", "Havel"]
+      ],
+      "explanation": "Die Spree fließt in Berlin-Spandau in die Havel, und die Havel weiter in die Elbe."
     }
   ]
 }

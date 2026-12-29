@@ -1,6 +1,6 @@
 # GeoQuizzer
 
-A geography quiz as a web app, for phone and desktop. It has 115 written questions for German school years 6 and 7, nearly 700 more generated from country data, ten question types, eight ready-made rounds, and a custom mix by topic and question type. The app itself is in German.
+A geography quiz as a web app, for phone and desktop. It has over 400 written questions for German school years 6 and 7, nearly 700 more generated from country data, and ten question types. Players choose topics, question types and length, and the app puts the round together. It remembers which questions were asked and brings new ones first. The app itself is in German.
 
 Play it at <https://stefanhoth.github.io/geoquizzer/>.
 
@@ -15,24 +15,25 @@ npm install
 npm start           # http://localhost:8080
 npm test            # check the question catalog and the logic
 npx playwright install chromium   # once, for the next command
-npm run test:e2e    # play all rounds in a browser
+npm run test:e2e    # play every written question in a browser
 ```
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `site/data/catalog.json` | categories and ready-made rounds |
+| `site/data/catalog.json` | categories |
 | `site/data/questions/<category>.json` | questions, one file per category |
 | `site/data/countries.json` | capitals, borders and other facts, the source of the country questions |
 | `site/flags/` | flags, one SVG per country |
 | `site/data/maps/<map>.json` | maps with regions, rivers and views |
 | `site/js/types/` | one module per question type |
+| `site/js/mix.js` | picks the questions of a round and remembers what was asked |
 | `schema/` | JSON schemas, which give editors completion and error hints |
 
 ## Add a question
 
-Add the question to the file of its category, then run `npm run validate`. It shows up in the custom mix right away. To put it in a ready-made round, add its ID to `catalog.json` as well.
+Add the question to the file of its category, then run `npm run validate`. It can come up in the next round, nothing else needs to change.
 
 All questions share these fields:
 
@@ -79,7 +80,7 @@ Besides `id` and `view`, `map` accepts `highlightRiver` (mark a river), `marker`
 
 ## Country questions
 
-These questions are generated from `countries.json` for every country that has a `grade`. They appear in the custom mix, and rounds in `catalog.json` can use them by ID:
+These questions are generated from `countries.json` for every country that has a `grade`. Each has its own ID:
 
 | ID | Question |
 | --- | --- |
@@ -94,15 +95,31 @@ To add a country, fill in its entry and put its flag in `site/flags/<code>.svg`.
 
 ## Extend it
 
-- **Category:** add it to `catalog.json` and create `site/data/questions/<id>.json`.
-- **Round:** add an entry under `quizzes` in `catalog.json`. Themes are `atlas`, `abend` and `neon`, landscapes are `europa` and `welt`.
-- **Question type:** add a module in `site/js/types/`, register it in `index.js`, and extend `schema/questions.schema.json`. `choice.js` is a good template. A module provides `label`, `solutionIn`, `isReady`, `isCorrect`, `solution`, `describe` and `mount`.
+- **Category:** add it to `catalog.json` and create `site/data/questions/<id>.json`. If its countries should get country questions, set `map` and `location` as well.
+- **Question type:** add a module in `site/js/types/`, register it in `index.js`, and extend `schema/questions.schema.json`. `choice.js` is a good template.
+
+A question type module can contain:
+
+| Member | Purpose |
+| --- | --- |
+| `label` | name on the start page |
+| `isReady`, `isCorrect` | is the answer complete, is it right |
+| `solution`, `describe` | the solution and the player's answer as text |
+| `solutionIn` | where the solution is shown: `headline`, `text`, `work` or `map` |
+| `mount` | draws the question and handles input |
+| `check` | optional, extra checks for `npm run validate` |
+| `derive` | optional, fills in prompt, answers and explanation from the country data |
+| `variants` | optional, generates questions for each country |
+
+## Choosing questions
+
+`mix.js` spreads a round evenly across the chosen question types. It takes new questions first, then other variants of questions already asked (such as the reverse flag question), and finally repeats, oldest first. The list of asked questions is stored in the browser's local storage.
 
 ## Data and font
 
 - Maps: [Natural Earth](https://www.naturalearthdata.com/), public domain
 - Flags: [flag-icons](https://github.com/lipis/flag-icons), MIT License, included in `site/flags`
 - Font: [Barlow](https://github.com/jpt/barlow), SIL Open Font License, included in `site/fonts`
-- Saved games stay in the browser. The app loads nothing from other servers.
+- Saved games and the list of asked questions stay in the browser. The app loads nothing from other servers.
 
 The code is released under the [MIT License](LICENSE).

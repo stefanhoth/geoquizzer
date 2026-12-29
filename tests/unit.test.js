@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { createProjection, distanceKm } from '../site/js/projection.js';
 import { TYPES } from '../site/js/types/index.js';
 import { canCross, shortestRoute } from '../site/js/countries.js';
-import { pickMix } from '../site/js/home.js';
+import { pickMix } from '../site/js/mix.js';
 import { readData, resolveQuestions, validate } from '../tools/validate.js';
 
 const near = (actual, expected, tolerance) =>
@@ -24,7 +24,7 @@ test('Prüfung findet typische Fehler', () => {
   assert.match(broken((d, f) => (f('afrika', 'map-pin').target.position = [-100, 60])), /außerhalb/);
   assert.match(broken((d) => d.countries.countries[0].neighbors.pop()), /nicht auf beiden Seiten/);
   assert.match(broken((d, f) => (f('europa', 'route').to = 'IS')), /mindestens ein Land/);
-  assert.match(broken((d) => d.catalog.quizzes[0].questions.push('gibt-es-nicht')), /gibt es nicht/);
+  assert.match(broken((d) => (d.catalog.categories[1].map = 'atlantis')), /atlantis .* gibt es nicht/);
   assert.match(broken((d) => d.files.get('asien').questions.push(d.files.get('asien').questions[0])), /ID gibt es schon/);
 });
 
@@ -101,4 +101,19 @@ test('Mischung verteilt die Aufgabenarten und wiederholt kein Land', () => {
   for (const type of Object.keys(TYPES)) assert.equal(mix.filter((q) => q.type === type).length, 4, type);
   const countries = mix.filter((q) => q.country).map((q) => `${q.type}:${q.country}`);
   assert.equal(new Set(countries).size, countries.length);
+});
+
+test('Mischung nimmt erst neue Fragen, dann die ältesten', () => {
+  const list = [...resolveQuestions(readData()).values()].filter((q) => q.category.id === 'afrika');
+  const topic = (id) => id.replace(/:(reverse|text)$/, '');
+  const topics = new Set(list.map((q) => topic(q.id)));
+  const seen = [];
+  while (seen.length + 20 <= topics.size) seen.push(...pickMix(list, 20, seen));
+  assert.equal(new Set(seen.map(topic)).size, seen.length, 'auch keine Varianten derselben Frage');
+
+  const pins = list.filter((q) => q.type === 'map-pin');
+  const ids = pins.map((q) => q.id);
+  assert.deepEqual(pickMix(pins, 2, ids).sort(), ids.slice(0, 2).sort(), 'alles gestellt: die ältesten zuerst');
+  assert.ok(pickMix(pins, 1, ids.slice(1)).includes(ids[0]));
+  assert.equal(pickMix(pins, 40, ids).length, pins.length);
 });

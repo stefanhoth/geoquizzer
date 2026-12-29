@@ -1,6 +1,7 @@
 // Spielt eine Runde: Frage zeigen, prüfen, auswerten.
 import { loadMap } from './catalog.js';
 import { drawMap } from './map.js';
+import { markSeen } from './mix.js';
 import { showScene } from './scene.js';
 import { load, save } from './store.js';
 import { typeOf } from './types/index.js';
@@ -17,7 +18,7 @@ function mixedOrder(size) {
 
 export function createRun(ids, questions, all = ids) {
   return {
-    all, // komplette Runde, für „Alle neu starten“
+    all, // komplette Runde, für „Alle … neu starten“
     ids, // Fragen dieses Durchgangs, beim Üben nur die falschen
     orders: ids.map((id) => {
       const q = questions.get(id);
@@ -31,8 +32,8 @@ export function createRun(ids, questions, all = ids) {
 }
 
 // Verwirft Spielstände, die nicht mehr zum Fragenkatalog passen.
-export function loadRun(key, questions) {
-  const run = load(key);
+export function loadRun(questions) {
+  const run = load('mix');
   const valid =
     Array.isArray(run?.ids) &&
     run.ids.length > 0 &&
@@ -49,23 +50,21 @@ export function loadRun(key, questions) {
   return valid ? run : null;
 }
 
-// quiz: { key, title, theme, landscape, questions }
-export function playQuiz(quiz, questions, isCurrent) {
+export const saveRun = (run) => save('mix', run);
+
+export function playQuiz(run, landscape, questions, isCurrent) {
   const main = $('main');
-  let run = loadRun(quiz.key, questions);
-  const sameRound = run && [...run.all].sort().join() === [...quiz.questions].sort().join();
-  if (!sameRound) run = createRun(quiz.questions, questions);
   let onKey = null;
   let repaint = null;
 
-  const store = () => save(quiz.key, run);
+  const store = () => saveRun(run);
   const scene = () => {
-    showScene(quiz.landscape, run.results.map((r) => r.ok), run.ids.length);
+    showScene(landscape, run.results.map((r) => r.ok), run.ids.length);
     $('count').textContent = run.at < run.ids.length ? `${run.at + 1} von ${run.ids.length}` : 'Am Ziel';
   };
 
   function start(ids) {
-    run = createRun(ids, questions, quiz.questions);
+    run = createRun(ids, questions, run.all);
     store();
     show(true);
   }
@@ -97,6 +96,7 @@ export function playQuiz(quiz, questions, isCurrent) {
       if (!isCurrent() || run !== activeRun || run.at !== position) return;
     }
 
+    markSeen(q.id);
     const instant = type.isInstant?.(q) ?? type.instant;
     const result = run.results[position];
     const done = Boolean(result);
@@ -179,10 +179,6 @@ export function playQuiz(quiz, questions, isCurrent) {
     const right = run.results.filter((r) => r.ok).length;
     const wrong = run.ids.filter((_, i) => !run.results[i].ok);
     const share = right / total;
-    if (total === run.all.length) {
-      const best = load(`${quiz.key}:best`);
-      if (!best || best.total !== total || right > best.right) save(`${quiz.key}:best`, { right, total });
-    }
     const maps = new Map();
     await Promise.all(
       run.ids.map(async (id) => {
@@ -201,7 +197,7 @@ export function playQuiz(quiz, questions, isCurrent) {
             ? 'Gute Runde!'
             : 'Der Anfang ist gemacht!';
     main.innerHTML = `<div class="score"><span class="big">${right}/${total}</span><div><h2 id="heading" tabindex="-1">${praise}</h2><p>${wrong.length ? 'Unten stehen alle Lösungen. Was noch nicht geklappt hat, kannst du gleich gezielt üben.' : 'Du hast jede Aufgabe auf dem Weg geschafft.'}</p></div></div>
-<div class="acts">${wrong.length ? `<button class="go" id="again">${wrong.length === 1 ? 'Die falsche Aufgabe üben' : `Die ${wrong.length} falschen üben`}</button>` : ''}<button class="${wrong.length ? 'alt' : 'go'}" id="all">${run.all.length === 1 ? 'Neu starten' : `Alle ${run.all.length} neu starten`}</button><a class="alt" href="#/">Andere Runde wählen</a></div>
+<div class="acts">${wrong.length ? `<button class="go" id="again">${wrong.length === 1 ? 'Die falsche Aufgabe üben' : `Die ${wrong.length} falschen üben`}</button>` : ''}<button class="${wrong.length ? 'alt' : 'go'}" id="all">${run.all.length === 1 ? 'Neu starten' : `Alle ${run.all.length} neu starten`}</button><a class="alt" href="#/">Neue Runde</a></div>
 <ol class="review">${run.ids
       .map((id, i) => {
         const q = questions.get(id);
@@ -212,7 +208,7 @@ export function playQuiz(quiz, questions, isCurrent) {
       })
       .join('')}</ol>`;
     if (wrong.length) $('again').onclick = () => start(wrong);
-    $('all').onclick = () => start(quiz.shuffled ? shuffle(run.all) : quiz.questions);
+    $('all').onclick = () => start(shuffle(run.all));
     $('heading').focus({ preventScroll: true });
   }
 

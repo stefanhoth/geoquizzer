@@ -1,6 +1,6 @@
 import { loadCatalog } from './catalog.js';
-import { mixQuiz, quizKey, showHome } from './home.js';
-import { playQuiz, showLoadError } from './quiz.js';
+import { showHome } from './home.js';
+import { loadRun, playQuiz, showLoadError } from './quiz.js';
 import { watchScene } from './scene.js';
 import { $ } from './util.js';
 
@@ -15,25 +15,26 @@ function frame({ title, theme, home }) {
   $('back').hidden = home;
 }
 
+// Runden mit überwiegend Fragen aus aller Welt bekommen die neonpinke Weltlandschaft
+function isWorldwide({ all }, questions) {
+  const far = all.filter((id) => !['deutschland', 'europa'].includes(questions.get(id).category.id));
+  return far.length > all.length / 2;
+}
+
 function route() {
   const now = ++visit;
   screen = null;
   scrollTo({ top: 0 });
-  const [, page, id] = location.hash.split('/');
-  let quiz = null;
-  if (page === 'quiz') {
-    const entry = catalog.quizzes.find((q) => q.id === id);
-    if (entry) quiz = { ...entry, key: quizKey(entry.id) };
-  } else if (page === 'mix') {
-    quiz = mixQuiz(catalog.questions);
-  }
-  if (!quiz) {
+  const { questions } = catalog;
+  const run = location.hash === '#/mix' && loadRun(questions);
+  if (!run) {
     frame({ title: 'GeoQuizzer', theme: 'atlas', home: true });
     showHome(catalog);
     return;
   }
-  frame({ ...quiz, home: false });
-  screen = playQuiz(quiz, catalog.questions, () => now === visit);
+  const worldwide = isWorldwide(run, questions);
+  frame({ title: 'Deine Runde', theme: worldwide ? 'neon' : 'atlas', home: false });
+  screen = playQuiz(run, worldwide ? 'welt' : 'europa', questions, () => now === visit);
 }
 
 async function start() {

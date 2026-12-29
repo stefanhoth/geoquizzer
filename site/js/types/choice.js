@@ -12,6 +12,9 @@ export default {
   isCorrect: (q, a) => a === 0,
   solution: (q) => q.answer,
   describe: (q, a) => options(q)[a],
+  check(q, { fail }) {
+    if (q.distractors.includes(q.answer)) fail('richtige Antwort steht auch bei den falschen');
+  },
 
   mount({ q, order, work, done, answer, submit }) {
     const all = options(q);

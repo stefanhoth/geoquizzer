@@ -9,6 +9,11 @@ export default {
   isCorrect: (q, a) => a.length === q.pairs.length && a.every((x, i) => x === i),
   solution: (q) => q.pairs.map((p) => p.join(': ')).join(', '),
   describe: (q, a) => a.map((x, i) => `${q.pairs[i][0]}: ${q.pairs[x][1]}`).join(', '),
+  check(q, { fail }) {
+    for (const side of [0, 1]) {
+      if (new Set(q.pairs.map((p) => p[side])).size < q.pairs.length) fail('Begriff kommt in mehreren Paaren vor');
+    }
+  },
 
   mount({ q, order, work, done, answer, setDraft, focusCheck }) {
     const rows = range(q.pairs.length);

@@ -1,4 +1,4 @@
-// Alle Fragetypen. Ein neuer Typ braucht ein Modul, eine Zeile hier
+// Alle Fragetypen. Ein neuer Typ braucht ein Modul, zwei Zeilen hier
 // und einen Eintrag in schema/questions.schema.json (siehe README).
 import choice from './choice.js';
 import text from './text.js';

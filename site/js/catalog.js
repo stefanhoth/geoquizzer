@@ -2,7 +2,9 @@
 const DATA = new URL('../data/', import.meta.url);
 
 async function getJson(path) {
-  const response = await fetch(new URL(path, DATA));
+  // GitHub Pages lässt Browser Dateien 10 Minuten lang ungeprüft wiederverwenden. Nach einem Update
+  // passten Katalog, Fragen und Karten sonst nicht zusammen. „no-cache“ fragt nach, ob sie noch aktuell sind.
+  const response = await fetch(new URL(path, DATA), { cache: 'no-cache' });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
   return response.json();
 }

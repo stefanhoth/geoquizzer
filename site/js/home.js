@@ -1,5 +1,6 @@
 // Startseite: Themen, Aufgabenarten und Länge der Runde wählen.
-import { loadSeen, matchingQuestions, pickMix } from './mix.js';
+import { matchingQuestions, pickMix } from './mix.js';
+import { loadProgress } from './progress.js';
 import { createRun, loadRun, saveRun } from './quiz.js';
 import { showScene } from './scene.js';
 import { load, save } from './store.js';
@@ -23,7 +24,8 @@ export function showHome({ categories, questions }) {
     size: SIZES.includes(saved.size) ? saved.size : SIZES[0],
   };
   const run = loadRun(questions);
-  const seen = loadSeen();
+  const { seen, correct } = loadProgress();
+  const known = (ids) => ids.filter((id) => questions.has(id)).length; // gelöschte Fragen zählen nicht mit
   const unfinished = run && run.at < run.ids.length && (run.at > 0 || run.results.length > 0);
 
   const box = (name, value, label, on, type = 'checkbox') =>
@@ -38,7 +40,8 @@ ${unfinished ? `<p class="tip"><a href="#/mix">Angefangene Runde fortsetzen</a> 
     .join('')}</fieldset>
 <fieldset><legend>Wie viele?</legend>${SIZES.map((n) => box('size', n, String(n), n === chosen.size, 'radio')).join('')}</fieldset>
 <p class="tip" id="fresh"></p>
-<button class="go" id="start"></button></form>`;
+<button class="go" id="start"></button></form>
+${seen.length ? `<section><h2>Dein Stand</h2><p class="tip" id="progress">Von ${questions.size} Aufgaben hast du ${known(seen)} gesehen und ${known(correct)} schon richtig beantwortet.</p></section>` : ''}`;
 
   const form = $('mix');
   const values = (name) => [...form.querySelectorAll(`[name=${name}]:checked`)].map((el) => el.value);

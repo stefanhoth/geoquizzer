@@ -1,23 +1,15 @@
-// Stellt eine Runde zusammen und merkt sich, was schon gestellt wurde.
-import { load, save } from './store.js';
+// Stellt eine Runde zusammen.
 import { shuffle } from './util.js';
 
 // Fragen, die dasselbe Wissen prüfen: Flagge → Land und Land → Flagge
 const topic = (q) => (q.country ? `${q.type}:${q.country}` : q.id);
-
-// Gestellte Fragen (IDs), die älteste zuerst
-export const loadSeen = () => {
-  const seen = load('seen');
-  return Array.isArray(seen) ? seen : [];
-};
-export const markSeen = (id) => save('seen', [...loadSeen().filter((x) => x !== id), id]);
 
 export const matchingQuestions = (questions, { categories, types }) =>
   [...questions.values()].filter((q) => categories.includes(q.category.id) && types.includes(q.type));
 
 // Nimmt zuerst neue Fragen, dann andere Varianten schon gestellter, zuletzt Wiederholungen, die älteste zuerst.
 // Verteilt gleichmäßig über die Aufgabenarten, sonst gäbe es fast nur Länderfragen.
-// Jedes Land kommt je Aufgabenart höchstens einmal vor.
+// Jedes Land kommt je Aufgabenart höchstens einmal vor. seen: gestellte Fragen (IDs), die älteste zuerst
 export function pickMix(list, size, seen = []) {
   const askedAt = new Map(seen.map((id, i) => [id, i]));
   const seenTopics = new Set(list.filter((q) => askedAt.has(q.id)).map(topic));

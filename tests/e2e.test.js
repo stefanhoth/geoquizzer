@@ -283,6 +283,24 @@ test('Neue Runden bringen neue Fragen, auch nach dem Neuladen', async () => {
   assert.deepEqual(page.problems, []);
 });
 
+test('Startseite zeigt den Stand, einmal richtig genügt', async () => {
+  const ids = ['deutschland-thueringen', 'deutschland-schwerin'];
+  const page = await openRun(PHONE, ids);
+  await page.waitForSelector(`[data-question="${ids[0]}"]`);
+  await answer(page, questions.get(ids[0]), true);
+  await page.click('#next');
+  await page.click('#skip');
+  await page.click('#next');
+  await page.click('#all');
+  for (const _ of ids) {
+    await page.click('#skip');
+    await page.click('#next');
+  }
+  await page.click('#back');
+  assert.equal(await page.textContent('#progress'), `Von ${questions.size} Aufgaben hast du 2 gesehen und 1 schon richtig beantwortet.`);
+  assert.deepEqual(page.problems, []);
+});
+
 test('Runde nach Thema und Aufgabenart', async () => {
   const page = await open(PHONE);
   await noSideways(page, 'Startseite');

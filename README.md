@@ -30,12 +30,13 @@ npm run test:e2e    # play every written question in a browser
 | `site/flags/` | flags, one SVG per country |
 | `site/data/maps/<map>.json` | maps with regions, rivers and views |
 | `site/js/types/` | one module per question type |
-| `site/js/mix.js` | picks the questions of a round and remembers what was asked |
+| `site/js/mix.js` | picks the questions of a round |
+| `site/js/progress.js` | remembers which questions were asked and answered correctly |
 | `schema/` | JSON schemas, which give editors completion and error hints |
 
 ## Choosing questions
 
-`mix.js` spreads a round evenly across the chosen question types. It takes new questions first, then other variants of questions already asked (such as the reverse flag question), and finally repeats, oldest first. The list of asked questions is stored in the browser's local storage.
+`mix.js` spreads a round evenly across the chosen question types. It takes new questions first, then other variants of questions already asked (such as the reverse flag question), and finally repeats, oldest first. The browser's local storage keeps the list of asked questions and of those answered correctly at least once. The start page shows both counts.
 
 ## Add a question
 
@@ -129,6 +130,6 @@ For country questions in a new category, set `map` and `location` in `catalog.js
 - Maps: [Natural Earth](https://www.naturalearthdata.com/), public domain
 - Flags: [flag-icons](https://github.com/lipis/flag-icons), MIT License, included in `site/flags`
 - Font: [Barlow](https://github.com/jpt/barlow), SIL Open Font License, included in `site/fonts`
-- Saved games and the list of asked questions stay in the browser. The app loads nothing from other servers.
+- Saved games and progress stay in the browser. The app loads nothing from other servers.
 
 The code is released under the [MIT License](LICENSE).

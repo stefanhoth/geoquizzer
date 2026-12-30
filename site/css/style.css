@@ -156,6 +156,7 @@ legend { padding: 0 0 8px; font-weight: 600; }
 .toggle :focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
 #fresh { margin-top: 20px; }
 #start { margin-top: 12px; }
+main section { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
 
 /* Aufgabe */
 .topic { margin: 0 0 4px; color: var(--topic); font-weight: 600; }

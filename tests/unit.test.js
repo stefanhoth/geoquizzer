@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { createProjection, distanceKm } from '../site/js/projection.js';
 import { TYPES } from '../site/js/types/index.js';
@@ -26,6 +27,14 @@ test('Prüfung findet typische Fehler', () => {
   assert.match(broken((d) => d.countries.countries[0].neighbors.pop()), /nicht auf beiden Seiten/);
   assert.match(broken((d, f) => (f('europa', 'route').to = 'IS')), /mindestens ein Land/);
   assert.match(broken((d) => d.files.get('asien').questions.push(d.files.get('asien').questions[0])), /ID gibt es schon/);
+  assert.match(broken((d) => d.numbers.pop()), /hat noch keine Nummer/);
+  assert.match(broken((d) => d.numbers.push(d.numbers[0])), /doppelt/);
+});
+
+test('Vergebene Fragennummern ändern sich nie', () => {
+  // Schlägt das fehl, wurde question-numbers.json umsortiert oder gekürzt. Bitte rückgängig machen, nicht den Wert anpassen.
+  const first = readData().numbers.slice(0, 1098);
+  assert.equal(createHash('sha256').update(first.join()).digest('hex'), 'cbbe8460b94a6b5ec084c611fa69f7804cfacae93ee1f6e2f445c35ee0015280');
 });
 
 test('Projektionen rechnen hin und zurück', () => {

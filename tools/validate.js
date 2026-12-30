@@ -15,7 +15,13 @@ const jsonFiles = (dir) => readdirSync(join(DATA, dir)).filter((f) => f.endsWith
 
 export function readData() {
   const load = (dir) => new Map(jsonFiles(dir).map((f) => [basename(f, '.json'), readJson(join(DATA, dir, f))]));
-  return { catalog: readJson(join(DATA, 'catalog.json')), countries: readJson(join(DATA, 'countries.json')), files: load('questions'), maps: load('maps') };
+  return {
+    catalog: readJson(join(DATA, 'catalog.json')),
+    countries: readJson(join(DATA, 'countries.json')),
+    numbers: readJson(join(DATA, 'question-numbers.json')),
+    files: load('questions'),
+    maps: load('maps'),
+  };
 }
 
 // Fragen so, wie die App sie sieht, samt erzeugten Länderfragen
@@ -27,7 +33,7 @@ export const resolveQuestions = ({ catalog, countries, files }) =>
   });
 
 export function validate(data) {
-  const { catalog, countries, files, maps } = data;
+  const { catalog, countries, numbers, files, maps } = data;
   const errors = [];
   const ajv = new Ajv({ allErrors: true, strict: false });
   const schema = (name) => ajv.compile(readJson(join(ROOT, `schema/${name}.schema.json`)));
@@ -89,6 +95,9 @@ export function validate(data) {
     if (q.distractors && new Set([q.answer, ...q.distractors]).size < 2 + (q.country ? 2 : 0)) fail('zu wenig verschiedene Antworten');
     if (q.map) checkMap(q, maps.get(q.map.id), fail);
   }
+  for (const id of duplicates(numbers)) errors.push(`question-numbers.json: ${id} doppelt`);
+  const numbered = new Set(numbers);
+  for (const id of questions.keys()) if (!numbered.has(id)) errors.push(`${id}: hat noch keine Nummer, bitte „npm run number“ ausführen`);
   return errors;
 }
 

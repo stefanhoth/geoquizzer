@@ -13,6 +13,7 @@ Requires Node.js 22 or later.
 ```sh
 npm install
 npm start           # http://localhost:8080
+npm run number      # give new questions their fixed number
 npm test            # check the question catalog and the logic
 npx playwright install chromium   # once, for the next command
 npm run test:e2e    # play every written question in a browser
@@ -25,6 +26,7 @@ npm run test:e2e    # play every written question in a browser
 | `site/data/catalog.json` | categories |
 | `site/data/questions/<category>.json` | questions, one file per category |
 | `site/data/countries.json` | capitals, borders and other facts, the source of the country questions |
+| `site/data/question-numbers.json` | fixed number of every question, see below |
 | `site/flags/` | flags, one SVG per country |
 | `site/data/maps/<map>.json` | maps with regions, rivers and views |
 | `site/js/types/` | one module per question type |
@@ -37,7 +39,9 @@ npm run test:e2e    # play every written question in a browser
 
 ## Add a question
 
-Add the question to the file of its category, then run `npm run validate`. It can come up in the next round, nothing else needs to change.
+Add the question to the file of its category, then run `npm run number` and `npm run validate`. It can come up in the next round, nothing else needs to change.
+
+`npm run number` appends the new ID to `question-numbers.json`. A question's number is its position in that list, so never reorder the list or remove entries, even when a question is deleted.
 
 All questions share these fields:
 
@@ -95,7 +99,7 @@ These questions are generated from `countries.json` for every country that has a
 | `capital:FR:reverse` | Which country does the capital Paris belong to? |
 | `neighbors:FR` | Name all neighbouring countries (type, in any order) |
 
-To add a country, fill in its entry and put its flag in `site/flags/<code>.svg`. The fields are described in `schema/countries.schema.json`. Other common names go in `aliases` and count when typed. Microstates (`micro`) can't be tapped and don't count as neighbours. Borders are land borders on the map, without overseas territories.
+To add a country, fill in its entry, put its flag in `site/flags/<code>.svg` and run `npm run number`. The fields are described in `schema/countries.schema.json`. Other common names go in `aliases` and count when typed. Microstates (`micro`) can't be tapped and don't count as neighbours. Borders are land borders on the map, without overseas territories.
 
 ## Extend it
 

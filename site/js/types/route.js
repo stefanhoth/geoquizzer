@@ -80,6 +80,7 @@ export default {
 
   solutionIn: 'text',
   ownsMap: true,
+  checkLabel: 'Fertig, Weg prüfen',
   isReady: (q, a) => Boolean(a?.some((text) => normalize(text))),
   isCorrect: (q, a) => travel(q, a).ok,
   solution: (q) => q.solutionPath.join(', '),

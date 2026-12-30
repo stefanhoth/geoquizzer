@@ -224,12 +224,41 @@ test('Landweg: Felder kommen beim Tippen dazu', async () => {
   await page.reload();
   await page.waitForSelector('#n2');
   assert.deepEqual(await page.locator('.names input').evaluateAll((els) => els.map((e) => e.value)), ['Österreich', 'Schweiz', '']);
+  // Im leeren Feld schickt auch mehrfaches Enter nichts ab
   await page.focus('#n2');
-  await page.keyboard.press('Enter');
-  await page.keyboard.press('Enter');
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#next').count(), 0);
+  await page.tap('#check');
   assert.equal(await page.textContent('#foot strong'), 'Richtig!');
   assert.equal(await page.locator('#map .ok').count(), 2);
   assert.deepEqual(page.problems, []);
+});
+
+test('Der auffällige Knopf führt zum nächsten Land, bis alle Felder voll sind', async () => {
+  const focused = (page) => page.evaluate(() => document.activeElement.id);
+  const quiet = (page) => page.evaluate(() => document.getElementById('check').classList.contains('quiet'));
+
+  const route = await openRun(PHONE, ['europa-landweg-frankreich-ungarn']);
+  await route.waitForSelector('#n0');
+  assert.ok(await route.isDisabled('#more'));
+  await route.fill('#n0', 'Schweiz');
+  await route.tap('#more');
+  assert.equal(await focused(route), 'n1');
+  assert.ok(await quiet(route));
+  assert.equal(await route.textContent('#check'), 'Fertig, Weg prüfen');
+  assert.equal(await route.locator('#next').count(), 0, 'nicht abgeschickt');
+
+  const neighbors = await openRun(PHONE, ['neighbors:NL']);
+  await neighbors.waitForSelector('#n1');
+  await neighbors.fill('#n1', 'Belgien');
+  assert.ok(await quiet(neighbors));
+  await neighbors.focus('#n1');
+  await neighbors.keyboard.press('Enter');
+  assert.equal(await focused(neighbors), 'n0', 'erst das leere Feld');
+  await neighbors.fill('#n0', 'Deutschland');
+  assert.equal(await neighbors.textContent('#check'), 'Antwort prüfen');
+  assert.ok(!(await quiet(neighbors)) && !(await neighbors.isVisible('#more')));
+  assert.deepEqual([...route.problems, ...neighbors.problems], []);
 });
 
 test('Neue Runden bringen neue Fragen, auch nach dem Neuladen', async () => {

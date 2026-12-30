@@ -180,7 +180,7 @@ legend { padding: 0 0 8px; font-weight: 600; }
 .typed:is(.ok, .no) { background: var(--ok); color: #fff; opacity: 1; -webkit-text-fill-color: #fff; }
 .typed.no { background: var(--no); }
 .names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-.names .typed { min-height: 50px; padding: 8px 12px; font-size: 18px; }
+.names .typed { scroll-margin-bottom: 84px; min-height: 50px; padding: 8px 12px; font-size: 18px; }
 .pair { display: grid; gap: 8px; }
 .pair div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; align-items: center; font-weight: 600; font-size: 18px; }
 .slot { min-height: 50px; background: var(--slot); color: var(--on-sea); box-shadow: inset 0 0 0 2px var(--slot-line); font-weight: 600; padding: 8px 12px; text-align: left; }
@@ -191,6 +191,8 @@ legend { padding: 0 0 8px; font-weight: 600; }
 .slot:disabled { cursor: default; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .chip { background: var(--card); color: var(--ink); font-weight: 600; padding: 10px 20px; font-size: 18px; min-height: 48px; }
+
+#more { width: 100%; max-width: 460px; margin: 12px 0 16px; }
 
 /* Flaggen */
 .flag { display: block; aspect-ratio: 4 / 3; width: 112px; border-radius: 4px; box-shadow: 0 0 0 1px #0005; }
@@ -223,6 +225,8 @@ legend { padding: 0 0 8px; font-weight: 600; }
 .go, .alt { display: inline-flex; align-items: center; justify-content: center; font-weight: 600; padding: 12px 24px; font-size: 18px; line-height: 1.3; text-decoration: none; }
 .go { background: var(--go); color: var(--on-go); }
 .go:disabled { background: var(--go-off); color: var(--on-go-off); cursor: default; }
+.go.quiet { background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--slot-line); }
+.quiet:disabled { opacity: 0.6; }
 .alt { background: var(--alt); color: var(--on-alt); box-shadow: inset 0 0 0 2px var(--alt-line); }
 .link { background: none; color: inherit; text-decoration: underline; text-underline-offset: 4px; padding: 10px 6px; }
 

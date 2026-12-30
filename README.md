@@ -113,6 +113,7 @@ A question type module can contain:
 | `solution`, `describe` | the solution and the player's answer as text |
 | `solutionIn` | where the solution is shown: `headline`, `text`, `work` or `map` |
 | `mount` | draws the question and handles input |
+| `checkLabel` | optional, text of the submit button |
 | `check` | optional, extra checks for `npm run validate` |
 | `derive` | optional, fills in prompt, answers and explanation from the country data |
 | `variants` | optional, generates questions for each country |

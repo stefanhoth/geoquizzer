@@ -105,7 +105,7 @@ export function playQuiz(run, landscape, questions, isCurrent) {
     main.innerHTML = `<div class="question ${q.map ? 'with-map' : ''}" data-question="${q.id}">
 <div><p class="topic">${esc(q.category.name)}</p><h2 id="heading" tabindex="-1">${esc(q.prompt)}</h2>${hint ? `<p class="tip">${esc(hint)}</p>` : ''}</div>
 <div id="work"></div>
-<div id="foot" aria-live="polite"><div id="control"></div>${done ? feedback(q, type, result, map) : buttons(instant)}</div></div>`;
+<div id="foot" aria-live="polite"><div id="control"></div>${done ? feedback(q, type, result, map) : buttons(instant, type.checkLabel)}</div></div>`;
 
     const check = () => type.isReady(q, answer()) && finish(answer());
     const updateCheck = () => {
@@ -156,8 +156,8 @@ export function playQuiz(run, landscape, questions, isCurrent) {
     }
   }
 
-  const buttons = (instant) =>
-    `${instant ? '' : '<button class="go" id="check" disabled>Antwort prüfen</button>'}<button class="link" id="skip">Weiß ich nicht</button>`;
+  const buttons = (instant, label = 'Antwort prüfen') =>
+    `${instant ? '' : `<button class="go" id="check" disabled>${label}</button>`}<button class="link" id="skip">Weiß ich nicht</button>`;
 
   function feedback(q, type, { ok, answer }, map) {
     const solution = esc(type.solution(q, { map }));

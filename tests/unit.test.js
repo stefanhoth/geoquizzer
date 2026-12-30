@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { createProjection, distanceKm } from '../site/js/projection.js';
 import { TYPES } from '../site/js/types/index.js';
 import { canCross, shortestRoute } from '../site/js/countries.js';
 import { pickMix } from '../site/js/mix.js';
+import { decodeProgress, encodeProgress, mergeProgress } from '../site/js/transfer.js';
 import { readData, resolveQuestions, validate } from '../tools/validate.js';
 
 const near = (actual, expected, tolerance) =>
@@ -26,6 +28,14 @@ test('Prüfung findet typische Fehler', () => {
   assert.match(broken((d) => d.countries.countries[0].neighbors.pop()), /nicht auf beiden Seiten/);
   assert.match(broken((d, f) => (f('europa', 'route').to = 'IS')), /mindestens ein Land/);
   assert.match(broken((d) => d.files.get('asien').questions.push(d.files.get('asien').questions[0])), /ID gibt es schon/);
+  assert.match(broken((d) => d.numbers.pop()), /hat noch keine Nummer/);
+  assert.match(broken((d) => d.numbers.push(d.numbers[0])), /doppelt/);
+});
+
+test('Vergebene Fragennummern ändern sich nie', () => {
+  // Schlägt das fehl, wurde question-numbers.json umsortiert oder gekürzt. Bitte rückgängig machen, nicht den Wert anpassen.
+  const first = readData().numbers.slice(0, 1098);
+  assert.equal(createHash('sha256').update(first.join()).digest('hex'), 'cbbe8460b94a6b5ec084c611fa69f7804cfacae93ee1f6e2f445c35ee0015280');
 });
 
 test('Projektionen rechnen hin und zurück', () => {
@@ -165,4 +175,28 @@ test('Mischung nimmt erst neue Fragen, dann die ältesten', () => {
   assert.deepEqual(pickMix(pins, 2, ids).sort(), ids.slice(0, 2).sort(), 'alles gestellt: die ältesten zuerst');
   assert.ok(pickMix(pins, 1, ids.slice(1)).includes(ids[0]));
   assert.equal(pickMix(pins, 40, ids).length, pins.length);
+});
+
+test('Stand als Code: hin und zurück, Beschädigtes fällt auf', () => {
+  const { numbers } = readData();
+  for (const seen of [[], numbers.slice(0, 1), numbers.filter((_, i) => i % 7 === 0), numbers]) {
+    const progress = { seen, correct: seen.filter((_, i) => i % 2) };
+    const code = encodeProgress(progress, numbers);
+    assert.deepEqual(decodeProgress(code, numbers), progress);
+    // Später angehängte Fragen ändern an alten Links nichts
+    assert.deepEqual(decodeProgress(code, [...numbers, 'neu-1', 'neu-2']), progress);
+  }
+  const full = encodeProgress({ seen: numbers, correct: numbers }, numbers);
+  assert.ok(full.length < 350, `${full.length} Zeichen`);
+  assert.equal(decodeProgress(encodeProgress({ seen: numbers, correct: [] }, numbers), numbers.slice(0, 9)).seen.length, 9);
+  for (const broken of ['', '1', 'x', full.slice(0, -40), `2${full.slice(1)}`, `${full}.`]) {
+    assert.equal(decodeProgress(broken, numbers), null, broken);
+  }
+});
+
+test('Stände zusammenführen', () => {
+  const own = { seen: ['a', 'b'], correct: ['a'] };
+  const merged = mergeProgress(own, { seen: ['b', 'c'], correct: ['b'] });
+  assert.deepEqual(merged, { seen: ['c', 'a', 'b'], correct: ['a', 'b'] });
+  assert.deepEqual(mergeProgress(merged, { seen: ['b', 'c'], correct: ['b'] }), merged, 'zweimal derselbe Link');
 });

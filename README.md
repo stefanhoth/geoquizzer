@@ -13,6 +13,7 @@ Requires Node.js 22 or later.
 ```sh
 npm install
 npm start           # http://localhost:8080
+npm run number      # give new questions their fixed number
 npm test            # check the question catalog and the logic
 npx playwright install chromium   # once, for the next command
 npm run test:e2e    # play every written question in a browser
@@ -25,19 +26,31 @@ npm run test:e2e    # play every written question in a browser
 | `site/data/catalog.json` | categories |
 | `site/data/questions/<category>.json` | questions, one file per category |
 | `site/data/countries.json` | capitals, borders and other facts, the source of the country questions |
+| `site/data/question-numbers.json` | fixed number of every question, see below |
 | `site/flags/` | flags, one SVG per country |
 | `site/data/maps/<map>.json` | maps with regions, rivers and views |
 | `site/js/types/` | one module per question type |
-| `site/js/mix.js` | picks the questions of a round and remembers what was asked |
+| `site/js/mix.js` | picks the questions of a round |
+| `site/js/progress.js` | remembers which questions were asked and answered correctly |
+| `site/js/transfer.js` | packs progress into a link for another device |
+| `site/vendor/` | third-party code, copied unchanged |
 | `schema/` | JSON schemas, which give editors completion and error hints |
 
 ## Choosing questions
 
-`mix.js` spreads a round evenly across the chosen question types. It takes new questions first, then other variants of questions already asked (such as the reverse flag question), and finally repeats, oldest first. The list of asked questions is stored in the browser's local storage.
+`mix.js` spreads a round evenly across the chosen question types. It takes new questions first, then other variants of questions already asked (such as the reverse flag question), and finally repeats, oldest first. The browser's local storage keeps the list of asked questions and of those answered correctly at least once. The start page shows both counts.
+
+## Moving progress to another device
+
+"Stand übertragen" on the start page shows a link and a QR code with the questions seen and answered correctly. Opening the link on another device merges both sets of progress there, and opening it twice changes nothing. An unfinished round is not included.
+
+Everything is in the part of the link after `#`, which browsers don't send to the server. The link stores one of three states per question, ordered by question number, so it stays under 400 characters for about 1,100 questions.
 
 ## Add a question
 
-Add the question to the file of its category, then run `npm run validate`. It can come up in the next round, nothing else needs to change.
+Add the question to the file of its category, then run `npm run number` and `npm run validate`. It can come up in the next round, nothing else needs to change.
+
+`npm run number` appends the new ID to `question-numbers.json`. A question's number is its position in that list, so never reorder the list or remove entries, even when a question is deleted.
 
 All questions share these fields:
 
@@ -95,7 +108,7 @@ These questions are generated from `countries.json` for every country that has a
 | `capital:FR:reverse` | Which country does the capital Paris belong to? |
 | `neighbors:FR` | Name all neighbouring countries (type, in any order) |
 
-To add a country, fill in its entry and put its flag in `site/flags/<code>.svg`. The fields are described in `schema/countries.schema.json`. Other common names go in `aliases` and count when typed. Microstates (`micro`) can't be tapped and don't count as neighbours. Borders are land borders on the map, without overseas territories.
+To add a country, fill in its entry, put its flag in `site/flags/<code>.svg` and run `npm run number`. The fields are described in `schema/countries.schema.json`. Other common names go in `aliases` and count when typed. Microstates (`micro`) can't be tapped and don't count as neighbours. Borders are land borders on the map, without overseas territories.
 
 ## Extend it
 
@@ -124,7 +137,8 @@ For country questions in a new category, set `map` and `location` in `catalog.js
 
 - Maps: [Natural Earth](https://www.naturalearthdata.com/), public domain
 - Flags: [flag-icons](https://github.com/lipis/flag-icons), MIT License, included in `site/flags`
+- QR codes: [uqr](https://github.com/unjs/uqr), MIT License, included in `site/vendor`
 - Font: [Barlow](https://github.com/jpt/barlow), SIL Open Font License, included in `site/fonts`
-- Saved games and the list of asked questions stay in the browser. The app loads nothing from other servers.
+- Saved games and progress stay in the browser. The app loads nothing from other servers.
 
 The code is released under the [MIT License](LICENSE).

@@ -283,6 +283,62 @@ test('Neue Runden bringen neue Fragen, auch nach dem Neuladen', async () => {
   assert.deepEqual(page.problems, []);
 });
 
+test('Startseite zeigt den Stand, einmal richtig genügt', async () => {
+  const ids = ['deutschland-thueringen', 'deutschland-schwerin'];
+  const page = await openRun(PHONE, ids);
+  await page.waitForSelector(`[data-question="${ids[0]}"]`);
+  await answer(page, questions.get(ids[0]), true);
+  await page.click('#next');
+  await page.click('#skip');
+  await page.click('#next');
+  await page.click('#all');
+  for (const _ of ids) {
+    await page.click('#skip');
+    await page.click('#next');
+  }
+  await page.click('#back');
+  assert.equal(await page.textContent('#progress'), `Von ${questions.size} Aufgaben hast du 2 gesehen und 1 schon richtig beantwortet.`);
+  assert.deepEqual(page.problems, []);
+});
+
+test('Stand übertragen: Link führt zusammen, auch zweimal geöffnet', async () => {
+  const withProgress = async (seen, correct) => {
+    const page = await open({ ...PHONE, permissions: ['clipboard-read', 'clipboard-write'] });
+    assert.equal(await page.locator('#transfer').count(), 0, 'ohne Stand gibt es nichts zu übertragen');
+    await page.evaluate(async (progress) => (await import('./js/progress.js')).saveProgress(progress), { seen, correct });
+    await page.reload();
+    await page.waitForSelector('#transfer');
+    return page;
+  };
+  const stand = (seen, correct) =>
+    `Von ${questions.size} Aufgaben hast du ${seen} gesehen und ${correct} schon richtig beantwortet.`;
+  const from = await withProgress(['flag:FR', 'flag:DE', 'capital:IT'], ['flag:FR', 'capital:IT']);
+  await from.click('#transfer summary');
+  await from.waitForSelector('#qr svg');
+  await noSideways(from, 'Stand übertragen');
+  if (SHOTS) await from.locator('#transfer').scrollIntoViewIfNeeded();
+  if (SHOTS) await from.screenshot({ path: `${SHOTS}/stand-uebertragen.png`, fullPage: true });
+  await from.click('#copy');
+  await from.waitForFunction(() => document.getElementById('copy').textContent === 'Kopiert ✓');
+  const link = await from.evaluate(() => navigator.clipboard.readText());
+  assert.equal(link, await from.inputValue('#link'));
+
+  const to = await withProgress(['flag:DE', 'flag:ES'], ['flag:DE']);
+  await to.goto(link);
+  await to.waitForSelector('.notice');
+  assert.equal(await to.textContent('.notice'), 'Stand übernommen! Neu dabei: 2 gesehene und 2 richtig beantwortete Aufgaben.');
+  assert.equal(await to.textContent('#progress'), stand(4, 3));
+  if (SHOTS) await to.screenshot({ path: `${SHOTS}/stand-uebernommen.png`, fullPage: true });
+  assert.ok(to.url().endsWith('#/'), 'Neuladen übernimmt nicht noch einmal');
+  await to.goto(link);
+  await to.waitForFunction(() => document.querySelector('.notice').textContent.startsWith('Diesen Stand hast du schon'));
+  assert.equal(await to.textContent('#progress'), stand(4, 3));
+  await to.goto(link.slice(0, -2));
+  await to.waitForFunction(() => document.querySelector('.notice').textContent.startsWith('Der Link ist beschädigt'));
+  assert.equal(await to.textContent('#progress'), stand(4, 3));
+  assert.deepEqual([...from.problems, ...to.problems], []);
+});
+
 test('Runde nach Thema und Aufgabenart', async () => {
   const page = await open(PHONE);
   await noSideways(page, 'Startseite');

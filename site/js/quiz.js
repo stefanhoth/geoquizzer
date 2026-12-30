@@ -1,7 +1,7 @@
 // Spielt eine Runde: Frage zeigen, prüfen, auswerten.
 import { loadMap } from './catalog.js';
 import { drawMap } from './map.js';
-import { markSeen } from './mix.js';
+import { markCorrect, markSeen } from './progress.js';
 import { showScene } from './scene.js';
 import { load, save } from './store.js';
 import { typeOf } from './types/index.js';
@@ -74,6 +74,7 @@ export function playQuiz(run, landscape, questions, isCurrent) {
     const q = questions.get(run.ids[run.at]);
     const given = typeof answer === 'string' ? answer.trim() : answer;
     run.results[run.at] = { ok: given != null && typeOf(q).isCorrect(q, given), answer: given };
+    if (run.results[run.at].ok) markCorrect(q.id);
     run.draft = null;
     store();
     scene();

@@ -9,10 +9,12 @@ export function load(key) {
   }
 }
 
+// Gibt zurück, ob es geklappt hat
 export function save(key, value) {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
+    return true;
   } catch {
-    // Speicher voll oder gesperrt
+    return false; // Speicher voll oder gesperrt
   }
 }

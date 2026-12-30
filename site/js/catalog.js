@@ -13,11 +13,12 @@ async function getJson(path) {
 
 export async function loadCatalog() {
   const { categories } = await getJson('catalog.json');
-  const [{ countries }, ...files] = await Promise.all([
+  const [{ countries }, numbers, ...files] = await Promise.all([
     getJson('countries.json'),
+    getJson('question-numbers.json'),
     ...categories.map((c) => getJson(`questions/${c.id}.json`)),
   ]);
-  return { categories, questions: buildQuestions({ categories, files, countries }) };
+  return { categories, numbers, questions: buildQuestions({ categories, files, countries }) };
 }
 
 // Führt geschriebene und aus den Länderdaten erzeugte Fragen zusammen: Map von ID zu Frage

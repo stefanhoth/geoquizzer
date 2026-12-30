@@ -4,12 +4,13 @@ import { loadProgress } from './progress.js';
 import { createRun, loadRun, saveRun } from './quiz.js';
 import { showScene } from './scene.js';
 import { load, save } from './store.js';
+import { progressLink } from './transfer.js';
 import { TYPES } from './types/index.js';
 import { $, esc } from './util.js';
 
 const SIZES = [10, 20, 40];
 
-export function showHome({ categories, questions }) {
+export function showHome({ categories, numbers, questions }, message) {
   showScene('europa');
   $('count').textContent = '';
   const used = categories.filter((c) => [...questions.values()].some((q) => q.category.id === c.id));
@@ -31,7 +32,7 @@ export function showHome({ categories, questions }) {
   const box = (name, value, label, on, type = 'checkbox') =>
     `<label class="toggle"><input type="${type}" name="${name}" value="${value}" ${on ? 'checked' : ''}><span>${esc(label)}</span></label>`;
 
-  $('main').innerHTML = `<h2 id="heading" tabindex="-1">Stell deine Runde zusammen</h2>
+  $('main').innerHTML = `${message ? `<p class="notice" role="status">${esc(message)}</p>` : ''}<h2 id="heading" tabindex="-1">Stell deine Runde zusammen</h2>
 ${unfinished ? `<p class="tip"><a href="#/mix">Angefangene Runde fortsetzen</a> (Aufgabe ${run.at + 1} von ${run.ids.length})</p>` : ''}
 <form id="mix">
 <fieldset><legend>Themen</legend>${used.map((c) => box('category', c.id, c.name, chosen.categories.includes(c.id))).join('')}</fieldset>
@@ -41,7 +42,12 @@ ${unfinished ? `<p class="tip"><a href="#/mix">Angefangene Runde fortsetzen</a> 
 <fieldset><legend>Wie viele?</legend>${SIZES.map((n) => box('size', n, String(n), n === chosen.size, 'radio')).join('')}</fieldset>
 <p class="tip" id="fresh"></p>
 <button class="go" id="start"></button></form>
-${seen.length ? `<section><h2>Dein Stand</h2><p class="tip" id="progress">Von ${questions.size} Aufgaben hast du ${known(seen)} gesehen und ${known(correct)} schon richtig beantwortet.</p></section>` : ''}`;
+${seen.length ? `<section><h2>Dein Stand</h2><p class="tip" id="progress">Von ${questions.size} Aufgaben hast du ${known(seen)} gesehen und ${known(correct)} schon richtig beantwortet.</p>
+<details id="transfer"><summary class="alt">Stand übertragen</summary>
+<p>Scanne den Code mit der Kamera des anderen Geräts oder öffne dort den Link. Beide Stände werden zusammengeführt, es geht nichts verloren.</p>
+<div id="qr" role="img" aria-label="QR-Code mit deinem Stand"></div>
+<input class="typed" id="link" readonly aria-label="Link mit deinem Stand">
+<button class="go" id="copy">Link kopieren</button></details></section>` : ''}`;
 
   const form = $('mix');
   const values = (name) => [...form.querySelectorAll(`[name=${name}]:checked`)].map((el) => el.value);
@@ -79,4 +85,23 @@ ${seen.length ? `<section><h2>Dein Stand</h2><p class="tip" id="progress">Von ${
     location.hash = '#/mix';
   };
   update();
+  if (seen.length) prepareTransfer(progressLink(numbers));
+}
+
+function prepareTransfer(link) {
+  $('link').value = link;
+  $('link').onfocus = () => $('link').select();
+  $('transfer').ontoggle = async () => {
+    if (!$('transfer').open || $('qr').innerHTML) return;
+    const { renderSVG } = await import('../vendor/uqr.js');
+    $('qr').innerHTML = renderSVG(link, { ecc: 'L', border: 4 });
+  };
+  $('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      $('copy').textContent = 'Kopiert ✓';
+    } catch {
+      $('link').focus(); // Markiert den Link, dann lässt er sich von Hand kopieren
+    }
+  };
 }

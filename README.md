@@ -32,11 +32,19 @@ npm run test:e2e    # play every written question in a browser
 | `site/js/types/` | one module per question type |
 | `site/js/mix.js` | picks the questions of a round |
 | `site/js/progress.js` | remembers which questions were asked and answered correctly |
+| `site/js/transfer.js` | packs progress into a link for another device |
+| `site/vendor/` | third-party code, copied unchanged |
 | `schema/` | JSON schemas, which give editors completion and error hints |
 
 ## Choosing questions
 
 `mix.js` spreads a round evenly across the chosen question types. It takes new questions first, then other variants of questions already asked (such as the reverse flag question), and finally repeats, oldest first. The browser's local storage keeps the list of asked questions and of those answered correctly at least once. The start page shows both counts.
+
+## Moving progress to another device
+
+"Stand übertragen" on the start page shows a link and a QR code with the questions seen and answered correctly. Opening the link on another device merges both sets of progress there, and opening it twice changes nothing. An unfinished round is not included.
+
+Everything is in the part of the link after `#`, which browsers don't send to the server. The link stores one of three states per question, ordered by question number, so it stays under 400 characters for about 1,100 questions.
 
 ## Add a question
 
@@ -129,6 +137,7 @@ For country questions in a new category, set `map` and `location` in `catalog.js
 
 - Maps: [Natural Earth](https://www.naturalearthdata.com/), public domain
 - Flags: [flag-icons](https://github.com/lipis/flag-icons), MIT License, included in `site/flags`
+- QR codes: [uqr](https://github.com/unjs/uqr), MIT License, included in `site/vendor`
 - Font: [Barlow](https://github.com/jpt/barlow), SIL Open Font License, included in `site/fonts`
 - Saved games and progress stay in the browser. The app loads nothing from other servers.
 

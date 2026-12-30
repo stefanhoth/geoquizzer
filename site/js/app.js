@@ -2,6 +2,7 @@ import { loadCatalog } from './catalog.js';
 import { showHome } from './home.js';
 import { loadRun, playQuiz, showLoadError } from './quiz.js';
 import { watchScene } from './scene.js';
+import { receiveProgress } from './transfer.js';
 import { $ } from './util.js';
 
 let catalog = null;
@@ -25,11 +26,12 @@ function route() {
   const now = ++visit;
   screen = null;
   scrollTo({ top: 0 });
-  const { questions } = catalog;
+  const { questions, numbers } = catalog;
+  const message = receiveProgress(numbers); // stellt die Adresse danach auf die Startseite
   const run = location.hash === '#/mix' && loadRun(questions);
   if (!run) {
     frame({ title: 'GeoQuizzer', theme: 'atlas', home: true });
-    showHome(catalog);
+    showHome(catalog, message);
     return;
   }
   const worldwide = isWorldwide(run, questions);

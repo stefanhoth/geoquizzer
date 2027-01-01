@@ -54,6 +54,11 @@ ${map.rivers.filter((r) => r.name === highlightRiver).map((r) => path(r.path, 'r
   };
   const target = (x, y, radius) =>
     `<circle cx="${x}" cy="${y}" r="${radius}" fill="#2f9e4f55" stroke="#1f7a3d" stroke-width="${2 * unit()}"/><circle cx="${x}" cy="${y}" r="${5 * unit()}" fill="#1f7a3d" stroke="#fff" stroke-width="${1.5 * unit()}"/>`;
+  // Verlauf, zum Beispiel eines Gebirges, mit dem Streifen, der noch als richtig zählt
+  const course = (points, radius) =>
+    [['#2f9e4f55', 2 * radius], ['#1f7a3d', 4 * unit()]]
+      .map(([color, width]) => `<polyline points="${points.join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`)
+      .join('');
   const pin = (x, y, color) =>
     `<g transform="translate(${x} ${y}) scale(${unit()})"><ellipse rx="5" ry="2" fill="#0006"/><path d="M0 0C-4-12-12-17-12-26a12 12 0 0124 0C12-17 4-12 0 0z" style="fill:${color};stroke:var(--outline);stroke-width:1.5"/><circle cy="-26" r="4.5" fill="#fff"/></g>`;
 
@@ -80,7 +85,7 @@ ${map.rivers.filter((r) => r.name === highlightRiver).map((r) => path(r.path, 'r
       return [p.x, p.y];
     },
     paint(draw = () => '') {
-      over.innerHTML = draw({ label, regionLabel, highlightLabels, step, target, pin }) + markerSvg();
+      over.innerHTML = draw({ label, regionLabel, highlightLabels, step, target, course, pin }) + markerSvg();
       if (showEquator && done) over.insertAdjacentHTML('afterbegin', equatorSvg());
     },
   };

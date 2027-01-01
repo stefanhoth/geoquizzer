@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv/dist/2020.js';
 import { buildQuestions } from '../site/js/catalog.js';
 import { focusView } from '../site/js/map.js';
-import { createProjection } from '../site/js/projection.js';
+import { createProjection, distanceToLineKm } from '../site/js/projection.js';
 import { TYPES } from '../site/js/types/index.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -132,9 +132,10 @@ function checkMap(q, map, fail) {
       if (disabled.includes(id)) fail(`Gebiet ${id} ist Lösung, aber gesperrt`);
     }
   }
+  if (q.target?.line && distanceToLineKm(q.target.position, q.target.line) > q.toleranceKm) fail('position liegt nicht an der Linie');
   if (highlightRiver && !map.rivers.some((r) => r.name === highlightRiver)) fail(`Fluss ${highlightRiver} fehlt auf der Karte`);
   const [x0, y0, width, height] = view.split(' ').map(Number);
-  for (const position of [marker, q.target?.position].filter(Boolean)) {
+  for (const position of [marker, q.target?.position, ...(q.target?.line ?? [])].filter(Boolean)) {
     const [x, y] = createProjection(map.projection).toMap(position);
     if (x < x0 || x > x0 + width || y < y0 || y > y0 + height) fail(`Punkt ${position} liegt außerhalb des Ausschnitts`);
   }

@@ -70,3 +70,15 @@ export function distanceKm([lon1, lat1], [lon2, lat2]) {
     Math.cos(lat1 * RAD) * Math.cos(lat2 * RAD) * Math.sin(((lon2 - lon1) * RAD) / 2) ** 2;
   return Math.round(2 * EARTH_KM * Math.asin(Math.sqrt(a)));
 }
+
+// Abstand zum nächsten Punkt einer Linie aus Positionen, ein einzelner Punkt geht auch
+export function distanceToLineKm(from, line) {
+  const STEPS = 20;
+  const distances = line.map((point) => distanceKm(from, point));
+  for (let i = 1; i < line.length; i++) {
+    for (let s = 1; s < STEPS; s++) {
+      distances.push(distanceKm(from, [0, 1].map((k) => line[i - 1][k] + ((line[i][k] - line[i - 1][k]) * s) / STEPS)));
+    }
+  }
+  return Math.min(...distances);
+}

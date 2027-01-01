@@ -297,6 +297,45 @@
         ["Bumerang", "Wurfholz"]
       ],
       "explanation": "Das Didgeridoo wird aus einem Ast gebaut, den Termiten ausgehöhlt haben."
+    },
+    {
+      "id": "australien-great-dividing-range-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt die Great Dividing Range, das längste Gebirge Australiens?",
+      "map": {
+        "id": "australien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Great Dividing Range",
+        "position": [151, -29],
+        "line": [
+          [145, -16.5],
+          [146, -20],
+          [148.3, -24],
+          [151.5, -27.5],
+          [151.5, -31],
+          [149.8, -34],
+          [148.3, -36.5],
+          [145.5, -37.3]
+        ]
+      },
+      "toleranceKm": 300,
+      "explanation": "Das Gebirge verläuft parallel zur Ostküste. Es hält Regenwolken vom Pazifik auf. Auch deshalb regnet es im Landesinneren viel seltener als an der Küste."
+    },
+    {
+      "id": "australien-neuseelaendische-alpen",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie heißt das Hochgebirge auf der Südinsel Neuseelands?",
+      "answer": "Neuseeländische Alpen",
+      "distractors": [
+        "Great Dividing Range",
+        "Rocky Mountains",
+        "Drakensberge"
+      ],
+      "explanation": "Der höchste Berg ist der Aoraki, auch Mount Cook genannt. Er ist mehr als 3.700 Meter hoch."
     }
   ]
 }

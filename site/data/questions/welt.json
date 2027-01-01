@@ -811,6 +811,47 @@
         ["Faultier", "Regenwald"]
       ],
       "explanation": "Rentiere scharren im Winter mit den Hufen Flechten unter dem Schnee hervor."
+    },
+    {
+      "id": "welt-gebirge-kontinente",
+      "type": "match",
+      "grade": 6,
+      "prompt": "Auf welchem Kontinent liegt welches Gebirge?",
+      "hint": "Wähle ein Gebirge und tippe dann auf den passenden Kontinent.",
+      "pairs": [
+        ["Himalaya", "Asien"],
+        ["Atlas", "Afrika"],
+        ["Anden", "Südamerika"],
+        ["Rocky Mountains", "Nordamerika"],
+        ["Pyrenäen", "Europa"]
+      ],
+      "explanation": "Auf jedem Kontinent gibt es Gebirge, sogar in der Antarktis. Dort liegen sie zum Teil ganz unter dem Eis."
+    },
+    {
+      "id": "welt-faltengebirge",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie sind Gebirge wie die Alpen und der Himalaya entstanden?",
+      "answer": "Zwei Erdplatten stießen zusammen und falteten das Gestein auf",
+      "distractors": [
+        "Viele Vulkane spuckten Lava übereinander",
+        "Wind wehte über lange Zeit Sand zu Bergen auf",
+        "Gletscher schoben das Gestein zu Haufen zusammen"
+      ],
+      "explanation": "Solche Gebirge heißen Faltengebirge. Oben in den Bergen findet man deshalb sogar Versteinerungen von Meerestieren."
+    },
+    {
+      "id": "welt-baumgrenze",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Warum wachsen hoch oben im Gebirge keine Bäume mehr?",
+      "answer": "Es ist dort zu kalt",
+      "distractors": [
+        "Es gibt dort kein Sonnenlicht",
+        "Die Berge sind dort zu alt",
+        "Es regnet und schneit dort nie"
+      ],
+      "explanation": "Mit jedem Kilometer Höhe wird es im Durchschnitt rund 6 Grad kälter. Ab der Baumgrenze wachsen nur noch Sträucher, Gräser und Moose."
     }
   ]
 }

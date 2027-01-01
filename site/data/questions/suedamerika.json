@@ -391,6 +391,47 @@
         ["Galápagos-Inseln", "Ecuador"]
       ],
       "explanation": "Die Osterinsel mit ihren riesigen Steinfiguren liegt über 3.500 Kilometer vor der Küste Chiles."
+    },
+    {
+      "id": "suedamerika-anden-karte",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegen die Anden?",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Anden",
+        "position": [-69.5, -22],
+        "line": [
+          [-72.5, 7.5],
+          [-76, 2.5],
+          [-78.6, -2],
+          [-77.5, -9],
+          [-72.5, -14],
+          [-68.5, -18],
+          [-68, -24],
+          [-70, -33],
+          [-71.5, -41],
+          [-73, -50]
+        ]
+      },
+      "toleranceKm": 300,
+      "explanation": "Die Anden ziehen sich entlang der gesamten Westküste. Dort schiebt sich der Boden des Pazifiks unter den Kontinent, deshalb gibt es viele Vulkane und Erdbeben."
+    },
+    {
+      "id": "suedamerika-aconcagua",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "In welchem Land liegt der Aconcagua, der höchste Berg Amerikas?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "answers": ["AR"],
+      "explanation": "Der Aconcagua ist 6.961 Meter hoch. Er steht in den Anden, nahe der Grenze zu Chile."
     }
   ]
 }

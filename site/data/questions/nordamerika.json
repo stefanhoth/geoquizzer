@@ -403,6 +403,55 @@
         ["Golden Gate Bridge", "San Francisco"]
       ],
       "explanation": "Die Freiheitsstatue war ein Geschenk aus Frankreich."
+    },
+    {
+      "id": "nordamerika-rocky-mountains-karte",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegen die Rocky Mountains?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Rocky Mountains",
+        "position": [-112.5, 46.5],
+        "line": [
+          [-125, 58.5],
+          [-119, 53.5],
+          [-115, 50.5],
+          [-112.5, 46.5],
+          [-109.5, 43],
+          [-106.3, 39.5],
+          [-105.7, 36]
+        ]
+      },
+      "toleranceKm": 400,
+      "explanation": "Die Rocky Mountains sind rund 4.800 Kilometer lang. Ihr höchster Berg ist der Mount Elbert in Colorado mit 4.401 Metern."
+    },
+    {
+      "id": "nordamerika-appalachen-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegen die Appalachen?",
+      "map": {
+        "id": "nordamerika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Appalachen",
+        "position": [-79.5, 38.5],
+        "line": [
+          [-86, 34],
+          [-82, 36],
+          [-79.5, 38.5],
+          [-76, 41],
+          [-72.5, 44],
+          [-69, 46]
+        ]
+      },
+      "toleranceKm": 300,
+      "explanation": "Die Appalachen liegen im Osten Nordamerikas. Sie sind viel älter als die Rocky Mountains und deshalb stärker abgetragen."
     }
   ]
 }

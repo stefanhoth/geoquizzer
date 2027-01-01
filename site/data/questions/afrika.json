@@ -548,6 +548,52 @@
         ["Lagos", "Nigeria"]
       ],
       "explanation": "Alexandria wurde von Alexander dem Großen gegründet und nach ihm benannt."
+    },
+    {
+      "id": "afrika-atlas-karte",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt das Atlasgebirge?",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Atlas",
+        "position": [-1, 34],
+        "line": [
+          [-9, 30.6],
+          [-6.5, 31.8],
+          [-4, 33],
+          [-1, 34],
+          [3, 35.4],
+          [8, 35.8]
+        ]
+      },
+      "toleranceKm": 400,
+      "explanation": "Der Atlas zieht sich durch Marokko, Algerien und Tunesien. Er trennt die Mittelmeerküste von der Sahara."
+    },
+    {
+      "id": "afrika-drakensberge-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegen die Drakensberge?",
+      "map": {
+        "id": "afrika",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Drakensberge",
+        "position": [29.4, -29.2],
+        "line": [
+          [27.5, -31],
+          [29.4, -29.2],
+          [29.8, -27.5],
+          [30.5, -24.8]
+        ]
+      },
+      "toleranceKm": 400,
+      "explanation": "Die Drakensberge liegen in Südafrika und Lesotho. Der Name ist Afrikaans und bedeutet „Drachenberge“."
     }
   ]
 }

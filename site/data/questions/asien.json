@@ -525,6 +525,77 @@
         ["Mekong", "Laos"]
       ],
       "explanation": "Zwischen Euphrat und Tigris entstanden vor mehr als 5.000 Jahren einige der ersten Städte."
+    },
+    {
+      "id": "asien-himalaya-karte",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt der Himalaya?",
+      "map": {
+        "id": "asien",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Himalaya",
+        "position": [85, 28.3],
+        "line": [
+          [75, 34.5],
+          [78.5, 31],
+          [82, 29.3],
+          [85, 28.3],
+          [90, 28],
+          [95, 29.3]
+        ]
+      },
+      "toleranceKm": 400,
+      "explanation": "Der Himalaya ist rund 2.500 Kilometer lang. Er trennt Indien vom Hochland von Tibet."
+    },
+    {
+      "id": "asien-kaukasus-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt der Kaukasus?",
+      "map": {
+        "id": "asien",
+        "view": "nordwesten"
+      },
+      "target": {
+        "name": "Kaukasus",
+        "position": [43.5, 42.9],
+        "line": [
+          [38.5, 44.6],
+          [41, 43.6],
+          [43.5, 42.9],
+          [46, 42.1],
+          [48.8, 40.9]
+        ]
+      },
+      "toleranceKm": 250,
+      "explanation": "Der Kaukasus liegt zwischen dem Schwarzen und dem Kaspischen Meer. An ihm haben Russland, Georgien und Aserbaidschan Anteil."
+    },
+    {
+      "id": "asien-ural-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt der Ural?",
+      "map": {
+        "id": "asien",
+        "view": "nordwesten"
+      },
+      "target": {
+        "name": "Ural",
+        "position": [59.5, 60],
+        "line": [
+          [58, 52],
+          [58.5, 55],
+          [59.3, 58],
+          [59.5, 61],
+          [60, 64.5],
+          [65.5, 67.8]
+        ]
+      },
+      "toleranceKm": 400,
+      "explanation": "Westlich des Urals liegt Europa, östlich beginnt Sibirien und damit Asien."
     }
   ]
 }

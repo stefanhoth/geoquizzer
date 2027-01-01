@@ -3,7 +3,7 @@
   "title": "Asien",
   "source": "Natural Earth (gemeinfrei)",
   "projection": {"type":"lambert","center":[92,32]},
-  "views": {"alles":"-5300 -3500 10100 8300"},
+  "views": {"alles":"-5300 -3500 10100 8300","nordwesten":"-4700 -4700 5400 5000"},
   "land": [
     "M-4857 -1795L-4850 -1788L-4852 -1801L-4862 -1799Z",
     "M-4930 -1799L-4938 -1815L-4946 -1814Z",

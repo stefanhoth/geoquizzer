@@ -1088,6 +1088,125 @@
         ["Norwegen", "Krone"]
       ],
       "explanation": "Polen und Ungarn gehören zur EU, haben aber ihre eigene Währung behalten."
+    },
+    {
+      "id": "europa-alpen-karte",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegen die Alpen?",
+      "map": {
+        "id": "europa",
+        "view": "mitteleuropa"
+      },
+      "target": {
+        "name": "Alpen",
+        "position": [10.5, 46.8],
+        "line": [
+          [6.9, 45.2],
+          [8.2, 46.4],
+          [10.5, 46.8],
+          [13, 47.1],
+          [15.3, 47.5]
+        ]
+      },
+      "toleranceKm": 120,
+      "explanation": "Die Alpen bilden einen Bogen von rund 1.200 Kilometern Länge, vom Mittelmeer bis kurz vor Wien."
+    },
+    {
+      "id": "europa-pyrenaeen-karte",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegen die Pyrenäen?",
+      "map": {
+        "id": "europa",
+        "view": "suedwesteuropa"
+      },
+      "target": {
+        "name": "Pyrenäen",
+        "position": [0.6, 42.7],
+        "line": [
+          [-1.7, 43.1],
+          [0.6, 42.7],
+          [2.9, 42.4]
+        ]
+      },
+      "toleranceKm": 100,
+      "explanation": "Die Pyrenäen reichen vom Atlantik bis zum Mittelmeer. Mittendrin liegt der kleine Staat Andorra."
+    },
+    {
+      "id": "europa-karpaten-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegen die Karpaten?",
+      "map": {
+        "id": "europa",
+        "view": "suedosteuropa"
+      },
+      "target": {
+        "name": "Karpaten",
+        "position": [24.3, 48.3],
+        "line": [
+          [18.8, 49.3],
+          [20.2, 49.2],
+          [22.5, 49],
+          [24.3, 48.3],
+          [25.5, 47.3],
+          [26.2, 46.2],
+          [26, 45.5],
+          [24.6, 45.5],
+          [22.6, 45.3]
+        ]
+      },
+      "toleranceKm": 120,
+      "explanation": "Die Karpaten liegen zum größten Teil in Rumänien. Ihr höchster Berg steht aber in der Slowakei, in der Hohen Tatra."
+    },
+    {
+      "id": "europa-skandinavisches-gebirge-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt das Skandinavische Gebirge?",
+      "map": {
+        "id": "europa",
+        "view": "nordeuropa"
+      },
+      "target": {
+        "name": "Skandinavisches Gebirge",
+        "position": [14, 65.5],
+        "line": [
+          [7.5, 59.8],
+          [8.3, 61.6],
+          [12, 63.5],
+          [14, 65.5],
+          [17, 67.8],
+          [20.5, 69.2]
+        ]
+      },
+      "toleranceKm": 200,
+      "explanation": "Das Gebirge zieht sich durch ganz Norwegen und entlang der Grenze zu Schweden. An der Küste schneiden Fjorde tief hinein."
+    },
+    {
+      "id": "europa-apennin-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt der Apennin?",
+      "map": {
+        "id": "europa",
+        "view": "mittelmeer"
+      },
+      "target": {
+        "name": "Apennin",
+        "position": [13, 42.6],
+        "line": [
+          [8.9, 44.5],
+          [11, 44.1],
+          [12.5, 43.3],
+          [13.5, 42.4],
+          [14.8, 41.2],
+          [16, 40]
+        ]
+      },
+      "toleranceKm": 100,
+      "explanation": "Der Apennin ist das „Rückgrat“ Italiens: Er durchzieht den Stiefel fast auf ganzer Länge."
     }
   ]
 }

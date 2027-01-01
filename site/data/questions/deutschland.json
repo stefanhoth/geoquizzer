@@ -989,6 +989,89 @@
         ["Spree", "Havel"]
       ],
       "explanation": "Die Spree fließt in Berlin-Spandau in die Havel, und die Havel weiter in die Elbe."
+    },
+    {
+      "id": "deutschland-harz-karte",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt der Harz?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Harz",
+        "position": [10.7, 51.75],
+        "line": [
+          [10.2, 51.85],
+          [11.2, 51.6]
+        ]
+      },
+      "toleranceKm": 50,
+      "explanation": "Der Harz liegt in Niedersachsen, Sachsen-Anhalt und Thüringen. Früher verlief die innerdeutsche Grenze mitten hindurch."
+    },
+    {
+      "id": "deutschland-schwarzwald-karte",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt der Schwarzwald?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Schwarzwald",
+        "position": [8.2, 48.2],
+        "line": [
+          [8, 47.7],
+          [8.1, 48.1],
+          [8.4, 48.8]
+        ]
+      },
+      "toleranceKm": 50,
+      "explanation": "Der Schwarzwald liegt in Baden-Württemberg, östlich des Rheins. Hier entspringt die Donau."
+    },
+    {
+      "id": "deutschland-erzgebirge-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt das Erzgebirge?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Erzgebirge",
+        "position": [13.1, 50.5],
+        "line": [
+          [12.4, 50.35],
+          [13.1, 50.55],
+          [13.9, 50.8]
+        ]
+      },
+      "toleranceKm": 50,
+      "explanation": "Über das Erzgebirge verläuft die Grenze zwischen Sachsen und Tschechien. Der Name kommt von den Erzen, die man dort abbaute, zum Beispiel Silber und Zinn."
+    },
+    {
+      "id": "deutschland-bayerischer-wald-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt der Bayerische Wald?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Bayerischer Wald",
+        "position": [13.1, 49],
+        "line": [
+          [12.6, 49.2],
+          [13.1, 49],
+          [13.7, 48.75]
+        ]
+      },
+      "toleranceKm": 50,
+      "explanation": "Der Bayerische Wald liegt nördlich der Donau an der Grenze zu Tschechien. Dort entstand 1970 der erste Nationalpark Deutschlands."
     }
   ]
 }

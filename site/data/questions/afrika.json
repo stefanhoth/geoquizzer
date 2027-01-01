@@ -594,6 +594,19 @@
       },
       "toleranceKm": 400,
       "explanation": "Die Drakensberge liegen in Südafrika und Lesotho. Der Name ist Afrikaans und bedeutet „Drachenberge“."
+    },
+    {
+      "id": "afrika-atlas-laender",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Durch welche drei Länder zieht sich das Atlasgebirge?",
+      "answer": "Marokko, Algerien und Tunesien",
+      "distractors": [
+        "Ägypten, Sudan und Äthiopien",
+        "Kenia, Tansania und Uganda",
+        "Namibia, Botswana und Südafrika"
+      ],
+      "explanation": "Der höchste Berg im Atlas ist der Toubkal in Marokko mit 4.167 Metern. Im Winter liegt dort Schnee."
     }
   ]
 }

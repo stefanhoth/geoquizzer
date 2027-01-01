@@ -452,6 +452,19 @@
       },
       "toleranceKm": 300,
       "explanation": "Die Appalachen liegen im Osten Nordamerikas. Sie sind viel älter als die Rocky Mountains und deshalb stärker abgetragen."
+    },
+    {
+      "id": "nordamerika-appalachen",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welches Gebirge liegt im Osten der USA?",
+      "answer": "Appalachen",
+      "distractors": [
+        "Rocky Mountains",
+        "Anden",
+        "Sierra Nevada"
+      ],
+      "explanation": "Der höchste Berg der Appalachen ist der Mount Mitchell mit 2.037 Metern. Durch das Gebirge führt ein etwa 3.500 Kilometer langer Wanderweg."
     }
   ]
 }

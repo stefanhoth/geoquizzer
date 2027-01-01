@@ -1072,6 +1072,56 @@
       },
       "toleranceKm": 50,
       "explanation": "Der Bayerische Wald liegt nördlich der Donau an der Grenze zu Tschechien. Dort entstand 1970 der erste Nationalpark Deutschlands."
+    },
+    {
+      "id": "deutschland-thueringer-wald",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welches Mittelgebirge liegt am Fragezeichen?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "marker": [10.7, 50.7]
+      },
+      "answer": "Thüringer Wald",
+      "distractors": [
+        "Harz",
+        "Eifel",
+        "Bayerischer Wald"
+      ],
+      "explanation": "Über den Kamm des Thüringer Waldes führt der Rennsteig, ein rund 170 Kilometer langer Wanderweg."
+    },
+    {
+      "id": "deutschland-eifel",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welches Mittelgebirge liegt am Fragezeichen?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "marker": [6.7, 50.3]
+      },
+      "answer": "Eifel",
+      "distractors": [
+        "Erzgebirge",
+        "Harz",
+        "Schwarzwald"
+      ],
+      "explanation": "Die Eifel liegt zwischen Aachen, Trier und Koblenz. Vor rund 13.000 Jahren brach hier noch ein großer Vulkan aus."
+    },
+    {
+      "id": "deutschland-berge-gebirge",
+      "type": "match",
+      "grade": 7,
+      "prompt": "In welchem Gebirge liegt welcher Berg?",
+      "hint": "Wähle einen Berg und tippe dann auf das passende Gebirge.",
+      "pairs": [
+        ["Zugspitze", "Alpen"],
+        ["Großer Arber", "Bayerischer Wald"],
+        ["Fichtelberg", "Erzgebirge"],
+        ["Wasserkuppe", "Rhön"]
+      ],
+      "explanation": "Die Wasserkuppe ist mit 950 Metern der höchste Berg Hessens. Dort wurde vor über 100 Jahren das Segelfliegen bekannt."
     }
   ]
 }

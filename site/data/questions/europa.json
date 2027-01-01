@@ -1207,6 +1207,20 @@
       },
       "toleranceKm": 100,
       "explanation": "Der Apennin ist das „Rückgrat“ Italiens: Er durchzieht den Stiefel fast auf ganzer Länge."
+    },
+    {
+      "id": "europa-berge-gebirge",
+      "type": "match",
+      "grade": 7,
+      "prompt": "In welchem Gebirge liegt welcher Berg?",
+      "hint": "Wähle einen Berg und tippe dann auf das passende Gebirge.",
+      "pairs": [
+        ["Mont Blanc", "Alpen"],
+        ["Pico de Aneto", "Pyrenäen"],
+        ["Gerlsdorfer Spitze", "Karpaten"],
+        ["Galdhøpiggen", "Skandinavisches Gebirge"]
+      ],
+      "explanation": "Jeder dieser Berge ist der höchste seines Gebirges. Der Galdhøpiggen in Norwegen ist zugleich der höchste Berg Nordeuropas."
     }
   ]
 }

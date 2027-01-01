@@ -419,6 +419,19 @@
       },
       "toleranceKm": 300,
       "explanation": "Die Anden ziehen sich entlang der gesamten Westküste. Dort schiebt sich der Boden des Pazifiks unter den Kontinent, deshalb gibt es viele Vulkane und Erdbeben."
+    },
+    {
+      "id": "suedamerika-aconcagua",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "In welchem Land liegt der Aconcagua, der höchste Berg Amerikas?",
+      "hint": "Tippe das Land an.",
+      "map": {
+        "id": "suedamerika",
+        "view": "alles"
+      },
+      "answers": ["AR"],
+      "explanation": "Der Aconcagua ist 6.961 Meter hoch. Er steht in den Anden, nahe der Grenze zu Chile."
     }
   ]
 }

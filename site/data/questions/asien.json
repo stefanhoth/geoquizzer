@@ -596,6 +596,27 @@
       },
       "toleranceKm": 400,
       "explanation": "Westlich des Urals liegt Europa, östlich beginnt Sibirien und damit Asien."
+    },
+    {
+      "id": "asien-kaukasus",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt das Gebirge zwischen dem Schwarzen und dem Kaspischen Meer?",
+      "answers": ["Kaukasus", "Großer Kaukasus"],
+      "explanation": "Der höchste Berg im Kaukasus ist der Elbrus mit 5.642 Metern. Manche zählen ihn zu Europa, dann wäre er höher als der Mont Blanc."
+    },
+    {
+      "id": "asien-k2",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welcher Berg ist nach dem Mount Everest der zweithöchste der Erde?",
+      "answer": "K2",
+      "distractors": [
+        "Fuji",
+        "Mont Blanc",
+        "Kilimandscharo"
+      ],
+      "explanation": "Der K2 ist 8.611 Meter hoch und steht im Karakorum an der Grenze zwischen Pakistan und China. Er gilt als besonders schwer zu besteigen."
     }
   ]
 }

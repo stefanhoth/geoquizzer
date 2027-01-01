@@ -71,12 +71,14 @@ Each type adds its own fields:
 | `choice` | pick an answer | `answer`, `distractors` (1 to 7 wrong answers) |
 | `text` | type the answer | `answers` (accepted spellings, the first one is shown as the solution), optional `exact` to reject typos |
 | `map-region` | tap a region | `answers` (region IDs), optional `tapTolerancePx` for very narrow regions |
-| `map-pin` | place a pin | `target` (`name`, `position`), `toleranceKm` |
+| `map-pin` | place a pin | `target` (`name`, `position`, optional `line`), `toleranceKm` |
 | `order` | sort | `items` in the correct order |
 | `match` | match pairs | `pairs`, two matching terms each |
 | `route` | travel overland between two countries | `from`, `to` (country codes) |
 
 `route` needs no `prompt` or `explanation`, both come from the country data. Players type the countries in any order. Every connected route counts as correct, and the shortest one is shown as the solution. The map follows from the category.
+
+For long features such as mountain ranges, `target.line` lists points along the feature. The pin then counts within `toleranceKm` of that line, and `position` only places the label.
 
 Answers are shuffled during play. Positions are always `[longitude, latitude]`.
 

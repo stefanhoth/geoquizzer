@@ -289,6 +289,14 @@
                   },
                   "position": {
                     "$ref": "#/$defs/position"
+                  },
+                  "line": {
+                    "description": "Für Langgestrecktes wie Gebirge: Verlauf aus mehreren Punkten. Gemessen wird dann der Abstand zur Linie, position ist nur noch der Ort der Beschriftung.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/position"
+                    },
+                    "minItems": 2
                   }
                 }
               },

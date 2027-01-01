@@ -25,6 +25,7 @@ test('Prüfung findet typische Fehler', () => {
   assert.match(broken((d, f) => delete f('deutschland', 'text').answers), /answers/);
   assert.match(broken((d, f) => (f('afrika', 'map-region').answers = ['XX'])), /XX fehlt/);
   assert.match(broken((d, f) => (f('afrika', 'map-pin').target.position = [-100, 60])), /außerhalb/);
+  assert.match(broken((d, f) => (f('afrika', 'map-pin').target.line = [[10, 0], [20, 0]])), /nicht an der Linie/);
   assert.match(broken((d) => d.countries.countries[0].neighbors.pop()), /nicht auf beiden Seiten/);
   assert.match(broken((d, f) => (f('europa', 'route').to = 'IS')), /mindestens ein Land/);
   assert.match(broken((d) => d.files.get('asien').questions.push(d.files.get('asien').questions[0])), /ID gibt es schon/);
@@ -70,6 +71,9 @@ test('Übrige Fragetypen', () => {
   assert.ok(!TYPES['map-region'].isReady(region, ['PL']));
   const pin = { target: { name: 'Leipzig', position: [12.37, 51.34] }, toleranceKm: 80 };
   assert.ok(TYPES['map-pin'].isCorrect(pin, [12, 51]) && !TYPES['map-pin'].isCorrect(pin, [8, 51]));
+  const range = { target: { name: 'Anden', position: [-70, -20], line: [[-72, 5], [-70, -20], [-72, -50]] }, toleranceKm: 300 };
+  for (const a of [[-72, 5], [-71, -35], [-69, -10]]) assert.ok(TYPES['map-pin'].isCorrect(range, a), `${a}`);
+  assert.ok(!TYPES['map-pin'].isCorrect(range, [-60, -20]) && !TYPES['map-pin'].isCorrect(range, [-72, 10]));
   const order = { items: ['a', 'b', 'c'] };
   assert.ok(TYPES.order.isCorrect(order, [0, 1, 2]) && !TYPES.order.isCorrect(order, [0, 2, 1]));
   const match = { pairs: [['a', '1'], ['b', '2']] };

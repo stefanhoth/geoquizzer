@@ -1122,6 +1122,362 @@
         ["Wasserkuppe", "Rhön"]
       ],
       "explanation": "Die Wasserkuppe ist mit 950 Metern der höchste Berg Hessens. Dort wurde vor über 100 Jahren das Segelfliegen bekannt."
+    },
+    {
+      "id": "deutschland-isar",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Isar"
+      },
+      "answers": ["Isar"],
+      "exact": true,
+      "explanation": "Die Isar kommt aus den Alpen, fließt durch München und mündet bei Deggendorf in die Donau."
+    },
+    {
+      "id": "deutschland-spree",
+      "type": "text",
+      "grade": 6,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Spree"
+      },
+      "answers": ["Spree"],
+      "exact": true,
+      "explanation": "Die Spree fließt durch den Spreewald und durch Berlin. Dort mündet sie in die Havel."
+    },
+    {
+      "id": "deutschland-inn",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Inn"
+      },
+      "answers": ["Inn"],
+      "exact": true,
+      "explanation": "Der Inn kommt aus der Schweiz, fließt durch Innsbruck und mündet in Passau in die Donau."
+    },
+    {
+      "id": "deutschland-saale",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Saale"
+      },
+      "answers": ["Saale", "Sächsische Saale"],
+      "exact": true,
+      "explanation": "Die Saale fließt durch Jena und Halle und mündet in die Elbe."
+    },
+    {
+      "id": "deutschland-ruhr",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Ruhr"
+      },
+      "answers": ["Ruhr"],
+      "exact": true,
+      "explanation": "Die Ruhr entspringt im Sauerland und mündet in Duisburg in den Rhein. Nach ihr ist das Ruhrgebiet benannt."
+    },
+    {
+      "id": "deutschland-neisse",
+      "type": "text",
+      "grade": 7,
+      "prompt": "Wie heißt der markierte Fluss?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles",
+        "highlightRiver": "Lausitzer Neiße"
+      },
+      "answers": ["Neiße", "Lausitzer Neiße", "Görlitzer Neiße"],
+      "exact": true,
+      "explanation": "Die Neiße fließt durch Görlitz. Sie bildet einen Teil der Grenze zu Polen und mündet in die Oder."
+    },
+    {
+      "id": "deutschland-weser-quellfluesse",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Aus welchen zwei Flüssen entsteht die Weser?",
+      "answer": "Werra und Fulda",
+      "distractors": [
+        "Aller und Leine",
+        "Spree und Havel",
+        "Main und Neckar"
+      ],
+      "explanation": "Die beiden Flüsse treffen sich in Hann. Münden. Die Weser hat deshalb keine eigene Quelle."
+    },
+    {
+      "id": "deutschland-deutsches-eck",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Welche zwei Flüsse treffen sich am Deutschen Eck in Koblenz?",
+      "answer": "Rhein und Mosel",
+      "distractors": [
+        "Rhein und Main",
+        "Donau und Inn",
+        "Elbe und Saale"
+      ],
+      "explanation": "An der Spitze zwischen den beiden Flüssen steht ein großes Reiterdenkmal von Kaiser Wilhelm I."
+    },
+    {
+      "id": "deutschland-passau",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Passau heißt auch „Dreiflüssestadt“. Welche drei Flüsse treffen sich dort?",
+      "answer": "Donau, Inn und Ilz",
+      "distractors": [
+        "Donau, Isar und Lech",
+        "Rhein, Main und Neckar",
+        "Elbe, Saale und Havel"
+      ],
+      "explanation": "Man kann die Flüsse an der Farbe unterscheiden: Die Ilz ist fast schwarz, der Inn grün und die Donau eher blau."
+    },
+    {
+      "id": "deutschland-fluss-quellen",
+      "type": "match",
+      "grade": 7,
+      "prompt": "Wo entspringt welcher Fluss?",
+      "hint": "Wähle einen Fluss und tippe dann auf die passende Gegend.",
+      "pairs": [
+        ["Donau", "Schwarzwald"],
+        ["Rhein", "Schweizer Alpen"],
+        ["Elbe", "Riesengebirge"],
+        ["Main", "Fichtelgebirge"],
+        ["Ruhr", "Sauerland"]
+      ],
+      "explanation": "Der Main hat zwei Quellflüsse. Der Weiße Main entspringt im Fichtelgebirge, der Rote Main südlich von Bayreuth."
+    },
+    {
+      "id": "deutschland-fluesse-laenge",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Flüsse nach ihrer Länge innerhalb Deutschlands.",
+      "hint": "Tippe sie der Reihe nach an, den längsten zuerst.",
+      "items": [
+        "Rhein",
+        "Elbe",
+        "Donau",
+        "Main",
+        "Neckar"
+      ],
+      "explanation": "865, 727, 647, 527 und 362 Kilometer. Insgesamt ist die Donau der längste dieser Flüsse, aber der größte Teil liegt außerhalb Deutschlands."
+    },
+    {
+      "id": "deutschland-elbe-stationen",
+      "type": "order",
+      "grade": 6,
+      "prompt": "Du fährst die Elbe hinunter. Welche Städte kommen der Reihe nach?",
+      "hint": "Beginne in Sachsen und ende an der Nordsee.",
+      "items": [
+        "Dresden",
+        "Magdeburg",
+        "Hamburg",
+        "Cuxhaven"
+      ],
+      "explanation": "Auf der Elbe fahren große Seeschiffe von der Nordsee bis nach Hamburg, mehr als 100 Kilometer weit ins Land."
+    },
+    {
+      "id": "deutschland-donau-stationen",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Du fährst die Donau hinunter. Welche Städte kommen der Reihe nach?",
+      "hint": "Beginne in Baden-Württemberg und ende an der Grenze zu Österreich.",
+      "items": [
+        "Ulm",
+        "Ingolstadt",
+        "Regensburg",
+        "Passau"
+      ],
+      "explanation": "In Passau verlässt die Donau Deutschland. Danach fließt sie unter anderem durch Wien, Budapest und Belgrad."
+    },
+    {
+      "id": "deutschland-bodensee-karte",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt der Bodensee?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Bodensee",
+        "position": [9.2, 47.74],
+        "line": [
+          [9.1, 47.77],
+          [9.4, 47.62],
+          [9.7, 47.52]
+        ]
+      },
+      "toleranceKm": 50,
+      "explanation": "Der Bodensee liegt ganz im Süden, an der Grenze zu Österreich und der Schweiz. Der Rhein fließt durch ihn hindurch."
+    },
+    {
+      "id": "deutschland-mueritz-karte",
+      "type": "map-pin",
+      "grade": 6,
+      "prompt": "Wo liegt die Müritz?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Müritz",
+        "position": [12.7, 53.42]
+      },
+      "toleranceKm": 50,
+      "explanation": "Die Müritz liegt in der Mecklenburgischen Seenplatte, etwa in der Mitte zwischen Berlin und Rostock."
+    },
+    {
+      "id": "deutschland-chiemsee-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt der Chiemsee?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Chiemsee",
+        "position": [12.45, 47.88]
+      },
+      "toleranceKm": 50,
+      "explanation": "Der Chiemsee liegt in Bayern am Rand der Alpen. Auf der Insel Herrenchiemsee steht ein Schloss von König Ludwig II."
+    },
+    {
+      "id": "deutschland-steinhuder-meer-karte",
+      "type": "map-pin",
+      "grade": 7,
+      "prompt": "Wo liegt das Steinhuder Meer?",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "target": {
+        "name": "Steinhuder Meer",
+        "position": [9.33, 52.47]
+      },
+      "toleranceKm": 50,
+      "explanation": "Das Steinhuder Meer ist trotz seines Namens ein See. Es liegt bei Hannover und ist höchstens drei Meter tief."
+    },
+    {
+      "id": "deutschland-mueritz",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welcher ist der größte See, der ganz in Deutschland liegt?",
+      "answer": "Müritz",
+      "distractors": [
+        "Bodensee",
+        "Chiemsee",
+        "Starnberger See"
+      ],
+      "explanation": "Der Bodensee ist zwar größer, aber auch Österreich und die Schweiz liegen an seinem Ufer."
+    },
+    {
+      "id": "deutschland-bayerisches-meer",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Welcher See wird auch „Bayerisches Meer“ genannt?",
+      "answer": "Chiemsee",
+      "distractors": [
+        "Müritz",
+        "Bodensee",
+        "Steinhuder Meer"
+      ],
+      "explanation": "Der Chiemsee ist mit rund 80 Quadratkilometern der größte See, der ganz in Bayern liegt."
+    },
+    {
+      "id": "deutschland-seenplatte",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wodurch entstanden die vielen Seen der Mecklenburgischen Seenplatte?",
+      "answer": "Durch Gletscher der letzten Eiszeit",
+      "distractors": [
+        "Durch Vulkanausbrüche",
+        "Durch den Abbau von Kohle",
+        "Durch Sturmfluten der Ostsee"
+      ],
+      "explanation": "Die Gletscher hinterließen Mulden und Rinnen, die sich mit Schmelzwasser füllten. In der Gegend gibt es mehr als 1.000 Seen, Flüsse und Kanäle."
+    },
+    {
+      "id": "deutschland-lausitzer-seenland",
+      "type": "choice",
+      "grade": 7,
+      "prompt": "Wie entstand das Lausitzer Seenland zwischen Berlin und Dresden?",
+      "answer": "Alte Braunkohlegruben wurden mit Wasser gefüllt",
+      "distractors": [
+        "Gletscher schürften tiefe Becken aus",
+        "Ein Meteorit schlug viele kleine Krater",
+        "Die Elbe wurde mit Dämmen aufgestaut"
+      ],
+      "explanation": "Mehr als 20 künstliche Seen entstehen dort. Einige sind durch Kanäle verbunden, sodass man mit dem Boot von See zu See fahren kann."
+    },
+    {
+      "id": "deutschland-talsperre",
+      "type": "choice",
+      "grade": 6,
+      "prompt": "Wozu baut man Talsperren?",
+      "answer": "Sie stauen Wasser, zum Beispiel für Trinkwasser und Strom",
+      "distractors": [
+        "Sie halten das Meer vom Land fern",
+        "Sie sperren Täler für wilde Tiere ab",
+        "Sie schützen Straßen vor Lawinen"
+      ],
+      "explanation": "Talsperren stauen Flüsse zu Seen auf. Sie helfen auch gegen Hochwasser. Allein im Harz wurden im 20. Jahrhundert 16 Talsperren gebaut."
+    },
+    {
+      "id": "deutschland-bodensee-laender",
+      "type": "map-region",
+      "grade": 7,
+      "prompt": "Welche zwei Bundesländer liegen am Bodensee?",
+      "hint": "Tippe beide an.",
+      "map": {
+        "id": "deutschland",
+        "view": "alles"
+      },
+      "answers": ["DE-BW", "DE-BY"],
+      "explanation": "Den größten Teil des deutschen Ufers hat Baden-Württemberg. Zu Bayern gehört nur ein kurzes Stück rund um Lindau."
+    },
+    {
+      "id": "deutschland-seen-flaeche",
+      "type": "order",
+      "grade": 7,
+      "prompt": "Ordne die Seen nach ihrer Fläche.",
+      "hint": "Tippe sie der Reihe nach an, den größten zuerst.",
+      "items": [
+        "Bodensee",
+        "Müritz",
+        "Chiemsee",
+        "Starnberger See"
+      ],
+      "explanation": "Rund 536, 109, 80 und 56 Quadratkilometer. Der Starnberger See ist mit 128 Metern aber viel tiefer als die Müritz."
+    },
+    {
+      "id": "deutschland-seen-bundeslaender",
+      "type": "match",
+      "grade": 7,
+      "prompt": "In welchem Bundesland liegt welcher See?",
+      "hint": "Wähle einen See und tippe dann auf das passende Bundesland.",
+      "pairs": [
+        ["Müritz", "Mecklenburg-Vorpommern"],
+        ["Starnberger See", "Bayern"],
+        ["Steinhuder Meer", "Niedersachsen"],
+        ["Großer Plöner See", "Schleswig-Holstein"]
+      ],
+      "explanation": "Viele natürliche Seen liegen im Norden und am Alpenrand. Dort formten Gletscher in der Eiszeit das Land."
     }
   ]
 }
